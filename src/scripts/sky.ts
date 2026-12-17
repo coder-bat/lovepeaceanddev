@@ -41,7 +41,7 @@ void main(){
     float st=step(mix(.9988,.9965,night),hash(g))*smoothstep(mix(.45,.08,night),1.,h)*(1.-day)*(.4+.35*sin(t*2.+hash(g)*40.));
     col+=st;
     // crescent moon
-    vec2 mp=vec2(sx-.2,hz+.4);float dm=length(p-mp);
+    vec2 mp=vec2(sx+.05,hz+.46);float dm=length(p-mp);
     float moon=smoothstep(.036,.033,dm)*smoothstep(.03,.034,length(p-mp-vec2(.014,.008)));
     col+=vec3(.9,.93,1.)*(moon+exp(-dm*10.)*.16)*night;
     // sun glow, rays, disc
