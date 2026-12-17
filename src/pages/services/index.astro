@@ -8,7 +8,7 @@ import Arrow from '../../components/Arrow.astro';
 import { site, services } from '../../data/site';
 ---
 <Base title="Services and prices | Love Peace and Dev" description="Six fixed-price services for Newcastle and Hunter local businesses, from A$190 to A$1,390, plus a A$49/month care plan. Every price and what's included is on the page." sun={0.16}>
-  <PageHead crumbs={[{ label: 'Services' }]} slate="Now showing" lead="Every price is on the page, and so is what's included. Tap one for the full details.">
+  <PageHead crumbs={[{ label: 'Services' }]} slate="Prices upfront" lead="Every price is on the page, and so is what's included. Tap one for the full details.">
     <Fragment slot="title">Six services. <span class="it grad">Fixed</span> prices.</Fragment>
   </PageHead>
 
@@ -20,7 +20,7 @@ import { site, services } from '../../data/site';
             <span class="mono mute">{s.no}</span>
             <div>
               <h2 class="display" style="font-size:clamp(2rem,4.4vw,4.2rem)">{s.name}</h2>
-              <p class="mono mute" style="margin-top:8px">Feature {s.no} · {s.reel} · {s.tagline}</p>
+              <p class="mono mute" style="margin-top:8px">{s.reel} · {s.tagline}</p>
             </div>
             <p class="mute">{s.blurb}</p>
             <span class="price" style="text-align:right">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></span>
@@ -57,7 +57,7 @@ import { site, services } from '../../data/site';
     </div>
   </section>
 
-  <section class="scene" data-scene="The happy ending">
+  <section class="scene" data-scene="Our promise">
     <div class="wrap stack">
       <Promise />
       <Cta primary="Not sure? Get a free health check" />

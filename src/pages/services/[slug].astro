@@ -16,20 +16,20 @@ const fine = s.mode === 'buy'
   : 'Free written scope within 2 business days. Then a 50% deposit by Stripe to start (A$395 for Automation; A$695 for a Rebuild), rest on delivery.';
 ---
 <Base title={`${s.name}: ${s.price}${s.per ? '/month' : ''} | Love Peace and Dev`} description={`${s.lead} ${s.price}${s.per ? ' per month' : ''}, fixed price, no GST.`} sun={0.1 + Number(s.no) * 0.03}>
-  <header class="phead" data-sky data-scene={`Feature ${s.no}`}>
+  <header class="phead" data-sky data-scene={s.name}>
     <div class="wrap">
       <nav aria-label="Breadcrumb">
         <ol class="mono crumbs"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><span aria-current="page">{s.name}</span></li></ol>
       </nav>
       <div class="svchead">
         <div>
-          <Slate no={`Feature ${s.no}`} label={s.reel} />
+          <Slate label={`No. ${s.no} · ${s.reel}`} />
           <h1 class="display d-xl" data-split>{s.name}</h1>
           <p class="it grad" style="font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.05;margin-top:14px;--d:.2;display:inline-block" data-reveal>{s.tagline}</p>
           <p class="lead" data-reveal style="--d:.3">{s.lead}</p>
         </div>
         <aside class="ticket" data-reveal style="--d:.35" aria-label="Price">
-          <p class="mono mute">Admit one business</p>
+          <p class="mono mute">Fixed price</p>
           <p class="ticket__price" style="margin-top:14px">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></p>
           <p class="fine">{site.gstNote}</p>
           <hr />
@@ -85,18 +85,18 @@ const fine = s.mode === 'buy'
     </div>
   </section>
 
-  <section class="scene" data-scene="The happy ending">
+  <section class="scene" data-scene="Our promise">
     <div class="wrap stack">
       <Promise />
       <Cta primary="Not sure? Free health check first" />
     </div>
   </section>
 
-  <section class="scene scene--alt scene--tight" data-scene="Coming up next">
+  <section class="scene scene--alt scene--tight" data-scene="Next up">
     <div class="wrap">
       <a class="nextup" href={`/services/${next.slug}/`} data-cursor="Next">
         <div>
-          <p class="mono mute" style="margin-bottom:14px">Next feature</p>
+          <p class="mono mute" style="margin-bottom:14px">Next up</p>
           <h2 class="display d-xl">{next.name}</h2>
         </div>
         <span class="price">{next.price}{next.per ? <small>per month</small> : ''}</span>

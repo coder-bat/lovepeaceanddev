@@ -18,7 +18,7 @@ export const site = {
 };
 
 export const guarantee = {
-  eyebrow: 'The happy-ending clause',
+  eyebrow: 'Our promise',
   title: 'Not happy? We fix it or refund it.',
   short: 'Tell us within 14 days of handover. Your Australian Consumer Law rights still apply.',
   full: 'If you are not happy with what we delivered, tell us in writing within 14 days of handover and we will fix it at no extra cost. If we cannot make it right, we will refund what you paid for that service. This guarantee is in addition to, and does not limit, your rights under the Australian Consumer Law.',
@@ -55,7 +55,7 @@ export const services: Service[] = [
   {
     slug: 'website-fix-up',
     no: '01',
-    reel: 'The fix',
+    reel: 'The tune-up',
     name: 'Website Fix-up',
     tagline: 'Faster. Fixed. Bookable.',
     blurb: 'Speed, mobile and call-to-action fixes. Your design stays.',
@@ -111,7 +111,7 @@ export const services: Service[] = [
   {
     slug: 'starter-site',
     no: '02',
-    reel: 'The debut',
+    reel: 'The fresh start',
     name: 'Starter Site',
     tagline: 'Your first real website.',
     blurb: 'Up to 5 pages, bookings or enquiries built in, ready 10 business days after we get your content.',
@@ -163,7 +163,7 @@ export const services: Service[] = [
   {
     slug: 'site-rebuild',
     no: '03',
-    reel: 'The remake',
+    reel: 'The full makeover',
     name: 'Site Rebuild',
     tagline: 'The old site, remade properly.',
     blurb: '5 to 10 pages rebuilt for speed, enquiries and local search.',
@@ -220,7 +220,7 @@ export const services: Service[] = [
   {
     slug: 'automation-starter',
     no: '04',
-    reel: 'The stunt double',
+    reel: 'The autopilot',
     name: 'Automation Starter',
     tagline: 'Admin on autopilot.',
     blurb: 'One workflow that saves you admin every week.',
@@ -270,7 +270,7 @@ export const services: Service[] = [
   {
     slug: 'ai-quick-start',
     no: '05',
-    reel: 'The script',
+    reel: 'The game plan',
     name: 'AI Quick-Start Pack',
     tagline: 'AI, minus the jargon.',
     blurb: 'A written 90-day AI plan for your business.',
@@ -313,9 +313,9 @@ export const services: Service[] = [
   {
     slug: 'care-plan',
     no: '06',
-    reel: 'The season pass',
+    reel: 'The peace of mind',
     name: 'Care plan',
-    tagline: 'We keep the show running.',
+    tagline: 'We keep it running.',
     blurb: 'Hosting, updates, monitoring and small edits.',
     lead: 'Hosting, updates, uptime monitoring and small edits, so your site keeps working while you run the business.',
     price: 'A$49',

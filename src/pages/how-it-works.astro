@@ -16,15 +16,15 @@ const steps = [
 ];
 ---
 <Base title="How it works | Love Peace and Dev" description="Six steps from first look to launch. You always know the price, the timeline and what happens next. Plus how we use AI, and straight answers to common questions." sun={0.22}>
-  <PageHead crumbs={[{ label: 'How it works' }]} slate="The storyboard" lead="Six steps from first look to launch. You always know the price, the timeline and what happens next.">
+  <PageHead crumbs={[{ label: 'How it works' }]} slate="Six steps" lead="Six steps from first look to launch. You always know the price, the timeline and what happens next.">
     <Fragment slot="title">How it <span class="it grad">works</span></Fragment>
   </PageHead>
-  <section class="scene scene--tight" style="padding-top:0" data-scene="Six frames">
+  <section class="scene scene--tight" style="padding-top:0" data-scene="Six steps">
     <div class="strip" style="margin-top:0">
       <ol class="frames" style="--n:3">
         {steps.map((s, i) => (
           <li class="frame" data-reveal style={`--d:${(i % 3) * 0.1}`}>
-            <p class="mono frame__n"><span>Frame {String(i + 1).padStart(2, '0')}</span><span>/ 06</span></p>
+            <p class="mono frame__n"><span>Step {String(i + 1).padStart(2, '0')}</span><span>/ 06</span></p>
             <div><h2 class="display" style="font-size:clamp(1.9rem,3vw,3rem);margin-bottom:10px">{s.t}</h2><p>{s.d}</p></div>
           </li>
         ))}
@@ -55,5 +55,5 @@ const steps = [
       <Faq items={faqs} />
     </div>
   </section>
-  <section class="scene scene--alt" data-scene="The happy ending"><div class="wrap"><Promise /></div></section>
+  <section class="scene scene--alt" data-scene="Our promise"><div class="wrap"><Promise /></div></section>
 </Base>

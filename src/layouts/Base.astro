@@ -5,8 +5,8 @@ import { site, services } from '../data/site';
 import displayFont from '../assets/fonts/big-shoulders-latin-wght-normal.woff2?url';
 import bodyFont from '../assets/fonts/geist-latin-wght-normal.woff2?url';
 
-interface Props { title: string; description: string; page?: string; sun?: number; noindex?: boolean }
-const { title, description, page = 'inner', sun = 0.13, noindex = false } = Astro.props;
+interface Props { title: string; description: string; page?: string; sun?: number; noindex?: boolean; fixedSun?: boolean }
+const { title, description, page = 'inner', sun = 0.13, noindex = false, fixedSun = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, site.url).href;
 const nav = [
@@ -68,7 +68,7 @@ const ld = {
         var h = document.documentElement;
         h.classList.add('js');
         if (matchMedia('(prefers-reduced-motion: no-preference)').matches) h.classList.add('js-motion');
-        try { if (sessionStorage.getItem('lpd-seen')) h.classList.add('seen'); } catch (e) {}
+        h.classList.add('seen');
       })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -79,11 +79,8 @@ const ld = {
     <div class="grain" aria-hidden="true"></div>
     <div class="hud__bar" aria-hidden="true"></div>
 
-    <div class="intro" aria-hidden="true">
-      <i></i><i></i>
-      <p class="mono">A Newcastle web studio presents<b>Love · Peace · Dev</b></p>
-    </div>
-    <div class="cut" aria-hidden="true"><i></i><i></i><p class="mono"><span>Cut</span></p></div>
+    <div class="cut" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
     <div class="cur" aria-hidden="true"><div class="cur__ring"><span></span></div><div class="cur__dot"></div></div>
     <p id="route-live" class="sr" aria-live="polite"></p>
 
@@ -105,7 +102,7 @@ const ld = {
       <p class="mono mute">{site.email} · {site.reply}</p>
     </div>
 
-    <main id="main" data-sun={sun}>
+    <main id="main" data-sun={sun} data-sun-fixed={fixedSun ? "" : undefined}>
       <slot />
     </main>
 
@@ -121,7 +118,7 @@ const ld = {
             <p class="mute">{site.reply}<br />{site.hours}. {site.hoursNote}</p>
           </div>
           <nav aria-label="Services">
-            <h2 class="mono">Now showing</h2>
+            <h2 class="mono">Services</h2>
             <ul>
               {services.map((s) => <li><a class="ulink" href={`/services/${s.slug}/`}>{s.name}</a></li>)}
             </ul>
@@ -147,14 +144,14 @@ const ld = {
           <span>No tracking cookies</span>
           <a href="/terms/">Terms</a>
           <a href="/privacy/">Privacy</a>
-          <button class="mono rewind" type="button">Rewind ↑</button>
+          <button class="mono rewind" type="button">Back to top ↑</button>
         </div>
       </div>
     </footer>
 
     <div class="mono hud" aria-hidden="true">
-      <span class="hud__rec"><span class="hud__scene">Opening</span></span>
-      <span class="hud__tc">TC 00:00:00:00</span>
+      <span class="hud__rec"><span class="hud__scene">Hello</span></span>
+      <span class="hud__tc">Newcastle</span>
     </div>
 
     <script>

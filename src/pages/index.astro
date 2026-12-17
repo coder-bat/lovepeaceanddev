@@ -10,7 +10,7 @@ import { site, services, faqs, trust, industries } from '../data/site';
 const rot = ['local businesses.', 'cafés.', 'tradies.', 'clinics.', 'salons.', 'studios.'];
 const strip = ['Fixed prices', 'Human-checked', 'You own your site', 'Booking built in', 'Secure Stripe checkout', 'Newcastle · Lake Macquarie · Hunter'];
 const wallA = ['Cafés', 'Tradies', 'Clinics', 'Studios', 'Salons', 'Retail', 'Pilates', 'Beauty'];
-const wallB = ['Salons', 'Retail', 'Pilates', 'Beauty', 'Cafés', 'Tradies', 'Clinics', 'Studios'];
+const pills = ['Cafés', 'Tradies', 'Clinics', 'Studios', 'Salons', 'Retail', 'Pilates', 'Beauty', 'Barbers', 'Physios', 'Sparkies', 'Yoga', 'Bakeries', 'You?'];
 const steps = [
   { t: 'Scan', d: 'A free written check of your site, within 2 business days.' },
   { t: 'Pick', d: 'A fixed price, shown upfront. Pay securely online.' },
@@ -25,7 +25,7 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
   page="home"
   sun={0.02}
 >
-  <section class="hero" data-sky data-scene="Opening titles">
+  <section class="hero" data-sky data-scene="Hello">
     <div class="wrap">
       <p class="mono hero__kicker"><span>Newcastle</span><span>Lake Macquarie</span><span>Hunter</span></p>
       <h1 class="display" style="font-size:clamp(3.4rem,min(11.4vw,19svh),12rem)">
@@ -50,10 +50,11 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
           <Btn href="/services/" label="See prices" variant="ghost" />
         </div>
       </div>
-      <p class="billing" aria-hidden="true">
-        <span>A Love Peace and Dev production · Fixed prices · Human-checked · You own your site</span>
-        <span class="scrollcue">Scroll to roll</span>
-      </p>
+      <div class="skydial" data-skydial hidden>
+        <label class="mono" for="sky-time"><span data-sky-label>Newcastle sky</span></label>
+        <input id="sky-time" type="range" min="0" max="1439" step="1" aria-label="Drag the sun: time of day in Newcastle" />
+        <button class="mono" type="button" data-sky-now>Now</button>
+      </div>
     </div>
   </section>
 
@@ -65,7 +66,7 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
   <section class="scene" data-scene="The problem" data-scan>
     <span class="scanline" aria-hidden="true"></span>
     <div class="wrap">
-      <Slate no="SC 01" label="We scanned local sites" />
+      <Slate label="We scanned local sites" />
       <h2 class="display d-xl" data-split>Plenty of local sites are <span class="it grad">slow</span> or broken.</h2>
       <div class="stats">
         <div class="stat" data-reveal>
@@ -87,11 +88,11 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
     </div>
   </section>
 
-  <section class="scene scene--alt reelwrap" data-scene="Now showing" id="prices">
+  <section class="scene scene--alt reelwrap" data-scene="Prices" id="prices">
     <div class="wrap reelhead">
       <div>
-        <Slate no="SC 02" label="Six services, fixed prices" />
-        <h2 class="display d-xl" data-split>Now <span class="it grad">showing.</span></h2>
+        <Slate label="Six services, fixed prices" />
+        <h2 class="display d-xl" data-split>Pick your <span class="it grad">fix.</span></h2>
       </div>
       <div class="reelnav">
         <button type="button" data-dir="-1" aria-label="Previous service"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M11 6H1M5 2 1 6l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
@@ -105,7 +106,7 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
           <span class="poster__art" aria-hidden="true"></span>
           <span class="poster__glare" aria-hidden="true"></span>
           <span class="poster__no" aria-hidden="true">{s.no}</span>
-          <span class="mono poster__top"><span>Feature {s.no}</span><span>{s.reel}</span></span>
+          <span class="mono poster__top"><span>No. {s.no}</span><span>{s.reel}</span></span>
           <span class="poster__body">
             <h3 class="display">{s.name}</h3>
             <span class="poster__tag">{s.tagline}</span>
@@ -128,19 +129,21 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
 
   <section class="scene" data-scene="Why it costs less">
     <div class="wrap">
-      <Slate no="SC 03" label="Why it costs less" />
+      <Slate label="Why it costs less" />
       <p class="say" data-lit>AI does the grunt work. We check every change <em>by hand.</em> Fixed packages, no agency overheads. So you pay less.</p>
     </div>
   </section>
 
-  <section class="scene scene--alt" data-scene="The cast">
+  <section class="scene scene--alt" data-scene="Who we help">
     <div class="wrap">
-      <Slate no="SC 04" label="Who we help" />
+      <Slate label="Who we help" />
       <h2 class="display d-l" data-split>Local businesses that need a site that <span class="it grad">works.</span></h2>
     </div>
-    <div class="wall" aria-hidden="true">
-      <div class="wall__row">{[...wallA, ...wallA, ...wallA].map((w) => <span>{w}</span>)}</div>
-      <div class="wall__row">{[...wallB, ...wallB, ...wallB].map((w) => <span>{w}</span>)}</div>
+    <div class="wrap">
+      <ul class="pit" data-pit aria-label="Kinds of business we help">
+        {pills.map((w, i) => <li class="pill" style={`--pc:var(--${['love', 'peace', 'molten', 'gold', 'bone'][i % 5]})`}>{w}</li>)}
+      </ul>
+      <p class="mono mute pit__hint" aria-hidden="true">Go on, throw them around.</p>
     </div>
     <div class="wrap">
       <div class="rows">
@@ -156,16 +159,16 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
     </div>
   </section>
 
-  <section class="scene" data-scene="The storyboard">
+  <section class="scene" data-scene="How it works">
     <div class="wrap">
-      <Slate no="SC 05" label="Four steps. No surprises." />
-      <h2 class="display d-xl" data-split>The <span class="it grad">storyboard.</span></h2>
+      <Slate label="Four steps. No surprises." />
+      <h2 class="display d-xl" data-split>Scan. Pick. Build. <span class="it grad">Launch.</span></h2>
     </div>
     <div class="strip">
       <ol class="frames">
         {steps.map((s, i) => (
           <li class="frame" data-reveal style={`--d:${i * 0.1}`}>
-            <p class="mono frame__n"><span>Frame {String(i + 1).padStart(2, '0')}</span><span>/ 04</span></p>
+            <p class="mono frame__n"><span>Step {String(i + 1).padStart(2, '0')}</span><span>/ 04</span></p>
             <div>
               <h3 class="display">{s.t}</h3>
               <p>{s.d}</p>
@@ -179,7 +182,7 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
     </div>
   </section>
 
-  <section class="scene scene--alt" data-scene="The happy ending">
+  <section class="scene scene--alt" data-scene="Our promise">
     <div class="wrap">
       <Promise />
       <ul class="tiles">
@@ -193,7 +196,7 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
   <section class="scene" data-scene="Reviews">
     <div class="wrap empty">
       <div>
-        <Slate no="SC 06" label="Reviews" />
+        <Slate label="Reviews" />
         <h2 class="display d-l" data-split>Real reviews, <span class="it grad">unedited.</span></h2>
       </div>
       <div data-reveal>
@@ -206,7 +209,7 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
   <section class="scene scene--alt" data-scene="Questions">
     <div class="wrap split">
       <div>
-        <Slate no="SC 07" label="Questions" />
+        <Slate label="Questions" />
         <h2 class="display d-l" data-split>Good questions, <span class="it grad">straight</span> answers.</h2>
         <p class="mt-s"><a class="mono ulink" href="/how-it-works/#faq">More answers →</a></p>
       </div>
@@ -214,10 +217,9 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
     </div>
   </section>
 
-  <section class="finale" data-sky data-scene="Action">
+  <section class="finale" data-sky data-scene="Your turn">
     <div class="wrap">
-      <p class="mono count"><b>Lights</b><b>Camera</b><b>Action</b></p>
-      <h2 class="display d-xxl" data-split>Ready for <span class="it grad">action?</span></h2>
+      <h2 class="display d-xxl" data-split>Ready when <span class="it grad">you are.</span></h2>
       <p class="lead">Send your link. Get a free, plain-English report within 2 business days.</p>
       <Btn href="/health-check/" label="Get my free health check" variant="hot" cursor="Free" />
       <p class="mute">Prefer to ask first? <a class="ulink" href={`mailto:${site.email}`}>{site.email}</a> or the <a class="ulink" href="/contact/">contact form</a>.</p>

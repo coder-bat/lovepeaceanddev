@@ -1,4 +1,4 @@
-// The living backdrop: sunrise over the ocean off Nobbys, drawn in one fragment shader.
+// The living backdrop: the sky over the ocean off Nobbys at any time of day, drawn in one fragment shader.
 // One full-screen triangle, low internal resolution, paused whenever no "sky window" is on screen.
 
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
@@ -18,12 +18,18 @@ void main(){
   float sx=min(.24*asp,.5)+(uMouse.x-.5)*.035;
   vec2 sun=vec2(sx,hz+uSun);
   float day=smoothstep(-.1,.34,uSun);
+  float dayB=smoothstep(.12,.42,uSun);
+  float night=smoothstep(.0,-.17,uSun);
   float ds=length(p-sun);
   vec3 top=mix(vec3(.03,.028,.055),vec3(.09,.07,.2),day);
   vec3 mid=mix(vec3(.16,.05,.17),vec3(.42,.14,.36),day);
   vec3 low=mix(vec3(.75,.16,.3),vec3(1.,.3,.42),day);
   vec3 hor=mix(vec3(.9,.36,.08),vec3(1.,.56,.16),day);
-  vec3 gold=vec3(1.,.82,.54);
+  top=mix(top,vec3(.04,.14,.4),dayB);mid=mix(mid,vec3(.1,.33,.66),dayB);
+  low=mix(low,vec3(.4,.64,.86),dayB);hor=mix(hor,vec3(.84,.86,.8),dayB);
+  top=mix(top,vec3(.012,.016,.045),night);mid=mix(mid,vec3(.025,.035,.1),night);
+  low=mix(low,vec3(.05,.065,.16),night);hor=mix(hor,vec3(.09,.1,.2),night);
+  vec3 gold=mix(vec3(1.,.82,.54),vec3(1.,.97,.9),dayB);
   vec3 col;
   if(p.y>=hz){
     float h=(p.y-hz)/(1.-hz);
@@ -32,26 +38,31 @@ void main(){
     col=mix(col,top,smoothstep(.34,1.,h));
     // stars fade as the sun climbs
     vec2 g=floor(gl_FragCoord.xy);
-    float st=step(.9988,hash(g))*smoothstep(.45,1.,h)*(1.-day)*(.35+.3*sin(t*2.+hash(g)*40.));
+    float st=step(mix(.9988,.9965,night),hash(g))*smoothstep(mix(.45,.08,night),1.,h)*(1.-day)*(.4+.35*sin(t*2.+hash(g)*40.));
     col+=st;
+    // crescent moon
+    vec2 mp=vec2(sx-.2,hz+.4);float dm=length(p-mp);
+    float moon=smoothstep(.036,.033,dm)*smoothstep(.03,.034,length(p-mp-vec2(.014,.008)));
+    col+=vec3(.9,.93,1.)*(moon+exp(-dm*10.)*.16)*night;
     // sun glow, rays, disc
-    col+=gold*exp(-ds*5.5)*.85+hor*exp(-ds*2.)*.4;
+    col+=(gold*exp(-ds*5.5)*.85+hor*exp(-ds*2.)*.4)*(1.-night)*(1.-dayB*.45);
     float a=atan(p.y-sun.y,p.x-sun.x);
-    col+=gold*noise(vec2(a*7.,t*.06))*exp(-ds*2.6)*.16;
+    col+=gold*noise(vec2(a*7.,t*.06))*exp(-ds*2.6)*.16*(1.-night);
     float disc=smoothstep(.089,.085,ds);
     col=mix(col,mix(vec3(1.,.97,.9),vec3(1.,.84,.6),smoothstep(0.,.09,ds)),disc);
     // clouds lit from below
     float c=fbm(vec2(p.x*1.5+t*.012,h*7.-t*.004));
     c=smoothstep(.48,.82,c)*smoothstep(0.,.12,h)*(1.-smoothstep(.55,.95,h));
     vec3 cc=mix(vec3(.11,.04,.13),mix(low,gold,.55),exp(-ds*1.8));
+    cc=mix(cc,vec3(.93,.95,1.),dayB)*(1.-night*.75);
     col=mix(col,cc,c*.62*(1.-disc));
     // anamorphic streak
-    col+=vec3(.22,.88,.77)*exp(-abs(p.y-sun.y)*46.)*exp(-abs(p.x-sun.x)*1.4)*.16*day;
+    col+=vec3(.22,.88,.77)*exp(-abs(p.y-sun.y)*46.)*exp(-abs(p.x-sun.x)*1.4)*.16*day*(1.-dayB);
   }else{
     float z=(hz-p.y)/hz;
     float wx=p.x/(z+.06);
     float n=fbm(vec2(wx*1.4,7./(z+.09)+t*.32));
-    vec3 deep=vec3(.02,.045,.075);
+    vec3 deep=mix(vec3(.02,.045,.075),vec3(.02,.17,.33),dayB);
     col=mix(mix(hor,low,.35)*.5,deep,smoothstep(0.,.55,z));
     float vis=smoothstep(-.1,.02,uSun);
     float w=.035+z*.26;
@@ -70,10 +81,11 @@ void main(){
   float land=smoothstep(hill+px,hill-px,p.y)*step(hz-.002,p.y)*smoothstep(hx-.42-px,hx-.42+px,p.x);
   float tower=smoothstep(.0035+px,.0035-px,abs(p.x-hx))*step(p.y,hz+.062)*step(hz,p.y);
   float cap=smoothstep(.006+px,.006-px,abs(p.x-hx))*smoothstep(.004+px,.004-px,abs(p.y-(hz+.064)));
-  col=mix(col,vec3(.03,.02,.04),max(land,max(tower,cap)));
+  col=mix(col,mix(vec3(.03,.02,.04),vec3(.07,.11,.1),dayB),max(land,max(tower,cap)));
   float flash=pow(max(0.,sin(t*.9)),24.);
   float dl=length(p-vec2(hx,hz+.064));
-  col+=vec3(1.,.96,.85)*(exp(-dl*120.)*.7+exp(-dl*22.)*.25)*flash;
+  col+=vec3(1.,.96,.85)*(exp(-dl*120.)*.7+exp(-dl*22.)*.25)*flash*(.35+night);
+  col+=vec3(1.,.95,.8)*exp(-abs(p.y-(hz+.064))*120.)*exp(-abs(p.x-hx)*2.6)*pow(max(0.,sin(t*.9)),5.)*night*.4;
   // lens
   col*=1.-.42*dot(uv-.5,uv-.5)*1.6;
   col+=(hash(gl_FragCoord.xy+fract(t)*91.7)-.5)*.03;

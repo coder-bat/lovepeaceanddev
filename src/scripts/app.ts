@@ -30,13 +30,6 @@ const globalScroll: ((y: number, vh: number) => void)[] = [];
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
-/* ───────── intro ───────── */
-if (motion && !html.classList.contains('seen')) {
-  setTimeout(() => {
-    html.classList.add('seen');
-    try { sessionStorage.setItem('lpd-seen', '1'); } catch {}
-  }, 1900);
-}
 
 /* ───────── sky ───────── */
 let sky: Sky | null = null;
@@ -44,6 +37,83 @@ const skyCanvas = $<HTMLCanvasElement>('#sky');
 if (skyCanvas) {
   try { sky = createSky(skyCanvas, !motion); } catch { sky = null; }
 }
+
+/* ───────── the sky follows the real sun over Newcastle ───────── */
+const LAT = (-32.93 * Math.PI) / 180, LON = 151.78;
+const nclMinutes = (d: Date) => {
+  try {
+    const parts = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(d);
+    const g = (t: string) => Number(parts.find((p) => p.type === t)!.value);
+    return (g('hour') % 24) * 60 + g('minute');
+  } catch { return d.getHours() * 60 + d.getMinutes(); }
+};
+const solarHour = (d: Date) => (d.getUTCHours() + d.getUTCMinutes() / 60 + LON / 15) % 24;
+function elevation(d: Date) {
+  const doy = (d.getTime() - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5;
+  const decl = ((-23.44 * Math.PI) / 180) * Math.cos((2 * Math.PI * (doy + 10)) / 365);
+  const H = ((solarHour(d) - 12) * 15 * Math.PI) / 180;
+  return Math.asin(Math.sin(LAT) * Math.sin(decl) + Math.cos(LAT) * Math.cos(decl) * Math.cos(H));
+}
+let skyPick: number | null = null; // minutes past midnight chosen on the dial, or null for "now"
+let skySun = 0.03;
+function skyState() {
+  const now = new Date();
+  const nowMin = nclMinutes(now);
+  const min = skyPick ?? nowMin;
+  const d = new Date(now.getTime() + (min - nowMin) * 60000);
+  const el = elevation(d), deg = (el * 180) / Math.PI, rising = solarHour(d) < 12;
+  const phase = deg < -8 ? 'night' : deg < 0 ? (rising ? 'first light' : 'dusk') : deg < 10 ? (rising ? 'sunrise' : 'sunset') : 'daytime';
+  const h = Math.floor(min / 60), m = min % 60;
+  const time = `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+  return { min, sun: clamp(Math.sin(el) * 0.62, -0.25, 0.56), phase, time };
+}
+function applySky() {
+  const s = skyState();
+  skySun = s.sun;
+  const text = `Newcastle ${s.time} · ${s.phase}`;
+  const tcEl = $('.hud__tc');
+  if (tcEl) tcEl.textContent = text;
+  const lab = $('[data-sky-label]');
+  if (lab) lab.textContent = text;
+  const range = $<HTMLInputElement>('#sky-time');
+  if (range && document.activeElement !== range) range.value = String(s.min);
+  onScroll();
+}
+setInterval(() => { if (skyPick === null) applySky(); }, 60000);
+
+/* ───────── confetti in the three brand colours ───────── */
+const fx = $<HTMLCanvasElement>('#fx');
+function burst(x: number, y: number) {
+  if (!fx || !motion) return;
+  const ctx = fx.getContext('2d');
+  if (!ctx) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  fx.width = innerWidth * dpr; fx.height = innerHeight * dpr;
+  const cols = ['#ff3d6e', '#37e0c4', '#ff7a1a', '#ffd08a'];
+  const ps = Array.from({ length: 34 }, (_, i) => {
+    const a = Math.random() * Math.PI * 2, v = 5 + Math.random() * 9;
+    return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5, c: cols[i % 4], w: 5 + Math.random() * 5, h: 12 + Math.random() * 12 };
+  });
+  const t0 = performance.now();
+  const tick = (now: number) => {
+    const life = (now - t0) / 1100;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (life >= 1) return;
+    ctx.globalAlpha = 1 - life * life;
+    for (const p of ps) {
+      p.vy += 0.45; p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      ctx.beginPath(); (ctx as any).roundRect(-p.w / 2, -p.h / 2, p.w, p.h, p.w / 2); ctx.fill(); ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+document.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest?.('.btn--hot');
+  if (b) burst(e.clientX, e.clientY);
+}, true);
 
 /* ───────── header ───────── */
 const top = $('.top')!;
@@ -69,18 +139,12 @@ burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
 /* ───────── HUD ───────── */
-const tc = $('.hud__tc');
 const sceneEl = $('.hud__scene');
 const bar = $('.hud__bar');
 globalScroll.push((y, vh) => {
   const max = Math.max(1, document.documentElement.scrollHeight - vh);
   const p = clamp(y / max);
   bar?.style.setProperty('--p', p.toFixed(4));
-  if (tc) {
-    const f = Math.round(p * 24 * 150);
-    const pad = (n: number) => String(n).padStart(2, '0');
-    tc.textContent = `TC 00:${pad(Math.floor(f / 1440))}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`;
-  }
 });
 
 /* ───────── cursor ───────── */
@@ -203,13 +267,103 @@ function initPage() {
     $$('[data-sky]', main).forEach((el) => io.observe(el));
     disposers.push(() => io.disconnect());
     sky.setDim(isHome ? 1 : 0.9);
-    const sun = (y: number, vh: number) => {
-      const max = Math.max(1, document.documentElement.scrollHeight - vh);
-      const near = clamp(y / vh);
-      sky!.setSun(isHome ? 0.02 + near * 0.13 + clamp(y / max) * 0.2 : pageSun + near * 0.06);
-    };
-    scrollFns.push(sun);
+    const fixed = main.hasAttribute('data-sun-fixed');
+    scrollFns.push((y, vh) => sky!.setSun((fixed ? pageSun : skySun) + clamp(y / vh) * 0.035));
+    const dial = $('[data-skydial]', main);
+    if (dial) {
+      dial.hidden = false;
+      const range = $<HTMLInputElement>('#sky-time', dial)!;
+      range.addEventListener('input', () => { skyPick = Number(range.value); applySky(); });
+      $('[data-sky-now]', dial)!.addEventListener('click', () => { skyPick = null; applySky(); });
+    }
   }
+  applySky();
+
+  // a pile of things you can throw
+  $$('[data-pit]', main).forEach((pit) => {
+    if (!motion) return;
+    const els = $$('.pill', pit);
+    type B = { el: HTMLElement; w: number; h: number; x: number; y: number; vx: number; vy: number; held: boolean };
+    let bodies: B[] = [], raf = 0, quiet = 0, inView = false, started = false;
+    const start = () => {
+      pit.classList.add('is-live');
+      const W = pit.clientWidth;
+      bodies = els.map((el, i) => {
+        const w = el.offsetWidth, h = el.offsetHeight;
+        return { el, w, h, x: Math.random() * Math.max(1, W - w), y: -h - i * 90, vx: (Math.random() - 0.5) * 6, vy: 0, held: false };
+      });
+      started = true;
+      wake();
+    };
+    const step = () => {
+      raf = 0;
+      const W = pit.clientWidth, H = pit.clientHeight;
+      let energy = 0;
+      for (const b of bodies) {
+        if (b.held) continue;
+        b.vy += 0.7; b.vx *= 0.99; b.x += b.vx; b.y += b.vy;
+        if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * 0.5; }
+        if (b.x + b.w > W) { b.x = W - b.w; b.vx = -Math.abs(b.vx) * 0.5; }
+        if (b.y + b.h > H) { b.y = H - b.h; b.vy = -b.vy * 0.28; b.vx *= 0.86; if (Math.abs(b.vy) < 1.2) b.vy = 0; }
+      }
+      for (let it = 0; it < 4; it++)
+        for (let i = 0; i < bodies.length; i++)
+          for (let j = i + 1; j < bodies.length; j++) {
+            const a = bodies[i], b = bodies[j];
+            const ox = Math.min(a.x + a.w - b.x, b.x + b.w - a.x), oy = Math.min(a.y + a.h - b.y, b.y + b.h - a.y);
+            if (ox <= 0 || oy <= 0) continue;
+            const ma = a.held ? 0 : 1, mb = b.held ? 0 : 1;
+            if (!ma && !mb) continue;
+            const sa = ma / (ma + mb), sb = mb / (ma + mb);
+            if (ox < oy) {
+              const dir = a.x + a.w / 2 < b.x + b.w / 2 ? -1 : 1;
+              a.x += dir * ox * sa; b.x -= dir * ox * sb;
+              const v = (a.vx + b.vx) / 2; a.vx = v + dir * 0.4 * ma; b.vx = v - dir * 0.4 * mb;
+            } else {
+              const dir = a.y + a.h / 2 < b.y + b.h / 2 ? -1 : 1;
+              a.y += dir * oy * sa; b.y -= dir * oy * sb;
+              if (dir < 0) { a.vy = Math.min(a.vy, 0) * 0.3; a.vx *= 0.9; } else { b.vy = Math.min(b.vy, 0) * 0.3; b.vx *= 0.9; }
+            }
+          }
+      for (const b of bodies) {
+        if (b.y + b.h > H) b.y = H - b.h;
+        b.x = clamp(b.x, 0, Math.max(0, W - b.w));
+        energy += Math.abs(b.vx) + Math.abs(b.vy) + (b.held ? 10 : 0);
+        b.el.style.transform = `translate3d(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px,0) rotate(${clamp(b.vx * 1.6, -14, 14).toFixed(1)}deg)`;
+      }
+      quiet = energy < bodies.length * 1.6 ? quiet + 1 : 0;
+      if (quiet < 90 && inView) raf = requestAnimationFrame(step);
+    };
+    const wake = () => { quiet = 0; if (!raf && started) raf = requestAnimationFrame(step); };
+    const io = new IntersectionObserver((es) => {
+      inView = es[0].isIntersecting;
+      if (inView && !started) start(); else if (inView) wake();
+    }, { threshold: 0.25 });
+    io.observe(pit);
+    els.forEach((el, i) => {
+      let ox = 0, oy = 0, lx = 0, ly = 0, lt = 0;
+      el.addEventListener('pointerdown', (e) => {
+        const b = bodies[i]; if (!b) return;
+        const r = pit.getBoundingClientRect();
+        b.held = true; ox = e.clientX - r.left - b.x; oy = e.clientY - r.top - b.y; lx = e.clientX; ly = e.clientY; lt = performance.now();
+        b.vx = b.vy = 0;
+        el.setPointerCapture(e.pointerId); el.classList.add('is-held'); wake();
+      });
+      el.addEventListener('pointermove', (e) => {
+        const b = bodies[i]; if (!b?.held) return;
+        const r = pit.getBoundingClientRect(), now = performance.now(), dt = Math.max(8, now - lt);
+        b.x = e.clientX - r.left - ox; b.y = e.clientY - r.top - oy;
+        b.vx = ((e.clientX - lx) / dt) * 16; b.vy = ((e.clientY - ly) / dt) * 16;
+        lx = e.clientX; ly = e.clientY; lt = now; wake();
+      });
+      const drop = () => { const b = bodies[i]; if (!b) return; b.held = false; b.vx = clamp(b.vx, -40, 40); b.vy = clamp(b.vy, -40, 40); el.classList.remove('is-held'); wake(); };
+      el.addEventListener('pointerup', drop);
+      el.addEventListener('pointercancel', drop);
+    });
+    const onResize = () => wake();
+    addEventListener('resize', onResize);
+    disposers.push(() => { io.disconnect(); cancelAnimationFrame(raf); removeEventListener('resize', onResize); });
+  });
 
   // HUD scene label
   if (sceneEl) {
@@ -377,22 +531,19 @@ function initPage() {
 
 /* ───────── router with a hard cut ───────── */
 const cut = $('.cut')!;
-const cutLabel = $('span', cut)!;
 const live = $('#route-live')!;
 let busy = false;
 const fileFor = (path: string) => (PREVIEW ? '.' + path + 'index.html' : path);
-const nameFor = (path: string) => (path === '/' ? 'Home' : path.split('/').filter(Boolean).pop()!.replace(/-/g, ' '));
 
 async function go(url: URL, push = true) {
   if (busy) return;
   busy = true;
   setMenu(false);
-  cutLabel.textContent = 'Cut to: ' + nameFor(url.pathname);
   cut.classList.add('is-on');
   try {
     const [text] = await Promise.all([
       fetch(fileFor(url.pathname)).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))),
-      wait(motion ? 470 : 0),
+      wait(motion ? 620 : 0),
     ]);
     const doc = new DOMParser().parseFromString(text, 'text/html');
     const next = doc.querySelector('main');

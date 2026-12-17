@@ -1,6 +1,6 @@
 ---
 interface Props { no?: string; label: string; tag?: string }
-const { no, label, tag = 'p' } = Astro.props;
+const { label, tag = 'p' } = Astro.props;
 const Tag = tag as any;
 ---
-<Tag class="mono slate">{no && <b>{no}</b>}{no && <i></i>}<span data-scramble>{label}</span></Tag>
+<Tag class="mono slate"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-scramble>{label}</span></Tag>
