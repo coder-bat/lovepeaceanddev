@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Btn from '../components/Btn.astro';
+import Cta from '../components/Cta.astro';
+import { svc } from '../data/site';
+const needs = [
+  ['Make "try a class" obvious', 'Put your intro offer (for example, a first-week pass) and one clear "Book" button at the top of the home page and on every class page. Don\'t make visitors find it in a menu.'],
+  ['Link to your booking system, or embed it carefully', 'Mindbody, Glofox, PushPress, Square and similar widgets can be heavy. Embedding the full timetable on your home page often makes the whole site slower. A fast option is a short "this week\'s classes" summary with a button through to the booking page, plus the full embed only on your Timetable page.'],
+  ['One page per class type', '"Reformer Pilates", "Mat Pilates", "Strength", "Prenatal" and so on. Each page explains who the class suits, intensity, what to bring and price, and links to booking. These pages are also what people find on Google when they search for a class type plus a suburb.'],
+  ['Show prices, or at least "from" prices', 'Visitors comparing studios often leave if they can\'t find a price. A simple table of casual, pack and membership prices, with your cancellation policy, answers the most common question before anyone has to message you.'],
+  ['Location and parking', 'A short "Getting here" section with the suburb, parking and public transport details, and the same name and address details as your Google Business Profile.'],
+  ['Instructors with real bios', 'Photos and qualifications build trust. Keep them short and current.'],
+  ['Accessibility', 'Readable text contrast, buttons large enough to tap, and descriptions on images help everyone, including people with low vision. They also tend to improve how search engines read your site.'],
+  ['Keep your Google Business Profile in sync', 'Hours, holiday closures and your website link should match. Post class updates there too; it\'s free.'],
+];
+const offers = [
+  ['website-fix-up', 'Speed, mobile and Book-button fixes. Your design stays.'],
+  ['site-rebuild', 'Class pages, timetable, redirects and local SEO.'],
+  ['automation-starter', 'Welcome emails after a first booking, re-book nudges after a missed class.'],
+  ['care-plan', 'Updates, monitoring and small timetable or price edits.'],
+];
+---
+<Base title="Fitness & Pilates Studio Websites, Newcastle | Love Peace and Dev" description="What a Newcastle fitness, Pilates, yoga or PT studio website needs: fast timetables, clear intro offers and easy booking. Field report on 11 local studio sites, plus fixed prices." sun={0.2}>
+  <PageHead crumbs={[{ label: 'Fitness & Pilates' }]} slate="Field guide · Fitness, Pilates, yoga & PT" size="d-l" lead="Your next client is on a phone, comparing two or three studios. Your site has seconds to answer: what classes, when, and how do I try one?">
+    <Fragment slot="title">Websites for Newcastle fitness and <span class="it grad">Pilates</span> studios</Fragment>
+    <div class="btns"><Btn href="/health-check/" label="Check my studio site free" variant="hot" cursor="Free" /></div>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="Field report">
+    <div class="wrap stack">
+      <Slate label="Field report · Oct 2026" />
+      <h2 class="display d-l" data-split>What we found on local <span class="it grad">studio</span> sites</h2>
+      <p class="lead" data-reveal>We tested 11 Newcastle-area studio websites with Google's Lighthouse on its standard (deliberately slow) mobile setting.</p>
+      <ul class="bigstats mt-s">
+        <li data-reveal><b data-count="8">8</b>took more than 4 seconds to show their main content.</li>
+        <li data-reveal style="--d:.1"><b data-count="6">6</b>scored under 50 out of 100 for performance.</li>
+        <li data-reveal style="--d:.2"><b data-count="2">2</b>scored above 90. So a fast studio site is possible, booking system and all.</li>
+      </ul>
+      <div class="fixbox" data-reveal id="method"><span class="mono">How we tested</span><p>Sites came from public directory listings, OpenStreetMap and web search. Lighthouse is a free Google tool anyone can run in Chrome. It's a small sample, so treat it as a snapshot, not a survey.</p></div>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="Shot list">
+    <div class="wrap">
+      <Slate label="Shot list" />
+      <h2 class="display d-l" data-split>8 things your studio site <span class="it grad">needs</span></h2>
+      <ol class="numlist mt">{needs.map(([t, d]) => <li data-reveal><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="scene" data-scene="How we can help">
+    <div class="wrap stack">
+      <Slate label="How we can help" />
+      <h2 class="display d-l" data-split>Fixed prices for <span class="it grad">studios</span></h2>
+      <div class="cols2">
+        {offers.map(([slug, d], i) => { const s = svc(slug); return (
+          <a class="card" href={`/services/${s.slug}/`} data-reveal style={`--d:${(i % 2) * 0.08}`} data-cursor="Open">
+            <h3 class="display">{s.name}</h3><p>{d}</p>
+            <p class="price">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></p>
+          </a>
+        ); })}
+      </div>
+      <Cta primary="Get a free studio health check" />
+    </div>
+  </section>
+</Base>

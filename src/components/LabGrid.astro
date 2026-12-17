@@ -1,0 +1,17 @@
+---
+import { labs } from '../data/site';
+---
+<ul class="cols3 mt">
+  {labs.map((l, i) => (
+    <li class="card" data-reveal style={`--d:${(i % 3) * 0.08}`}>
+      <span class="mono">Lab {String(i + 1).padStart(2, '0')} · {l.kind}</span>
+      <h3 class="display">{l.name}</h3>
+      <p>{l.d}</p>
+      <p class="mono mute" style="margin-top:14px">{l.stack}</p>
+      <p class="btns" style="margin-top:16px">
+        <a class="mono ulink" href={l.src} rel="noopener" data-cursor="GitHub">Source<span class="sr"> code for {l.name}</span> ↗</a>
+        {l.demo && <a class="mono ulink" href={l.demo} rel="noopener">Live demo<span class="sr"> of {l.name}</span> ↗</a>}
+      </p>
+    </li>
+  ))}
+</ul>

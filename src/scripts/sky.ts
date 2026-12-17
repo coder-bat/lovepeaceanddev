@@ -1,0 +1,163 @@
+// The living backdrop: sunrise over the ocean off Nobbys, drawn in one fragment shader.
+// One full-screen triangle, low internal resolution, paused whenever no "sky window" is on screen.
+
+const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+
+const FRAG = `
+precision highp float;
+uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uSun;uniform float uDim;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.02+vec2(17.1,9.2);a*=.5;}return s;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes;float asp=uRes.x/uRes.y;
+  vec2 p=vec2((uv.x-.5)*asp,uv.y);
+  float t=uTime;
+  float hz=.36+(uMouse.y-.5)*.015;
+  float sx=min(.24*asp,.5)+(uMouse.x-.5)*.035;
+  vec2 sun=vec2(sx,hz+uSun);
+  float day=smoothstep(-.1,.34,uSun);
+  float ds=length(p-sun);
+  vec3 top=mix(vec3(.03,.028,.055),vec3(.09,.07,.2),day);
+  vec3 mid=mix(vec3(.16,.05,.17),vec3(.42,.14,.36),day);
+  vec3 low=mix(vec3(.75,.16,.3),vec3(1.,.3,.42),day);
+  vec3 hor=mix(vec3(.9,.36,.08),vec3(1.,.56,.16),day);
+  vec3 gold=vec3(1.,.82,.54);
+  vec3 col;
+  if(p.y>=hz){
+    float h=(p.y-hz)/(1.-hz);
+    col=mix(hor,low,smoothstep(0.,.16,h));
+    col=mix(col,mid,smoothstep(.08,.48,h));
+    col=mix(col,top,smoothstep(.34,1.,h));
+    // stars fade as the sun climbs
+    vec2 g=floor(gl_FragCoord.xy);
+    float st=step(.9988,hash(g))*smoothstep(.45,1.,h)*(1.-day)*(.35+.3*sin(t*2.+hash(g)*40.));
+    col+=st;
+    // sun glow, rays, disc
+    col+=gold*exp(-ds*5.5)*.85+hor*exp(-ds*2.)*.4;
+    float a=atan(p.y-sun.y,p.x-sun.x);
+    col+=gold*noise(vec2(a*7.,t*.06))*exp(-ds*2.6)*.16;
+    float disc=smoothstep(.089,.085,ds);
+    col=mix(col,mix(vec3(1.,.97,.9),vec3(1.,.84,.6),smoothstep(0.,.09,ds)),disc);
+    // clouds lit from below
+    float c=fbm(vec2(p.x*1.5+t*.012,h*7.-t*.004));
+    c=smoothstep(.48,.82,c)*smoothstep(0.,.12,h)*(1.-smoothstep(.55,.95,h));
+    vec3 cc=mix(vec3(.11,.04,.13),mix(low,gold,.55),exp(-ds*1.8));
+    col=mix(col,cc,c*.62*(1.-disc));
+    // anamorphic streak
+    col+=vec3(.22,.88,.77)*exp(-abs(p.y-sun.y)*46.)*exp(-abs(p.x-sun.x)*1.4)*.16*day;
+  }else{
+    float z=(hz-p.y)/hz;
+    float wx=p.x/(z+.06);
+    float n=fbm(vec2(wx*1.4,7./(z+.09)+t*.32));
+    vec3 deep=vec3(.02,.045,.075);
+    col=mix(mix(hor,low,.35)*.5,deep,smoothstep(0.,.55,z));
+    float vis=smoothstep(-.1,.02,uSun);
+    float w=.035+z*.26;
+    float dx=(p.x-sun.x)/w;
+    float streak=exp(-dx*dx)*(.3+.7*smoothstep(.34,.72,n))*(1.-z*.55)*vis;
+    col+=mix(gold,hor,z)*streak*.95;
+    col+=gold*pow(n,7.)*exp(-dx*dx*.3)*1.6*vis*(1.-z);
+    col+=vec3(.22,.88,.77)*.045*n*z;
+    col+=low*.06*smoothstep(.55,.8,n)*(1.-z);
+  }
+  col+=hor*exp(-abs(p.y-hz)*70.)*.28;
+  // Nobbys headland + lighthouse, far right
+  float hx=min(.43*asp,.5*asp-.07);
+  float hill=hz+.03*exp(-pow((p.x-hx)/.075,2.))+.004*step(hx-.42,p.x);
+  float px=1.5/uRes.y;
+  float land=smoothstep(hill+px,hill-px,p.y)*step(hz-.002,p.y)*smoothstep(hx-.42-px,hx-.42+px,p.x);
+  float tower=smoothstep(.0035+px,.0035-px,abs(p.x-hx))*step(p.y,hz+.062)*step(hz,p.y);
+  float cap=smoothstep(.006+px,.006-px,abs(p.x-hx))*smoothstep(.004+px,.004-px,abs(p.y-(hz+.064)));
+  col=mix(col,vec3(.03,.02,.04),max(land,max(tower,cap)));
+  float flash=pow(max(0.,sin(t*.9)),24.);
+  float dl=length(p-vec2(hx,hz+.064));
+  col+=vec3(1.,.96,.85)*(exp(-dl*120.)*.7+exp(-dl*22.)*.25)*flash;
+  // lens
+  col*=1.-.42*dot(uv-.5,uv-.5)*1.6;
+  col+=(hash(gl_FragCoord.xy+fract(t)*91.7)-.5)*.03;
+  gl_FragColor=vec4(col*uDim,1.);
+}`;
+
+export type Sky = { setSun(v: number): void; setDim(v: number): void; setActive(on: boolean): void };
+
+export function createSky(canvas: HTMLCanvasElement, reduced: boolean): Sky | null {
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) return null;
+  const sh = (type: number, src: string) => {
+    const s = gl.createShader(type)!;
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  };
+  const vs = sh(gl.VERTEX_SHADER, VERT);
+  const fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram()!;
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = (n: string) => gl.getUniformLocation(prog, n);
+  const uRes = U('uRes'), uTime = U('uTime'), uMouse = U('uMouse'), uSun = U('uSun'), uDim = U('uDim');
+
+  let sun = 0.03, sunT = 0.03, dim = 1, dimT = 1;
+  let mx = 0.5, my = 0.5, mxT = 0.5, myT = 0.5;
+  let active = true, visible = !document.hidden, raf = 0, last = 0;
+  const t0 = performance.now();
+
+  const resize = () => {
+    const scale = Math.min(1, Math.sqrt(1.1e6 / (innerWidth * innerHeight)));
+    const w = Math.max(2, Math.round(innerWidth * scale));
+    const h = Math.max(2, Math.round(innerHeight * scale));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  };
+  const draw = (now: number) => {
+    sun += (sunT - sun) * 0.06;
+    dim += (dimT - dim) * 0.08;
+    mx += (mxT - mx) * 0.05;
+    my += (myT - my) * 0.05;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, reduced ? 8 : (now - t0) / 1000);
+    gl.uniform2f(uMouse, mx, my);
+    gl.uniform1f(uSun, sun);
+    gl.uniform1f(uDim, dim);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const loop = (now: number) => {
+    raf = 0;
+    if (!active || !visible) return;
+    if (now - last > 30) {
+      last = now;
+      draw(now);
+    }
+    if (!reduced) raf = requestAnimationFrame(loop);
+  };
+  const kick = () => {
+    if (!raf && active && visible) raf = requestAnimationFrame(loop);
+  };
+  resize();
+  draw(performance.now());
+  canvas.style.background = 'none';
+  addEventListener('resize', () => { resize(); if (reduced) draw(0); else kick(); });
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; kick(); });
+  if (!reduced)
+    addEventListener('pointermove', (e) => { mxT = e.clientX / innerWidth; myT = 1 - e.clientY / innerHeight; }, { passive: true });
+  kick();
+  return {
+    setSun(v) { sunT = v; if (reduced) { sun = v; draw(0); } },
+    setDim(v) { dimT = v; if (reduced) { dim = v; draw(0); } },
+    setActive(on) { active = on; kick(); },
+  };
+}

@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import Slate from '../../components/Slate.astro';
+import Btn from '../../components/Btn.astro';
+import Faq from '../../components/Faq.astro';
+import Promise from '../../components/Promise.astro';
+import Cta from '../../components/Cta.astro';
+import { site, services } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s, i) => ({ params: { slug: s.slug }, props: { s, next: services[(i + 1) % services.length] } }));
+}
+const { s, next } = Astro.props;
+const fine = s.mode === 'buy'
+  ? 'Secure checkout by Stripe. We never see your card details. No GST.'
+  : 'Free written scope within 2 business days. Then a 50% deposit by Stripe to start (A$395 for Automation; A$695 for a Rebuild), rest on delivery.';
+---
+<Base title={`${s.name}: ${s.price}${s.per ? '/month' : ''} | Love Peace and Dev`} description={`${s.lead} ${s.price}${s.per ? ' per month' : ''}, fixed price, no GST.`} sun={0.1 + Number(s.no) * 0.03}>
+  <header class="phead" data-sky data-scene={`Feature ${s.no}`}>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb">
+        <ol class="mono crumbs"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><span aria-current="page">{s.name}</span></li></ol>
+      </nav>
+      <div class="svchead">
+        <div>
+          <Slate no={`Feature ${s.no}`} label={s.reel} />
+          <h1 class="display d-xl" data-split>{s.name}</h1>
+          <p class="it grad" style="font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.05;margin-top:14px;--d:.2;display:inline-block" data-reveal>{s.tagline}</p>
+          <p class="lead" data-reveal style="--d:.3">{s.lead}</p>
+        </div>
+        <aside class="ticket" data-reveal style="--d:.35" aria-label="Price">
+          <p class="mono mute">Admit one business</p>
+          <p class="ticket__price" style="margin-top:14px">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></p>
+          <p class="fine">{site.gstNote}</p>
+          <hr />
+          {s.mode === 'buy' ? (
+            <>
+              <Btn href={s.stripe} label={s.buyLabel} variant="hot" external cursor="Buy" />
+              <Btn href="/contact/" label="Ask a question first" variant="ghost" />
+            </>
+          ) : (
+            <>
+              <Btn href={`/health-check/?service=${s.slug}`} label="Get my fixed quote" variant="hot" cursor="Free" />
+              <Btn href={s.stripe} label={s.buyLabel} variant="ghost" external cursor="Pay" />
+            </>
+          )}
+          <p class="fine">{fine}</p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section class="scene scene--tight" style="padding-top:0" data-scene="The details">
+    <div class="wrap">
+      <dl class="specs" data-reveal>
+        <div><dt class="mono">Turnaround</dt><dd>{s.turnaround}</dd></div>
+        <div><dt class="mono">How to start</dt><dd>{s.start}</dd></div>
+        <div><dt class="mono">Ownership</dt><dd>{s.ownership}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene scene--tight" data-scene="What's included">
+    <div class="wrap split">
+      <div>
+        <Slate label="In the box" />
+        <h2 class="display d-l" data-split>What's <span class="it grad">included.</span></h2>
+      </div>
+      <ol class="inc">{s.included.map((x) => <li>{x}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="scene scene--alt" data-scene="Good to know">
+    <div class="wrap">
+      <Slate label="Good to know" />
+      <div class="cols3">
+        <div class="card" data-reveal><span class="mono">Who it's for</span><p>{s.whoFor}</p></div>
+        <div class="card" data-reveal style="--d:.08"><span class="mono">Not included</span><ul>{s.notIncluded.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="card" data-reveal style="--d:.16"><span class="mono">How it works</span><ol>{s.steps.map((x) => <li>{x}</li>)}</ol></div>
+      </div>
+      <div class="split mt">
+        <div><h2 class="display d-m" data-split>Questions about the <span class="it grad">{s.name}.</span></h2></div>
+        <Faq items={s.faq} />
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="The happy ending">
+    <div class="wrap stack">
+      <Promise />
+      <Cta primary="Not sure? Free health check first" />
+    </div>
+  </section>
+
+  <section class="scene scene--alt scene--tight" data-scene="Coming up next">
+    <div class="wrap">
+      <a class="nextup" href={`/services/${next.slug}/`} data-cursor="Next">
+        <div>
+          <p class="mono mute" style="margin-bottom:14px">Next feature</p>
+          <h2 class="display d-xl">{next.name}</h2>
+        </div>
+        <span class="price">{next.price}{next.per ? <small>per month</small> : ''}</span>
+      </a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Arrow from '../components/Arrow.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact | Love Peace and Dev" description="Questions about a service, a quote or your site? Send Love Peace and Dev a message. We reply within 1 business day, Monday to Friday." sun={0.18}>
+  <PageHead crumbs={[{ label: 'Contact' }]} slate="Direct line" lead="Questions about a service, a quote or your site? Send a message. We'll reply within 1 business day.">
+    <Fragment slot="title">Get in <span class="it grad">touch</span></Fragment>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="Send a message">
+    <div class="wrap formgrid">
+      <dl class="facts" data-reveal>
+        <div><dt><a class="ulink" href={`mailto:${site.email}`}>{site.email}</a></dt><dd>Email us any time.</dd></div>
+        <div><dt>{site.hours}</dt><dd>{site.hoursNote} We reply within 1 business day.</dd></div>
+        <div><dt>{site.base}</dt><dd>{site.area}</dd></div>
+        <div><dt>Want feedback on your site?</dt><dd><a class="ulink" href="/health-check/">Request the free health check instead.</a> It's quicker.</dd></div>
+      </dl>
+      <form class="form" action={site.formAction} method="post" data-form data-reveal style="--d:.1">
+        <input type="hidden" name="form" value="contact" />
+        <div class="field field--half"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" required /></div>
+        <div class="field field--half"><label for="c-business">Business (optional)</label><input id="c-business" name="business" type="text" autocomplete="organization" /></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="c-message">How can we help?</label><textarea id="c-message" name="message" rows="5" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="c-site">Leave this empty</label><input id="c-site" name="company_site" type="text" tabindex="-1" autocomplete="off" /></div>
+        <button class="btn btn--hot" type="submit" data-cursor="Send"><span class="btn__t">Send message</span><span class="arr"><Arrow /></span></button>
+        <p class="fine">We use your details only to reply. See our <a class="ulink" href="/privacy/">privacy policy</a>.</p>
+      </form>
+    </div>
+  </section>
+</Base>

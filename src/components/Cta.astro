@@ -1,0 +1,10 @@
+---
+import Btn from './Btn.astro';
+interface Props { primary?: string; primaryHref?: string; prices?: boolean }
+const { primary = 'Get a free health check', primaryHref = '/health-check/', prices = false } = Astro.props;
+---
+<div class="btns" data-reveal>
+  <Btn href={primaryHref} label={primary} variant="hot" cursor="Free" />
+  {prices && <Btn href="/services/" label="See prices" variant="ghost" />}
+  <Btn href="/contact/" label="Ask a question" variant="ghost" />
+</div>

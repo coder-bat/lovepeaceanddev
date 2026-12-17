@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import LabGrid from '../components/LabGrid.astro';
+import { labs } from '../data/site';
+---
+<Base title="Studio Labs | Love Peace and Dev" description="Studio Labs: apps, tools and experiments from Love Peace and Dev. Where we try ideas before they reach client work. Our own projects, not client work." sun={0.3}>
+  <PageHead crumbs={[{ label: 'Studio Labs' }]} slate="The cutting room" lead="Where we try ideas before they reach client work. These are our own projects, not client work.">
+    <Fragment slot="title">Studio <span class="it grad">Labs</span></Fragment>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="Experiments">
+    <div class="wrap">
+      <Slate label={`${labs.length} experiments and tools`} />
+      <h2 class="display d-l" data-split>All <span class="it grad">experiments</span></h2>
+      <LabGrid />
+    </div>
+  </section>
+</Base>

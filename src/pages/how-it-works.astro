@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Btn from '../components/Btn.astro';
+import Faq from '../components/Faq.astro';
+import Promise from '../components/Promise.astro';
+import { site, faqs } from '../data/site';
+const steps = [
+  { t: 'Free health check', d: 'Send your link. Get a plain-English report within 2 business days.' },
+  { t: 'Fixed price', d: 'Small jobs: buy online. Bigger jobs: a free written quote, then a 50% deposit.' },
+  { t: 'Your details', d: 'A short questionnaire, plus access shared safely. Never email us passwords.' },
+  { t: 'We build on a preview', d: 'AI handles the routine work. We check every change by hand.' },
+  { t: 'You review', d: 'Two rounds of changes on site builds. Nothing goes live without your OK.' },
+  { t: 'Launch and handover', d: 'A walkthrough video and a one-page guide. The result is yours.' },
+];
+---
+<Base title="How it works | Love Peace and Dev" description="Six steps from first look to launch. You always know the price, the timeline and what happens next. Plus how we use AI, and straight answers to common questions." sun={0.22}>
+  <PageHead crumbs={[{ label: 'How it works' }]} slate="The storyboard" lead="Six steps from first look to launch. You always know the price, the timeline and what happens next.">
+    <Fragment slot="title">How it <span class="it grad">works</span></Fragment>
+  </PageHead>
+  <section class="scene scene--tight" style="padding-top:0" data-scene="Six frames">
+    <div class="strip" style="margin-top:0">
+      <ol class="frames" style="--n:3">
+        {steps.map((s, i) => (
+          <li class="frame" data-reveal style={`--d:${(i % 3) * 0.1}`}>
+            <p class="mono frame__n"><span>Frame {String(i + 1).padStart(2, '0')}</span><span>/ 06</span></p>
+            <div><h2 class="display" style="font-size:clamp(1.9rem,3vw,3rem);margin-bottom:10px">{s.t}</h2><p>{s.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="wrap mt"><Btn href="/health-check/" label="Start with a free health check" variant="hot" cursor="Free" /></div>
+  </section>
+  <section class="scene scene--alt" data-scene="Under the hood">
+    <div class="wrap split">
+      <div>
+        <Slate label="Under the hood" />
+        <h2 class="display d-l" data-split>How we use <span class="it grad">AI</span></h2>
+      </div>
+      <ol class="inc">
+        <li>For routine work: first drafts of page copy, image compression, code and checks.</li>
+        <li>We review every change by hand. You approve all words before they go live.</li>
+        <li>Your clients' personal details never go into AI tools.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="scene" id="faq" data-scene="Questions">
+    <div class="wrap split">
+      <div>
+        <Slate label="Questions" />
+        <h2 class="display d-l" data-split>Good questions, <span class="it grad">straight</span> answers</h2>
+        <p class="mute mt-s" data-reveal>Still wondering? <a class="ulink" href="/contact/">Send us a message</a> or email <a class="ulink" href={`mailto:${site.email}`}>{site.email}</a>. We reply within 1 business day.</p>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="The happy ending"><div class="wrap"><Promise /></div></section>
+</Base>

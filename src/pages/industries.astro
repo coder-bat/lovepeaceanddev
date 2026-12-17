@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Cta from '../components/Cta.astro';
+import Arrow from '../components/Arrow.astro';
+import { industries } from '../data/site';
+const also = ['Cafés & restaurants', 'Trades & home services', 'Clinics & allied health', 'Retail & local shops', 'Professional services', 'Community groups'];
+---
+<Base title="Who we help | Love Peace and Dev" description="Websites for Newcastle and Hunter local businesses: studios, salons, cafés, trades, clinics, shops and more. Fast to load, easy to book, call or ask for a quote." sun={0.2}>
+  <PageHead crumbs={[{ label: 'Who we help' }]} slate="The cast" lead="If customers find you on Google or a phone, your site should load fast and make it easy to book, call or ask for a quote. That's what we build.">
+    <Fragment slot="title">Websites for <span class="it grad">local</span> businesses</Fragment>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="Industry guides">
+    <div class="wrap">
+      <Slate label="Industry guides" />
+      <h2 class="display d-l" data-split>What your site needs, <span class="it grad">by industry.</span></h2>
+      <div class="rows mt">
+        {industries.map((r, i) => (
+          <a class="rowlink" href={r.href} data-reveal data-cursor="Read">
+            <span class="mono mute">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="display">{r.t}</h3>
+            <p class="mute">{r.d}</p>
+            <span class="go" aria-hidden="true"><Arrow /></span>
+          </a>
+        ))}
+      </div>
+      <p class="mono mute mt-s">More guides coming as we write them.</p>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="Everyone else">
+    <div class="wrap stack">
+      <Slate label="Also" />
+      <h2 class="display d-l" data-split>Every other <span class="it grad">local</span> business</h2>
+      <p class="lead" data-reveal>No guide for your industry yet? The same fixed-price services work for most local businesses.</p>
+      <ul class="chips" data-reveal>{also.map((a) => <li class="mono chip">{a}</li>)}</ul>
+      <Cta prices />
+    </div>
+  </section>
+</Base>

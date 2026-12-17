@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Slate from '../../components/Slate.astro';
+import Promise from '../../components/Promise.astro';
+import Cta from '../../components/Cta.astro';
+import Arrow from '../../components/Arrow.astro';
+import { site, services } from '../../data/site';
+---
+<Base title="Services and prices | Love Peace and Dev" description="Six fixed-price services for Newcastle and Hunter local businesses, from A$190 to A$1,390, plus a A$49/month care plan. Every price and what's included is on the page." sun={0.16}>
+  <PageHead crumbs={[{ label: 'Services' }]} slate="Now showing" lead="Every price is on the page, and so is what's included. Tap one for the full details.">
+    <Fragment slot="title">Six services. <span class="it grad">Fixed</span> prices.</Fragment>
+  </PageHead>
+
+  <section class="scene scene--tight" data-scene="The line-up">
+    <div class="wrap">
+      <div class="rows">
+        {services.map((s, i) => (
+          <a class="rowlink" href={`/services/${s.slug}/`} data-reveal style={`--d:${i * 0.05}`} data-cursor="Open">
+            <span class="mono mute">{s.no}</span>
+            <div>
+              <h2 class="display" style="font-size:clamp(2rem,4.4vw,4.2rem)">{s.name}</h2>
+              <p class="mono mute" style="margin-top:8px">Feature {s.no} · {s.reel} · {s.tagline}</p>
+            </div>
+            <p class="mute">{s.blurb}</p>
+            <span class="price" style="text-align:right">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></span>
+          </a>
+        ))}
+      </div>
+      <div class="gst" data-reveal>
+        <span class="mono">No GST charged</span>
+        <p>{site.gstNote}</p>
+        <ul class="mono ticks" style="margin:0"><li>Secure Stripe checkout</li><li>You own the result</li><li>14-day fix-or-refund promise</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--alt" data-scene="Side by side">
+    <div class="wrap">
+      <Slate label="Turnaround starts once we have your answers and access" />
+      <h2 class="display d-l" data-split>Compare all six <span class="it grad">at a glance.</span></h2>
+      <div class="tablewrap" data-reveal tabindex="0" role="region" aria-label="Service comparison">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">Turnaround</th><th scope="col">How to start</th></tr></thead>
+          <tbody>
+            {services.map((s) => (
+              <tr>
+                <th scope="row"><a class="ulink" href={`/services/${s.slug}/`}>{s.name}</a></th>
+                <td>{s.price}{s.per ? '/month' : ''}</td>
+                <td>{s.turnaround}</td>
+                <td>{s.startShort}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="The happy ending">
+    <div class="wrap stack">
+      <Promise />
+      <Cta primary="Not sure? Get a free health check" />
+    </div>
+  </section>
+</Base>

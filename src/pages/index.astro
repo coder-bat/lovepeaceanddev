@@ -1,0 +1,226 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import Slate from '../components/Slate.astro';
+import Faq from '../components/Faq.astro';
+import Promise from '../components/Promise.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, services, faqs, trust, industries } from '../data/site';
+
+const rot = ['local businesses.', 'cafés.', 'tradies.', 'clinics.', 'salons.', 'studios.'];
+const strip = ['Fixed prices', 'Human-checked', 'You own your site', 'Booking built in', 'Secure Stripe checkout', 'Newcastle · Lake Macquarie · Hunter'];
+const wallA = ['Cafés', 'Tradies', 'Clinics', 'Studios', 'Salons', 'Retail', 'Pilates', 'Beauty'];
+const wallB = ['Salons', 'Retail', 'Pilates', 'Beauty', 'Cafés', 'Tradies', 'Clinics', 'Studios'];
+const steps = [
+  { t: 'Scan', d: 'A free written check of your site, within 2 business days.' },
+  { t: 'Pick', d: 'A fixed price, shown upfront. Pay securely online.' },
+  { t: 'Build', d: 'We build on a private preview. Nothing goes live until you approve.' },
+  { t: 'Launch', d: 'Live, with a walkthrough video. The site is yours.' },
+];
+const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'];
+---
+<Base
+  title="Web Design Newcastle & Lake Macquarie | Love Peace and Dev"
+  description="Fast, fixed-price websites for Newcastle, Lake Macquarie and Hunter local businesses. From A$290, built in Newcastle, checked by hand before launch. You own everything."
+  page="home"
+  sun={0.02}
+>
+  <section class="hero" data-sky data-scene="Opening titles">
+    <div class="wrap">
+      <p class="mono hero__kicker"><span>Newcastle</span><span>Lake Macquarie</span><span>Hunter</span></p>
+      <h1 class="display" style="font-size:clamp(3.4rem,min(11.4vw,19svh),12rem)">
+        <span class="row"><span style="--i:0">Fast websites</span></span>
+        <span class="row"><span style="--i:1">for Newcastle</span></span>
+        <span class="row"><span style="--i:2">
+          <span class="sr">local businesses.</span>
+          <span class="rot it" aria-hidden="true" style="font-size:.84em">{rot.map((w) => <span class="grad">{w}</span>)}</span>
+        </span></span>
+      </h1>
+      <div class="hero__sub">
+        <div>
+          <p class="lead">Fixed prices from <strong>A$290</strong>. Built in Newcastle, checked by hand before launch. You own everything.</p>
+          <ul class="mono ticks">
+            <li>Prices shown upfront</li>
+            <li>Fix-or-refund promise</li>
+            <li>Reply within 1 business day</li>
+          </ul>
+        </div>
+        <div class="btns">
+          <Btn href="/health-check/" label="Get a free health check" variant="hot" cursor="Free" />
+          <Btn href="/services/" label="See prices" variant="ghost" />
+        </div>
+      </div>
+      <p class="billing" aria-hidden="true">
+        <span>A Love Peace and Dev production · Fixed prices · Human-checked · You own your site</span>
+        <span class="scrollcue">Scroll to roll</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true">
+    {[0, 1, 2].map(() => <div class="marq__in">{strip.map((s) => <><span>{s}</span><i></i></>)}</div>)}
+  </div>
+  <ul class="sr">{strip.map((s) => <li>{s}</li>)}</ul>
+
+  <section class="scene" data-scene="The problem" data-scan>
+    <span class="scanline" aria-hidden="true"></span>
+    <div class="wrap">
+      <Slate no="SC 01" label="We scanned local sites" />
+      <h2 class="display d-xl" data-split>Plenty of local sites are <span class="it grad">slow</span> or broken.</h2>
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <p class="stat__n"><span data-count="8">8</span><em>/11</em></p>
+          <div class="cells" aria-hidden="true">{Array.from({ length: 11 }, (_, i) => <i class={i < 8 ? 'bad' : ''} style={`--i:${i}`}></i>)}</div>
+          <p>studio sites took 4+ seconds to show on a phone.</p>
+        </div>
+        <div class="stat" data-reveal style="--d:.12">
+          <p class="stat__n"><span data-count="9">9</span><em>/17</em></p>
+          <div class="cells" aria-hidden="true">{Array.from({ length: 17 }, (_, i) => <i class={i < 9 ? 'bad' : ''} style={`--i:${i}`}></i>)}</div>
+          <p>salon web addresses we checked no longer worked.</p>
+        </div>
+      </div>
+      <div class="gst" data-reveal>
+        <span class="mono">Small Oct 2026 sample</span>
+        <p>Method on the <a class="ulink" href="/fitness-studios/">studio</a> and <a class="ulink" href="/hair-and-beauty/">salon</a> guides.</p>
+        <Btn href="/health-check/" label="Check my site free" variant="bone" cursor="Scan" />
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--alt reelwrap" data-scene="Now showing" id="prices">
+    <div class="wrap reelhead">
+      <div>
+        <Slate no="SC 02" label="Six services, fixed prices" />
+        <h2 class="display d-xl" data-split>Now <span class="it grad">showing.</span></h2>
+      </div>
+      <div class="reelnav">
+        <button type="button" data-dir="-1" aria-label="Previous service"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M11 6H1M5 2 1 6l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <span class="mono" aria-hidden="true">01 / 06</span>
+        <button type="button" data-dir="1" aria-label="Next service"><Arrow /></button>
+      </div>
+    </div>
+    <div class="reel" tabindex="0" role="group" aria-label="Services and prices">
+      {services.map((s, i) => (
+        <a class="poster" href={`/services/${s.slug}/`} data-cursor="Open" style={`--c1:${s.hue[0]};--c2:${s.hue[1]};--sx:${sunPos[i].split(' ')[0]};--sy:${sunPos[i].split(' ')[1]}`}>
+          <span class="poster__art" aria-hidden="true"></span>
+          <span class="poster__glare" aria-hidden="true"></span>
+          <span class="poster__no" aria-hidden="true">{s.no}</span>
+          <span class="mono poster__top"><span>Feature {s.no}</span><span>{s.reel}</span></span>
+          <span class="poster__body">
+            <h3 class="display">{s.name}</h3>
+            <span class="poster__tag">{s.tagline}</span>
+            <span class="poster__row">
+              <span class="price">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></span>
+              <span class="mono poster__go">What's included</span>
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="wrap">
+      <div class="gst" data-reveal>
+        <span class="mono">No GST charged</span>
+        <p>{site.gstNote}</p>
+        <Btn href="/services/" label="Compare all six" variant="ghost" />
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="Why it costs less">
+    <div class="wrap">
+      <Slate no="SC 03" label="Why it costs less" />
+      <p class="say" data-lit>AI does the grunt work. We check every change <em>by hand.</em> Fixed packages, no agency overheads. So you pay less.</p>
+    </div>
+  </section>
+
+  <section class="scene scene--alt" data-scene="The cast">
+    <div class="wrap">
+      <Slate no="SC 04" label="Who we help" />
+      <h2 class="display d-l" data-split>Local businesses that need a site that <span class="it grad">works.</span></h2>
+    </div>
+    <div class="wall" aria-hidden="true">
+      <div class="wall__row">{[...wallA, ...wallA, ...wallA].map((w) => <span>{w}</span>)}</div>
+      <div class="wall__row">{[...wallB, ...wallB, ...wallB].map((w) => <span>{w}</span>)}</div>
+    </div>
+    <div class="wrap">
+      <div class="rows">
+        {[...industries, { href: '/industries/', t: 'Every other local business', d: 'Cafés, trades, clinics, shops and more.' }].map((r, i) => (
+          <a class="rowlink" href={r.href} data-reveal style={`--d:${i * 0.08}`}>
+            <span class="mono mute">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="display">{r.t}</h3>
+            <p class="mute">{r.d}</p>
+            <span class="go" aria-hidden="true"><Arrow /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="The storyboard">
+    <div class="wrap">
+      <Slate no="SC 05" label="Four steps. No surprises." />
+      <h2 class="display d-xl" data-split>The <span class="it grad">storyboard.</span></h2>
+    </div>
+    <div class="strip">
+      <ol class="frames">
+        {steps.map((s, i) => (
+          <li class="frame" data-reveal style={`--d:${i * 0.1}`}>
+            <p class="mono frame__n"><span>Frame {String(i + 1).padStart(2, '0')}</span><span>/ 04</span></p>
+            <div>
+              <h3 class="display">{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="wrap mt-s">
+      <a class="mono ulink" href="/how-it-works/">The full process, and how we use AI →</a>
+    </div>
+  </section>
+
+  <section class="scene scene--alt" data-scene="The happy ending">
+    <div class="wrap">
+      <Promise />
+      <ul class="tiles">
+        {trust.map((t) => (
+          <li class="tile"><h3 class="display">{t.t}</h3><p>{t.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="Reviews">
+    <div class="wrap empty">
+      <div>
+        <Slate no="SC 06" label="Reviews" />
+        <h2 class="display d-l" data-split>Real reviews, <span class="it grad">unedited.</span></h2>
+      </div>
+      <div data-reveal>
+        <div class="empty__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="lead">We're new under this name, so there are no client reviews yet. When clients review us on Google, they'll appear here as written.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--alt" data-scene="Questions">
+    <div class="wrap split">
+      <div>
+        <Slate no="SC 07" label="Questions" />
+        <h2 class="display d-l" data-split>Good questions, <span class="it grad">straight</span> answers.</h2>
+        <p class="mt-s"><a class="mono ulink" href="/how-it-works/#faq">More answers →</a></p>
+      </div>
+      <Faq items={faqs.slice(0, 5)} />
+    </div>
+  </section>
+
+  <section class="finale" data-sky data-scene="Action">
+    <div class="wrap">
+      <p class="mono count"><b>Lights</b><b>Camera</b><b>Action</b></p>
+      <h2 class="display d-xxl" data-split>Ready for <span class="it grad">action?</span></h2>
+      <p class="lead">Send your link. Get a free, plain-English report within 2 business days.</p>
+      <Btn href="/health-check/" label="Get my free health check" variant="hot" cursor="Free" />
+      <p class="mute">Prefer to ask first? <a class="ulink" href={`mailto:${site.email}`}>{site.email}</a> or the <a class="ulink" href="/contact/">contact form</a>.</p>
+    </div>
+  </section>
+</Base>

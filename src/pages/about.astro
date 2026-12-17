@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Btn from '../components/Btn.astro';
+import LabGrid from '../components/LabGrid.astro';
+import { site, stack } from '../data/site';
+---
+<Base title="About the studio | Love Peace and Dev" description="A Newcastle web studio building fast, fixed-price websites and small automations for local businesses, and keeping them running. Smart tools, human checks." sun={0.26}>
+  <PageHead crumbs={[{ label: 'About' }]} slate="The studio" lead="We're a Newcastle web studio. We build fast, fixed-price websites and small automations for local businesses, and we keep them running.">
+    <Fragment slot="title">About Love Peace <span class="it grad">and Dev</span></Fragment>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="What we do">
+    <div class="wrap split">
+      <div>
+        <Slate label="What we do" />
+        <h2 class="display d-l" data-split>Websites that load fast and <span class="it grad">win</span> enquiries</h2>
+      </div>
+      <ol class="inc">
+        <li>Fix slow or broken sites, or rebuild them properly.</li>
+        <li>Launch a first website for businesses that only have socials.</li>
+        <li>Automate the admin that eats your evenings, and look after the site once it's live.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="How we work">
+    <div class="wrap stack">
+      <Slate label="How we work" />
+      <p class="say" data-lit>Smart tools. <em>Human</em> checks.</p>
+      <p class="lead" data-reveal>AI-assisted tools and automated tests handle the routine parts. We check every change by hand before it reaches your site. That's how prices stay fixed and low without cutting corners.</p>
+      <ul class="chips" data-reveal>{stack.map((t) => <li class="mono chip">{t}</li>)}</ul>
+    </div>
+  </section>
+  <section class="scene" data-scene="From the lab">
+    <div class="wrap">
+      <Slate label="Our projects" />
+      <h2 class="display d-l" data-split>From the <span class="it grad">lab</span></h2>
+      <p class="lead mt-s" data-reveal>Apps, tools and experiments we've built. These are our own projects, not client work. Client case studies will be added with permission.</p>
+      <LabGrid />
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="Where we are">
+    <div class="wrap split">
+      <div>
+        <Slate label="Where we are" />
+        <h2 class="display d-l" data-split>The fine print, <span class="it grad">upfront</span></h2>
+      </div>
+      <div class="stack">
+        <dl class="facts">
+          <div><dt>{site.base}</dt><dd>Serving Newcastle, Lake Macquarie, Maitland, Port Stephens and the Hunter. Online for everyone else.</dd></div>
+          <div><dt>Love Peace and Dev (ABN {site.abn})</dt><dd><a class="ulink" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>{site.reply}</dt><dd>{site.hours}. {site.hoursNote}</dd></div>
+        </dl>
+        <div class="btns" data-reveal>
+          <Btn href="/health-check/" label="Get a free health check" variant="hot" cursor="Free" />
+          <Btn href="/contact/" label="Say hello" variant="ghost" />
+        </div>
+        <p class="mute">Want to see what we tinker with? Fly through <a class="ulink" href="/lab/">Studio Labs</a>, our experiments playground.</p>
+      </div>
+    </div>
+  </section>
+</Base>

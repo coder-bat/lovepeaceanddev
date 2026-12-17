@@ -1,0 +1,8 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { href: string; label: string; variant?: 'hot' | 'ghost' | 'bone'; external?: boolean; cursor?: string; small?: boolean }
+const { href, label, variant = 'bone', external = false, cursor, small = false } = Astro.props;
+---
+<a class:list={['btn', variant !== 'bone' && `btn--${variant}`, small && 'btn--sm']} href={href} data-cursor={cursor} {...(external ? { rel: 'noopener' } : {})}>
+  <span class="btn__t">{label}</span>{!small && <span class="arr"><Arrow /></span>}
+</a>

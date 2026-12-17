@@ -1,0 +1,164 @@
+---
+import '../styles/global.css';
+import Btn from '../components/Btn.astro';
+import { site, services } from '../data/site';
+import displayFont from '../assets/fonts/big-shoulders-latin-wght-normal.woff2?url';
+import bodyFont from '../assets/fonts/geist-latin-wght-normal.woff2?url';
+
+interface Props { title: string; description: string; page?: string; sun?: number; noindex?: boolean }
+const { title, description, page = 'inner', sun = 0.13, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const nav = [
+  { href: '/services/', label: 'Prices' },
+  { href: '/industries/', label: 'Who we help' },
+  { href: '/how-it-works/', label: 'How it works' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  url: `${site.url}/`,
+  email: site.email,
+  image: `${site.url}/og.png`,
+  logo: `${site.url}/icon-512.png`,
+  description:
+    'Fixed-price websites, fixes and small automations for local businesses in Newcastle, Lake Macquarie and the Hunter: cafés, trades, clinics, salons, studios and more.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Newcastle', addressRegion: 'NSW', addressCountry: 'AU' },
+  areaServed: ['Newcastle', 'Lake Macquarie', 'Maitland', 'Port Stephens', 'Hunter Region'],
+  priceRange: 'A$190–A$1,390',
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '06:30', closes: '23:00' },
+  ],
+  makesOffer: services.map((s) => ({
+    '@type': 'Offer',
+    name: s.name,
+    price: s.priceNum,
+    priceCurrency: 'AUD',
+    url: `${site.url}/services/${s.slug}/`,
+  })),
+};
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b0a0f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/og.png`} />
+    <meta property="og:locale" content="en_AU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add('js');
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches) h.classList.add('js-motion');
+        try { if (sessionStorage.getItem('lpd-seen')) h.classList.add('seen'); } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body data-page={page}>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="hud__bar" aria-hidden="true"></div>
+
+    <div class="intro" aria-hidden="true">
+      <i></i><i></i>
+      <p class="mono">A Newcastle web studio presents<b>Love · Peace · Dev</b></p>
+    </div>
+    <div class="cut" aria-hidden="true"><i></i><i></i><p class="mono"><span>Cut</span></p></div>
+    <div class="cur" aria-hidden="true"><div class="cur__ring"><span></span></div><div class="cur__dot"></div></div>
+    <p id="route-live" class="sr" aria-live="polite"></p>
+
+    <header class="top">
+      <a class="logo" href="/" aria-label="Love Peace and Dev, home">
+        <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Love Peace &amp; Dev</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <Btn href="/health-check/" label="Free check" variant="hot" small cursor="Free" />
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"></button>
+      </nav>
+    </header>
+    <div class="menu" id="menu" inert>
+      {[...nav, { href: '/health-check/', label: 'Free health check' }, { href: '/guides/', label: 'Guides' }].map((n, i) => (
+        <a class="menu__l" href={n.href} style={`--i:${i}`}><span>{String(i + 1).padStart(2, '0')}</span>{n.label}</a>
+      ))}
+      <p class="mono mute">{site.email} · {site.reply}</p>
+    </div>
+
+    <main id="main" data-sun={sun}>
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p class="foot__big" aria-hidden="true"><span>Love,</span><span>peace</span><span>&amp; dev</span></p>
+        <div class="foot__grid">
+          <div>
+            <h2 class="mono">The studio</h2>
+            <p class="display d-s">Fast, fixed-price websites for Newcastle businesses.</p>
+            <p class="mute">{site.base}. {site.area}</p>
+            <p><a class="ulink" href={`mailto:${site.email}`}>{site.email}</a></p>
+            <p class="mute">{site.reply}<br />{site.hours}. {site.hoursNote}</p>
+          </div>
+          <nav aria-label="Services">
+            <h2 class="mono">Now showing</h2>
+            <ul>
+              {services.map((s) => <li><a class="ulink" href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+            </ul>
+          </nav>
+          <nav aria-label="More">
+            <h2 class="mono">More</h2>
+            <ul>
+              <li><a class="ulink" href="/health-check/">Free health check</a></li>
+              <li><a class="ulink" href="/industries/">Who we help</a></li>
+              <li><a class="ulink" href="/how-it-works/">How it works</a></li>
+              <li><a class="ulink" href="/about/">About the studio</a></li>
+              <li><a class="ulink" href="/contact/">Contact</a></li>
+              <li><a class="ulink" href="/guides/">Guides</a></li>
+              <li><a class="ulink" href="/lab/">Studio Labs</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="mono foot__legal">
+          <span>© 2026 Love Peace and Dev</span>
+          <span>Love Peace and Dev (ABN {site.abn})</span>
+          <a href={site.googleMaps} rel="noopener">Find us on Google</a>
+          <span>Payments by Stripe</span>
+          <span>No tracking cookies</span>
+          <a href="/terms/">Terms</a>
+          <a href="/privacy/">Privacy</a>
+          <button class="mono rewind" type="button">Rewind ↑</button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="mono hud" aria-hidden="true">
+      <span class="hud__rec"><span class="hud__scene">Opening</span></span>
+      <span class="hud__tc">TC 00:00:00:00</span>
+    </div>
+
+    <script>
+      import '../scripts/app.ts';
+    </script>
+  </body>
+</html>

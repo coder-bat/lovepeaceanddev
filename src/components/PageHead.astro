@@ -1,0 +1,19 @@
+---
+import Slate from './Slate.astro';
+interface Props { crumbs: { href?: string; label: string }[]; slate: string; lead?: string; size?: string }
+const { crumbs, slate, lead, size = 'd-xl' } = Astro.props;
+---
+<header class="phead" data-sky data-scene={slate}>
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="mono crumbs">
+        <li><a href="/">Home</a></li>
+        {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+      </ol>
+    </nav>
+    <Slate label={slate} />
+    <h1 class:list={['display', size]} data-split><slot name="title" /></h1>
+    {lead && <p class="lead" data-reveal style="--d:.25">{lead}</p>}
+    <slot />
+  </div>
+</header>

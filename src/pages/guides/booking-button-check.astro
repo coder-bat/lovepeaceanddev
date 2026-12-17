@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Btn from '../../components/Btn.astro';
+import Slate from '../../components/Slate.astro';
+---
+<Base title="Booking button check: 10-minute website test | Love Peace and Dev" description="A free 10-minute, phone-only test of your website's booking button: can people find it, tap it and book? Six steps, each with a plain-English fix." sun={0.16}>
+  <header class="phead" data-sky data-scene="Shot list">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb"><ol class="mono crumbs"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><span aria-current="page">Booking button check</span></li></ol></nav>
+      <Slate label="Shot list" />
+      <h1 class="display d-l" data-split>The 10-minute <span class="it grad">booking button</span> check</h1>
+      <p class="lead" data-reveal style="--d:.25">Your website has one job on a phone: get people to book, call or ask for a quote. Here's how to check it does that, in about 10 minutes, with nothing but your phone.</p>
+      <ul class="chips" style="margin-top:26px"><li class="mono chip">10 minutes</li><li class="mono chip">Phone only</li><li class="mono chip">Free</li></ul>
+    </div>
+  </header>
+  <section class="scene scene--tight" data-scene="The check">
+    <div class="wrap"><article class="article prose" style="max-width:760px">
+      <h2 style="margin-top:0">Before you start</h2>
+      <p>Grab your phone, not your laptop. Most local customers find you on a phone, so that's where the test counts.</p>
+      <p>Turn wi-fi off and use mobile data. Your office wi-fi is usually faster than a customer's 4G in a car park, so it hides slow pages.</p>
+      <p>Open a private (incognito) tab. Your normal browser remembers logins and cached pages, so the site looks quicker and friendlier to you than to a stranger.</p>
+
+      <h2>Step 1: Start where customers start</h2>
+      <p>Don't type your web address. Search Google for your business name, the way a new customer would. Find your Google Business Profile and tap Website.</p>
+      <p>Does it open your site? Does it open the right page? A surprising number of profiles still point to an old domain, a Facebook page or a booking app that has since changed.</p>
+      <div class="fixbox"><span class="mono">How to fix it</span><p>Sign in to your Google Business Profile, choose Edit profile, then Contact, and update the website link. If you use a booking app, add it as the separate Appointment link too.</p></div>
+
+      <h2>Step 2: The 3-second look</h2>
+      <p>When the page loads, count to three. Without scrolling, can you see a button that says Book, Call or Get a quote?</p>
+      <p>If you have to hunt for it, so do your customers. Many will just go back to Google and tap the next business.</p>
+      <div class="fixbox"><span class="mono">How to fix it</span><p>Put one clear button near the top of the page, with a plain label (Book now, Call us, Get a quote). Most website builders let you add a button to the header or the first section without touching code.</p></div>
+
+      <h2>Step 3: Tap it</h2>
+      <p>Tap the button. Does it go to the right place: your booking page, your phone dialler or your enquiry form? Does it open the right service, or dump people on a generic page with 40 options?</p>
+      <p>If it's a form, fill it in and send it to yourself. Check the message actually arrives, and that it doesn't land in spam.</p>
+      <div class="fixbox"><span class="mono">How to fix it</span><p>Most booking systems (Fresha, Square, Mindbody, Timely and similar) give you a direct link to a service or a staff member. Use that link instead of the general one. For forms, check the "send to" email in your website builder's form settings.</p></div>
+
+      <h2>Step 4: Check the other pages</h2>
+      <p>Open the menu and visit your services, prices and contact pages. Buttons often work on the home page but break, or vanish, everywhere else.</p>
+      <p>Repeat the 3-second look and the tap test on each page. It only takes a minute or two.</p>
+      <div class="fixbox"><span class="mono">How to fix it</span><p>Put the button in the site header or footer so it appears on every page automatically, rather than adding it page by page.</p></div>
+
+      <h2>Step 5: Check your listings</h2>
+      <p>Your website link lives in more places than your website: your Google profile, directories, your Instagram and Facebook bios, and your booking app's profile.</p>
+      <p>When we checked the website addresses of 17 Newcastle-area hair and beauty businesses in October 2026, 9 no longer worked. It's a small sample, but a dead link is a dead end. <a href="/hair-and-beauty/#method">See how we checked.</a></p>
+      <div class="fixbox"><span class="mono">How to fix it</span><p>Make a short list of everywhere your link appears, tap each one, and update any that are broken. If your domain has lapsed, renew it first; it's usually cheaper than rebuilding.</p></div>
+
+      <h2>Step 6: Run a free speed test</h2>
+      <p>Open <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a> (a free Google tool), paste your address and choose Mobile.</p>
+      <p>Look for Largest Contentful Paint (LCP). In plain English: how long until the main thing on the page shows up. Under 2.5 seconds is good. Over 4 seconds and people start leaving.</p>
+      <p>We tested 11 Newcastle-area studio websites with Google's Lighthouse in October 2026, and 8 took more than 4 seconds to show their main content. <a href="/fitness-studios/#method">See how we tested.</a></p>
+      <div class="fixbox"><span class="mono">How to fix it</span><p>The usual culprits are huge photos, too many plugins or widgets, and auto-playing video. Compress images before uploading, remove widgets you don't use, and test again.</p></div>
+
+      <h2>What to fix yourself, and when to get help</h2>
+      <p>Wrong links, unclear button labels and stale listings are free to fix, and you can do most of them today.</p>
+      <p>Slow pages, buttons that break on phones and booking widgets that won't play nicely are harder. That's what our <a href="/services/website-fix-up/">Website Fix-up</a> is for, at a fixed price:</p>
+      <p class="price" style="font-size:clamp(3rem,7vw,5rem)">A$290<small>No GST</small></p>
+      <p>Not sure which bucket you're in? Send us your link and we'll check it for you, free.</p>
+      <p style="margin-top:28px"><Btn href="/health-check/" label="Get a free health check" variant="hot" cursor="Free" /></p>
+    </article></div>
+  </section>
+</Base>

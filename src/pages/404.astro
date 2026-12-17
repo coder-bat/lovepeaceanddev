@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Btn from '../components/Btn.astro';
+---
+<Base title="Page not found | Love Peace and Dev" description="That page is not here." noindex sun={-0.04}>
+  <PageHead crumbs={[{ label: 'Not found' }]} slate="Deleted scene" lead="That page didn't make the final cut. Try the home page, or see the prices.">
+    <Fragment slot="title">Scene <span class="it grad">missing</span></Fragment>
+    <div class="btns"><Btn href="/" label="Back to the start" variant="hot" /><Btn href="/services/" label="See prices" variant="ghost" /></div>
+  </PageHead>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Slate from './Slate.astro';
+import { guarantee } from '../data/site';
+---
+<div class="promise" data-reveal>
+  <div>
+    <Slate label={guarantee.eyebrow} />
+    <h2 class="display d-l">Not happy? We <span class="it grad">fix it</span> or refund it.</h2>
+    <p class="lead">{guarantee.short}</p>
+    <details>
+      <summary class="mono">Read the full guarantee</summary>
+      <p>{guarantee.full}</p>
+    </details>
+  </div>
+  <div class="seal" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs><path id="seal-c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
+      <circle cx="100" cy="100" r="98" fill="none" stroke="rgba(243,236,225,.25)" />
+      <circle cx="100" cy="100" r="66" fill="none" stroke="rgba(243,236,225,.25)" stroke-dasharray="2 6" />
+      <text><textPath href="#seal-c">Fix it or refund it · 14 days · Fix it or refund it · 14 days ·</textPath></text>
+    </svg>
+    <b>14<small>day promise</small></b>
+  </div>
+</div>

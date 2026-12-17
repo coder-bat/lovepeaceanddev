@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Btn from '../components/Btn.astro';
+import Cta from '../components/Cta.astro';
+import { svc } from '../data/site';
+const includes = [
+  ['Services and prices people can scan', 'Group services (cuts, colour, lashes, brows, waxing) with "from" prices and durations. Link each group straight to the matching booking category.'],
+  ['A visible "Book" button', 'At the top of every page, linked to Fresha, Timely or your booking tool. No hunting.'],
+  ['Policies and aftercare', 'Deposits, cancellations, patch tests and aftercare instructions save you messages and protect your time.'],
+  ['Home studio privacy', 'If you work from home, show only your suburb and send the full address after booking, as many home studios already do. Keep the same approach on your Google profile.'],
+  ['Your work', 'A small gallery of your own photos (with client permission) does more than stock images.'],
+];
+const offers = [
+  ['starter-site', 'Up to 5 pages, booking linked, domain help. You own it.'],
+  ['website-fix-up', 'For a site that’s slow or hard to book from on a phone.'],
+  ['care-plan', 'We keep it running and update your prices for you.'],
+  ['ai-quick-start', 'Safe, practical AI for captions, replies and admin.'],
+];
+---
+<Base title="Hair, Beauty & Lash Salon Websites, Newcastle | Love Peace and Dev" description="Websites for Newcastle hair, beauty, lash, brow and nail businesses. A simple site you own, linked to Fresha or Timely, so new clients can find you, see prices and book." sun={0.24}>
+  <PageHead crumbs={[{ label: 'Hair & beauty' }]} slate="Field guide · Hair, beauty, lash, brow & nails" size="d-l" lead="Instagram and your booking app are great for regulars. A simple site you own helps new clients find you on Google, see prices and book without messaging you.">
+    <Fragment slot="title">Websites for Newcastle <span class="it grad">salons</span></Fragment>
+    <div class="btns"><Btn href="/health-check/" label="Check my salon site free" variant="hot" cursor="Free" /></div>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="Field report">
+    <div class="wrap stack">
+      <Slate label="Field report · Oct 2026" />
+      <h2 class="display d-l" data-split>What we <span class="it grad">found</span></h2>
+      <ul class="bigstats">
+        <li data-reveal><b><span data-count="9">9</span><span class="mute" style="font-size:.45em">/17</span></b>We checked the website addresses of 17 Newcastle-area hair and beauty businesses. For 9, the address no longer worked: 8 domains had lapsed and 1 was parked.</li>
+      </ul>
+      <p class="lead" data-reveal>If the link on your Google profile goes nowhere, new clients hit a dead end.</p>
+      <div class="fixbox" data-reveal id="method"><span class="mono">How we checked</span><p>Addresses came from public directory listings, OpenStreetMap and web search. Some of those businesses may have moved to Instagram or a booking app, or closed; we didn't check which. It's a small sample, so treat it as a snapshot.</p></div>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="Honest answer">
+    <div class="wrap split">
+      <div>
+        <Slate label="Honest answer" />
+        <h2 class="display d-l" data-split>Do you need a site if you have <span class="it grad">Fresha</span> or Timely?</h2>
+      </div>
+      <div class="stack">
+        <p class="lead" data-reveal>Not always. If most clients come from referrals, your booking page may be enough. A website helps when:</p>
+        <ol class="inc">
+          <li>You want to appear when people search for a service plus a suburb, such as "lash lift Charlestown"</li>
+          <li>You want to explain services, aftercare and prices in your own words, not just a booking menu</li>
+          <li>You want something you own if a platform changes its fees or rules</li>
+          <li>Your Google Business Profile or directory listings point to an old or broken link</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="scene" data-scene="Shot list">
+    <div class="wrap">
+      <Slate label="Shot list" />
+      <h2 class="display d-l" data-split>What a good salon site <span class="it grad">includes</span></h2>
+      <ol class="numlist mt">{includes.map(([t, d]) => <li data-reveal><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="How we can help">
+    <div class="wrap stack">
+      <Slate label="How we can help" />
+      <h2 class="display d-l" data-split>Fixed prices for <span class="it grad">salons</span></h2>
+      <div class="cols2">
+        {offers.map(([slug, d], i) => { const s = svc(slug); return (
+          <a class="card" href={`/services/${s.slug}/`} data-reveal style={`--d:${(i % 2) * 0.08}`} data-cursor="Open">
+            <h3 class="display">{s.name}</h3><p>{d}</p>
+            <p class="price">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></p>
+          </a>
+        ); })}
+      </div>
+      <Cta primary="Get a free salon health check" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, guarantee } from '../data/site';
+---
+<Base title="Terms of service | Love Peace and Dev" description="Plain-English terms for every Love Peace and Dev job: prices and payment, scope, ownership, our guarantee and your Australian Consumer Law rights." sun={0.12}>
+  <PageHead crumbs={[{ label: 'Terms' }]} slate="The fine print" lead="Plain-English terms for every job.">
+    <Fragment slot="title">Terms of <span class="it grad">service</span></Fragment>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="Terms">
+    <div class="wrap"><div class="article">
+      <h2 style="margin-top:0">1. Who we are</h2>
+      <p>{site.legalName}, ABN {site.abn}, Newcastle NSW.</p>
+      <h2>2. Prices and payment</h2>
+      <p>Prices are fixed and listed on each service page. {site.gstNote} Smaller services are paid upfront. Rebuilds and automations need a 50% deposit after a written scope is agreed, with the balance due before go-live. Card payments are processed securely by Stripe. Care plans are billed monthly and you can cancel with 30 days' notice.</p>
+      <h2>3. Scope and changes</h2>
+      <p>We deliver what's listed in the written scope or on the service page. Extra work is quoted in writing before we start.</p>
+      <h2>4. Your responsibilities</h2>
+      <p>Provide content, access and approvals in reasonable time. Make sure you have the rights to any text, images and logos you supply. Turnaround times pause while we wait for you.</p>
+      <h2>5. Ownership</h2>
+      <p>Once paid in full, you own your website content and design. Third-party tools (hosting, booking platforms, plugins, fonts) remain under their own licences.</p>
+      <h2>6. Our guarantee</h2>
+      <p>{guarantee.full}</p>
+      <h2>7. Australian Consumer Law</h2>
+      <p>Our services come with guarantees that cannot be excluded under the Australian Consumer Law. Section 8 explains how those rights apply to our liability.</p>
+      <h2>8. Limit of our liability</h2>
+      <p>If something goes wrong with our work, our total liability to you for that job is limited to the fees you paid us for it. We aren't liable for indirect losses such as lost profits, lost bookings or lost data, or for problems caused by third-party services we don't control (hosting, booking platforms, plugins or automation tools).</p>
+      <p>Nothing in these terms excludes, restricts or changes your rights under the Australian Consumer Law. Where the law says we can't limit our liability, we don't. Where it allows a limit for a failure to meet a consumer guarantee, our liability is limited to doing the work again or paying what it would cost to have it done again.</p>
+      <h2>9. Contact</h2>
+      <p class="prose">Email <a href={`mailto:${site.email}`}>{site.email}</a>. We reply within 1 business day.</p>
+    </div></div>
+  </section>
+</Base>

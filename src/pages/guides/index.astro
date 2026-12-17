@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Btn from '../../components/Btn.astro';
+import Arrow from '../../components/Arrow.astro';
+---
+<Base title="Free website guides for local businesses | Love Peace and Dev" description="Short, practical website checks you can do yourself. Each one fixes a real problem we see on local business websites." sun={0.28}>
+  <PageHead crumbs={[{ label: 'Guides' }]} slate="Behind the scenes" lead="Short, practical checks you can do yourself. Each one fixes a real problem we see on local business websites.">
+    <Fragment slot="title"><span class="it grad">Guides</span></Fragment>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="The guides">
+    <div class="wrap">
+      <div class="rows">
+        <a class="rowlink" href="/guides/booking-button-check/" data-reveal data-cursor="Read">
+          <span class="mono mute">01</span>
+          <div><h2 class="display" style="font-size:clamp(1.8rem,3.6vw,3.4rem)">The 10-minute booking button check</h2><p class="mono mute" style="margin-top:8px">10 minutes · Phone only</p></div>
+          <p class="mute">A phone-only test of the one button that makes you money: can people find it, tap it and book?</p>
+          <span class="go" aria-hidden="true"><Arrow /></span>
+        </a>
+      </div>
+      <div class="btns mt"><Btn href="/contact/" label="Ask a question" variant="ghost" /></div>
+    </div>
+  </section>
+</Base>
