@@ -1,4 +1,5 @@
 import { createSky, type Sky } from './sky';
+import { initWork } from './work';
 
 const html = document.documentElement;
 const motion = html.classList.contains('js-motion');
@@ -526,6 +527,7 @@ function initPage() {
     });
   });
 
+  initWork(main, (d) => disposers.push(d));
   onScroll();
 }
 
