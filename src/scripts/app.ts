@@ -676,7 +676,7 @@ async function go(url: URL, push = true, restoreY?: number) {
   cut.classList.add('is-on');
   try {
     const [text] = await Promise.all([
-      fetch(fileFor(url.pathname)).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))),
+      fetch(fileFor(url.pathname), { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))),
       wait(motion ? 780 : 0),
     ]);
     const doc = new DOMParser().parseFromString(text, 'text/html');
