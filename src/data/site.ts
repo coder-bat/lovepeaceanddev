@@ -106,7 +106,7 @@ export const services: Service[] = [
         a: 'No. Scores depend on your platform and third-party scripts. We show the before-and-after numbers honestly, and if we cannot improve them meaningfully we say so up front.',
       },
     ],
-    hue: ['#37e0c4', '#1c6cff'],
+    hue: ['#00dbe7', '#1c6cff'],
   },
   {
     slug: 'starter-site',
@@ -215,7 +215,7 @@ export const services: Service[] = [
         a: 'Email us or use the contact form any time. We reply within 1 business day, and every decision is written down so nothing gets lost.',
       },
     ],
-    hue: ['#ff3d6e', '#ff7a1a'],
+    hue: ['#ff6fe0', '#ff7a1a'],
   },
   {
     slug: 'automation-starter',
@@ -265,7 +265,7 @@ export const services: Service[] = [
         a: 'Only where it genuinely helps, such as drafting replies for you to approve. Many useful automations need no AI at all.',
       },
     ],
-    hue: ['#b78bff', '#ff3d6e'],
+    hue: ['#b78bff', '#ff6fe0'],
   },
   {
     slug: 'ai-quick-start',
@@ -308,7 +308,7 @@ export const services: Service[] = [
         a: 'The plan includes things you can do yourself for free. If an automation would help, we say so and you decide.',
       },
     ],
-    hue: ['#37e0c4', '#ffd08a'],
+    hue: ['#00dbe7', '#ffd08a'],
   },
   {
     slug: 'care-plan',
@@ -349,7 +349,7 @@ export const services: Service[] = [
         a: 'We quote larger changes in writing before doing them, so there are no surprise bills.',
       },
     ],
-    hue: ['#ffd08a', '#ff3d6e'],
+    hue: ['#ffd08a', '#ff6fe0'],
   },
 ];
 

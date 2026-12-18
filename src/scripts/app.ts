@@ -89,7 +89,7 @@ function burst(x: number, y: number) {
   if (!ctx) return;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   fx.width = innerWidth * dpr; fx.height = innerHeight * dpr;
-  const cols = ['#ff3d6e', '#37e0c4', '#ff7a1a', '#ffd08a'];
+  const cols = ['#00dbe7', '#ff6fe0', '#e6eef2', '#ffd08a'];
   const ps = Array.from({ length: 34 }, (_, i) => {
     const a = Math.random() * Math.PI * 2, v = 5 + Math.random() * 9;
     return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5, c: cols[i % 4], w: 5 + Math.random() * 5, h: 12 + Math.random() * 12 };

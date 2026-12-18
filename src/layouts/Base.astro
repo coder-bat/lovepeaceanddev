@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Btn from '../components/Btn.astro';
+import Logo from '../components/Logo.astro';
 import { site, services } from '../data/site';
 import displayFont from '../assets/fonts/big-shoulders-latin-wght-normal.woff2?url';
 import bodyFont from '../assets/fonts/geist-latin-wght-normal.woff2?url';
@@ -51,7 +52,7 @@ const ld = {
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0b0a0f" />
+    <meta name="theme-color" content="#05080d" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
@@ -85,9 +86,9 @@ const ld = {
     <p id="route-live" class="sr" aria-live="polite"></p>
 
     <header class="top">
-      <a class="logo" href="/" aria-label="Love Peace and Dev, home">
-        <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Love Peace &amp; Dev</span>
+      <a class="logo" href="/" aria-label="Love Peace and Dev home">
+        <Logo />
+        <span>Love Peace and Dev</span>
       </a>
       <nav class="nav" aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
