@@ -663,26 +663,41 @@ html.js-motion:not(.seen) .intro {
   80% { opacity: 1; }
   100% { opacity: 0; letter-spacing: 0.16em; }
 }
+/* loader and page wipe: the logo on navy, its cyan trail drawing like a progress line */
 .cut {
   position: fixed;
   inset: 0;
   z-index: 140;
   pointer-events: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  background: var(--ink);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.cut i {
-  background: var(--love);
-  transform: scaleY(0);
-  transform-origin: 50% 100%;
-  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
-  margin-inline: -1px;
+.cut::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 3px;
+  background: var(--peace);
+  box-shadow: 0 0 24px 2px var(--peace);
 }
-.cut i:nth-child(2) { background: var(--peace); transition-delay: 0.07s; }
-.cut i:nth-child(3) { background: var(--molten); transition-delay: 0.14s; }
-.cut.is-on { pointer-events: auto; }
-.cut.is-on i { transform: none; }
-.cut:not(.is-on) i { transform-origin: 50% 0; }
+.cut.is-on { clip-path: inset(0); pointer-events: auto; }
+.cut.is-off { clip-path: inset(0 0 0 100%); }
+.cut.is-off::after { inset: 0 auto 0 0; }
+.cut.is-reset { transition: none; }
+.cut .logo-mark { width: min(48vw, 230px); height: auto; overflow: visible; }
+.cut .lpd-tr { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); }
+.cut .lpd-sq { transform-box: fill-box; transform-origin: 50% 50%; }
+.cut.is-on .lpd-tr, html.boot .cut .lpd-tr { animation: lpdTrail 0.75s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+.cut.is-on .lpd-sq, html.boot .cut .lpd-sq { animation: lpdBlink 0.5s steps(2) infinite; }
+@keyframes lpdTrail { to { transform: scaleX(1); } }
+@keyframes lpdBlink { 50% { opacity: 0.15; } }
+html.boot .cut { clip-path: inset(0); transition: none; animation: bootOut 0.5s cubic-bezier(0.7, 0, 0.2, 1) 4s forwards; }
+html.boot .cut.is-off { clip-path: inset(0 0 0 100%); transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1); animation: none; }
+html.boot { --intro: 0.95s; }
+@keyframes bootOut { to { clip-path: inset(0 0 0 100%); } }
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 145; pointer-events: none; }
 
 /* ───────── reveal primitives ───────── */

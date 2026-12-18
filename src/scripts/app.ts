@@ -531,6 +531,24 @@ function initPage() {
 
 /* ───────── router with a hard cut ───────── */
 const cut = $('.cut')!;
+async function cutOut() {
+  cut.classList.add('is-off');
+  cut.classList.remove('is-on');
+  await wait(motion ? 520 : 0);
+  cut.classList.add('is-reset');
+  cut.classList.remove('is-off');
+  html.classList.remove('boot');
+  void cut.offsetWidth;
+  cut.classList.remove('is-reset');
+}
+// first visit of the session: show the logo loader until fonts are in, then wipe it away
+if (html.classList.contains('boot')) {
+  const fontsIn = (document as any).fonts?.ready ?? Promise.resolve();
+  Promise.all([Promise.race([fontsIn, wait(2500)]), wait(850)]).then(() => {
+    try { sessionStorage.setItem('lpd-boot', '1'); } catch {}
+    cutOut();
+  });
+}
 const live = $('#route-live')!;
 let busy = false;
 const fileFor = (path: string) => (PREVIEW ? '.' + path + 'index.html' : path);
@@ -543,7 +561,7 @@ async function go(url: URL, push = true) {
   try {
     const [text] = await Promise.all([
       fetch(fileFor(url.pathname)).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))),
-      wait(motion ? 620 : 0),
+      wait(motion ? 780 : 0),
     ]);
     const doc = new DOMParser().parseFromString(text, 'text/html');
     const next = doc.querySelector('main');
@@ -575,7 +593,7 @@ async function go(url: URL, push = true) {
   } catch {
     if (!PREVIEW) { location.href = url.href; return; }
   }
-  cut.classList.remove('is-on');
+  await cutOut();
   busy = false;
 }
 

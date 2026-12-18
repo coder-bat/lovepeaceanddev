@@ -70,6 +70,7 @@ const ld = {
         h.classList.add('js');
         if (matchMedia('(prefers-reduced-motion: no-preference)').matches) h.classList.add('js-motion');
         h.classList.add('seen');
+        try { if (h.classList.contains('js-motion') && !sessionStorage.getItem('lpd-boot')) h.classList.add('boot'); } catch (e) {}
       })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -80,7 +81,7 @@ const ld = {
     <div class="grain" aria-hidden="true"></div>
     <div class="hud__bar" aria-hidden="true"></div>
 
-    <div class="cut" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="cut" aria-hidden="true"><Logo uid="lpd-trail-loader" /></div>
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="cur" aria-hidden="true"><div class="cur__ring"><span></span></div><div class="cur__dot"></div></div>
     <p id="route-live" class="sr" aria-live="polite"></p>
