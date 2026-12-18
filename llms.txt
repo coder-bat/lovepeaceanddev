@@ -1,0 +1,62 @@
+# Love Peace and Dev
+
+> Fixed-price web studio in Newcastle, NSW, Australia. We build, fix and look after websites and small automations for local businesses in Newcastle, Lake Macquarie, Maitland, Port Stephens and the Hunter. Every price is shown upfront, from A$190.
+
+- Name: Love Peace and Dev. Website: https://lovepeaceand.dev/
+- Where: Based in Newcastle, NSW. Serving Newcastle, Lake Macquarie, Maitland, Port Stephens and the Hunter. Work is done online, so there is no shopfront or street address to visit.
+- Who it is for: local businesses such as cafés, trades, clinics, salons, studios and shops.
+- What it costs: one-off services cost A$190 (AI Quick-Start Pack), A$290 (Website Fix-up), A$690 (Starter Site), A$790 (Automation Starter), A$1,390 (Site Rebuild). The Care plan is A$49 per month. All prices in AUD. We’re not registered for GST, so no GST is charged: the price you see is the price you pay.
+- How to start: request the free website health check at https://lovepeaceand.dev/health-check/. You get a short written report within 2 business days. Small jobs can be bought online. Bigger jobs start with a free written quote, then a 50% deposit.
+- Guarantee: Not happy? We fix it or refund it. Tell us within 14 days of handover. Your Australian Consumer Law rights still apply.
+- Ownership: the client owns the result. Once it is paid for, the design, words and files are yours, and your domain is registered in your name. If you ever leave, we hand everything over.
+- Payment: by card through Stripe.
+- Contact: hello@lovepeaceand.dev, or the form at https://lovepeaceand.dev/contact/. There is no phone number. We reply within 1 business day.
+- Hours: Mon–Fri 6:30 AM–11:00 PM. Sat/Sun closed · NSW public holidays closed.
+- Business details: Love Peace and Dev, ABN 43 823 792 952.
+- Reviews: none published yet. The business is new under this name.
+
+## Services and prices
+
+- [Website Fix-up](https://lovepeaceand.dev/services/website-fix-up/): A$290. Make your existing site faster, mobile-friendly and easier to book or enquire from, without rebuilding it. Turnaround: 5 business days from receiving access.
+- [Starter Site](https://lovepeaceand.dev/services/starter-site/): A$690. A fast, simple site of up to 5 pages, with bookings or enquiries built in. Ideal if you only have Facebook, Instagram or a booking page today. Turnaround: 10 business days from receiving your questionnaire and assets.
+- [Site Rebuild](https://lovepeaceand.dev/services/site-rebuild/): A$1,390. A full rebuild of an existing site, from 5 to 10 pages, built for speed, enquiries and local search, with your content moved across. Turnaround: 15 business days from scope approval and receipt of content.
+- [Automation Starter](https://lovepeaceand.dev/services/automation-starter/): A$790. One practical automation that saves you admin each week, such as new-client follow-ups, review requests or enquiry routing. Turnaround: 10 business days from scope approval and access.
+- [AI Quick-Start Pack](https://lovepeaceand.dev/services/ai-quick-start/): A$190. A plain-English, written plan for using AI safely in your business, tailored to your tools, with no jargon. Turnaround: 5 business days from receiving your questionnaire.
+- [Care plan](https://lovepeaceand.dev/services/care-plan/): A$49 per month. Hosting, updates, uptime monitoring and small edits, so your site keeps working while you run the business. Turnaround: Edits usually within 2 business days.
+- [All services compared](https://lovepeaceand.dev/services/): Every price, turnaround and how to start, in one table.
+
+## Start here
+
+- [Free website health check](https://lovepeaceand.dev/health-check/): Send your link. Within 2 business days you'll get a short, plain-English report, plus what we'd fix first and the fixed price. Free, with no obligation.
+- [How it works](https://lovepeaceand.dev/how-it-works/): Six steps from first look to launch. You always know the price, the timeline and what happens next. Plus how we use AI, and answers to common questions.
+- [Contact](https://lovepeaceand.dev/contact/): Questions about a service, a quote or your site? Send Love Peace and Dev a message. We reply within 1 business day, Monday to Friday.
+
+## Who we help
+
+- [Who we help](https://lovepeaceand.dev/industries/): Website guides for Newcastle and Hunter local businesses: studios, salons, cafés, trades, clinics and shops. Fast to load, easy to book or call.
+- [Fitness, Pilates & PT studios](https://lovepeaceand.dev/fitness-studios/): What a Newcastle fitness, Pilates, yoga or PT studio website needs: fast timetables, clear intro offers and easy booking. Plus a report on 11 local sites.
+- [Hair, beauty, lash & brow](https://lovepeaceand.dev/hair-and-beauty/): Websites for Newcastle hair, beauty, lash, brow and nail businesses. A simple site you own, linked to Fresha or Timely, so new clients can find you and book.
+- [Cafés & restaurants](https://lovepeaceand.dev/cafes-and-restaurants/): What a Newcastle café or restaurant website needs: a menu that reads well on a phone, hours that are right today and one clear button to book.
+- [Trades & home services](https://lovepeaceand.dev/trades/): What a Hunter tradie or home services website needs: a tap-to-call button, a short quote form, the suburbs you cover and your licence details.
+- [Clinics & allied health](https://lovepeaceand.dev/clinics/): What a Newcastle clinic or allied health website needs: easy booking, clear fees, real practitioner bios and wording that respects Ahpra advertising rules.
+- [Retail & local shops](https://lovepeaceand.dev/retail/): What a Newcastle shop or local retail website needs: hours and parking up top, what you stock, how to buy and a quick way to ask. Plus fixed prices.
+
+## Guides
+
+- [Booking button check: 10-minute website test](https://lovepeaceand.dev/guides/booking-button-check/): A free 10-minute, phone-only test of your website's booking button: can people find it, tap it and book? Six steps, each with a plain-English fix.
+
+## About
+
+- [About the studio](https://lovepeaceand.dev/about/): A Newcastle web studio building fast, fixed-price websites and small automations for local businesses, and keeping them running. Smart tools, human checks.
+- [Terms of service](https://lovepeaceand.dev/terms/): Plain-English terms for every Love Peace and Dev job: prices and payment, scope, ownership, our guarantee and your Australian Consumer Law rights.
+- [Privacy policy](https://lovepeaceand.dev/privacy/): What Love Peace and Dev collects, why, who we share it with and how to get it deleted. No analytics cookies or advertising trackers.
+
+## More pages
+
+- [Where we work: Newcastle & the Hunter](https://lovepeaceand.dev/areas/): Based in Newcastle, working with businesses in Lake Macquarie, Maitland, Port Stephens and the Hunter. Online and in writing for everyone else.
+
+## Optional
+
+- [Full text](https://lovepeaceand.dev/llms-full.txt): every service, price, inclusion, process step, guarantee and FAQ as plain text.
+- [Our work](https://lovepeaceand.dev/work/): Things Love Peace and Dev has built: websites, iPhone apps, a game, an AI receptionist and open-source experiments. Pick them up and throw them around.
+- [Studio Labs](https://lovepeaceand.dev/lab/): Studio Labs: apps, tools and experiments from Love Peace and Dev. Where we try ideas before they reach client work. Our own projects, not client work.

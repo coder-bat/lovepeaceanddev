@@ -1,0 +1,379 @@
+# Love Peace and Dev: full details
+
+> Fixed-price web studio in Newcastle, NSW, Australia. We build, fix and look after websites and small automations for local businesses in Newcastle, Lake Macquarie, Maitland, Port Stephens and the Hunter. Every price is shown upfront, from A$190.
+
+Source: https://lovepeaceand.dev/. This file is generated from the same data as the website, so the prices here match the site.
+
+## Key facts
+
+- Name: Love Peace and Dev. Website: https://lovepeaceand.dev/
+- Where: Based in Newcastle, NSW. Serving Newcastle, Lake Macquarie, Maitland, Port Stephens and the Hunter. Work is done online, so there is no shopfront or street address to visit.
+- Who it is for: local businesses such as cafés, trades, clinics, salons, studios and shops.
+- What it costs: one-off services cost A$190 (AI Quick-Start Pack), A$290 (Website Fix-up), A$690 (Starter Site), A$790 (Automation Starter), A$1,390 (Site Rebuild). The Care plan is A$49 per month. All prices in AUD. We’re not registered for GST, so no GST is charged: the price you see is the price you pay.
+- How to start: request the free website health check at https://lovepeaceand.dev/health-check/. You get a short written report within 2 business days. Small jobs can be bought online. Bigger jobs start with a free written quote, then a 50% deposit.
+- Guarantee: Not happy? We fix it or refund it. Tell us within 14 days of handover. Your Australian Consumer Law rights still apply.
+- Ownership: the client owns the result. Once it is paid for, the design, words and files are yours, and your domain is registered in your name. If you ever leave, we hand everything over.
+- Payment: by card through Stripe.
+- Contact: hello@lovepeaceand.dev, or the form at https://lovepeaceand.dev/contact/. There is no phone number. We reply within 1 business day.
+- Hours: Mon–Fri 6:30 AM–11:00 PM. Sat/Sun closed · NSW public holidays closed.
+- Business details: Love Peace and Dev, ABN 43 823 792 952.
+- Reviews: none published yet. The business is new under this name.
+
+## Why clients choose us
+
+- Prices upfront: Every price and what's included is on the site.
+- Secure payments: Card checkout by Stripe. We never see your card.
+- You own it: Your site, your files, your domain in your name.
+- Preview first: Nothing goes live until you've seen and approved it.
+- Quick replies: We reply within 1 business day, Monday to Friday.
+- Local: Based in Newcastle. Serving Lake Macquarie and the Hunter.
+
+## Prices at a glance
+
+| Service | Price | Turnaround | How to start |
+| --- | --- | --- | --- |
+| Website Fix-up | A$290 | 5 business days from receiving access | Buy online, fixed price |
+| Starter Site | A$690 | 10 business days from receiving your questionnaire and assets | Buy online, fixed price |
+| Site Rebuild | A$1,390 | 15 business days from scope approval and receipt of content | Free written quote, then A$695 deposit, rest on delivery |
+| Automation Starter | A$790 | 10 business days from scope approval and access | Free written quote, then A$395 deposit, rest on delivery |
+| AI Quick-Start Pack | A$190 | 5 business days from receiving your questionnaire | Buy online, fixed price |
+| Care plan | A$49 per month | Edits usually within 2 business days | Buy online, fixed price |
+
+All prices in AUD. We’re not registered for GST, so no GST is charged: the price you see is the price you pay.
+
+## Services
+
+### Website Fix-up: A$290
+
+Make your existing site faster, mobile-friendly and easier to book or enquire from, without rebuilding it.
+
+- Page: https://lovepeaceand.dev/services/website-fix-up/
+- Price: A$290, fixed, no GST charged
+- Turnaround: 5 business days from receiving access
+- How to start: Buy online, fixed price
+- Ownership: Yours once paid
+- Who it is for: Local businesses whose site works but is slow, clunky on phones, or hides the "Book", "Call" or "Get a quote" button.
+
+What is included:
+
+- Before-and-after report: Lighthouse performance, accessibility and SEO scores on mobile
+- Image compression and lazy-loading, caching and script clean-up where your platform allows
+- Mobile layout fixes on up to 5 key pages
+- A clear, working "Book", "Call" or "Get a quote" button on every page, linked to your booking system or enquiry form (Fresha, Square, Mindbody, Timely and similar)
+- Contact form and link check, with broken ones fixed
+- Page titles, descriptions and basic local SEO tidy-up
+- Google Business Profile completeness check with written suggestions
+- A short recorded screen walkthrough of what changed
+
+Not included:
+
+- Redesigns or new pages (see Site Rebuild)
+- Fixing problems inside third-party booking platforms
+- Hosting migrations (quoted separately if needed)
+
+How it works:
+
+1. Request the free health check, or buy directly
+2. Fill in a short written questionnaire and share access securely
+3. We make changes on a staging copy where your platform allows, and send the before-and-after report
+4. You approve, we publish, you get the walkthrough video
+
+Questions:
+
+Q: Which platforms do you work with?
+A: WordPress, Squarespace, Wix, Shopify and hand-coded sites. Some platforms limit what can be changed; the health check tells you what is realistic before you pay.
+
+Q: Will my site look different?
+A: Only where something is broken or hard to use on a phone. The Fix-up keeps your design; it makes it faster and easier to book from.
+
+Q: Do you guarantee a particular score?
+A: No. Scores depend on your platform and third-party scripts. We show the before-and-after numbers honestly, and if we cannot improve them meaningfully we say so up front.
+
+### Starter Site: A$690
+
+A fast, simple site of up to 5 pages, with bookings or enquiries built in. Ideal if you only have Facebook, Instagram or a booking page today.
+
+- Page: https://lovepeaceand.dev/services/starter-site/
+- Price: A$690, fixed, no GST charged
+- Turnaround: 10 business days from receiving your questionnaire and assets
+- How to start: Buy online, fixed price
+- Ownership: Yours once paid
+- Who it is for: Local businesses with no website, an expired domain, or a site you are embarrassed to share: cafés, tradies, clinics, salons, studios and more.
+
+What is included:
+
+- Up to 5 pages, for example Home, Services and prices, About, Book or Quote, Contact
+- Mobile-first design based on our tested template, in your colours and logo
+- Your booking system linked or embedded (Fresha, Square, Timely, Mindbody and similar), or a simple enquiry form
+- Copy drafted from your existing socials, booking page and questionnaire answers, for you to approve
+- Google-friendly setup: page titles, descriptions, local business details, sitemap
+- Help registering or reconnecting your domain (domain fees are yours, usually about A$20–30 a year for .com.au)
+- Accessibility basics: readable contrast, keyboard navigation, image descriptions
+- Recorded walkthrough and a one-page guide to updating your prices and hours
+
+Not included:
+
+- Online shops
+- Logo design
+- Professional photography
+- Ongoing hosting (see Care plan)
+
+How it works:
+
+1. Buy online, then complete the written questionnaire (about 15 minutes)
+2. We send a draft site link within the turnaround time
+3. Two rounds of written changes are included
+4. You approve, we go live and send the walkthrough
+
+Questions:
+
+Q: Do I have to sign up for a monthly plan?
+A: No. You can host it yourself, or choose the A$49/month Care plan if you want us to keep it running and make small edits.
+
+Q: Who owns the site?
+A: You do, once the invoice is paid. We hand over the files and access, and the domain is registered in your name.
+
+Q: Can you write all the words?
+A: We draft them from what you already have and your questionnaire, and you approve everything before it goes live. We never publish claims you have not checked.
+
+### Site Rebuild: A$1,390
+
+A full rebuild of an existing site, from 5 to 10 pages, built for speed, enquiries and local search, with your content moved across.
+
+- Page: https://lovepeaceand.dev/services/site-rebuild/
+- Price: A$1,390, fixed, no GST charged
+- Deposit: A$695 (50%) to start, rest on delivery
+- Turnaround: 15 business days from scope approval and receipt of content
+- How to start: Free written quote, then A$695 deposit, rest on delivery
+- Ownership: Yours once paid
+- Who it is for: Established local businesses whose current site is slow, hard to update, or no longer reflects the business.
+
+What is included:
+
+- 5 to 10 pages, including service pages, price list, menu or timetable, team, FAQ and contact
+- Content moved across from your current site, with redirects so existing Google links keep working
+- Booking, quote-request or timetable integration (Fresha, Square, Mindbody, Timely, ServiceM8 and similar)
+- Local SEO foundations: suburb and service wording, structured data, sitemap, Google Business Profile link-up
+- Performance target of 90+ on mobile Lighthouse where third-party widgets allow, measured and reported
+- Accessibility checks against WCAG 2.2 AA basics
+- Analytics with a privacy-friendly setup
+- Written scope agreed before work starts, plus a recorded handover walkthrough
+
+Not included:
+
+- Online shops beyond a simple product or gift-card page
+- Custom app or member-portal development
+- Paid ads
+
+How it works:
+
+1. Request a free written quote, with your site link and what you want changed
+2. We send a fixed-price written scope within 2 business days
+3. Pay a 50% deposit; we build on a private preview link
+4. Two rounds of written changes, then launch and the final 50%
+
+Questions:
+
+Q: Why is this cheaper than other Newcastle agencies?
+A: We use AI-assisted tools and a tested template for the routine work, and every page is checked by hand. Fixed packages and no agency overheads mean there is less to pass on to you.
+
+Q: Will I lose my Google rankings?
+A: We map every old page to a new one and set up redirects to protect what you have. No one can guarantee rankings, but this avoids the common causes of drops after a rebuild.
+
+Q: How do I get in touch during the project?
+A: Email us or use the contact form any time. We reply within 1 business day, and every decision is written down so nothing gets lost.
+
+### Automation Starter: A$790
+
+One practical automation that saves you admin each week, such as new-client follow-ups, review requests or enquiry routing.
+
+- Page: https://lovepeaceand.dev/services/automation-starter/
+- Price: A$790, fixed, no GST charged
+- Deposit: A$395 (50%) to start, rest on delivery
+- Turnaround: 10 business days from scope approval and access
+- How to start: Free written quote, then A$395 deposit, rest on delivery
+- Ownership: Yours once paid
+- Who it is for: Owners spending evenings on repetitive admin across booking, email, forms and accounting tools.
+
+What is included:
+
+- One workflow built with Make, Zapier or n8n, using your existing tools
+- Examples: new booking → welcome email and intake form; missed appointment → friendly re-book message; new quote request → instant acknowledgement; happy client → review request; website enquiry → your inbox, CRM and a reply template
+- Testing with your real tools and a clear on/off switch
+- Error alerts to your email
+- A written runbook and a recorded walkthrough
+- 30 days of fixes if the workflow breaks because of something we built
+
+Not included:
+
+- Subscription costs for the automation tool (often free to about A$30/month, depending on volume)
+- Changes inside systems that do not offer an API or integration
+- Messages that are not compliant with Spam Act rules (we will tell you what is allowed)
+
+How it works:
+
+1. Describe the task you want automated in the request form
+2. We reply with a written scope, any tool costs and privacy notes
+3. Pay a A$395 deposit (50%), rest on delivery; share access through a password manager (never by email)
+4. We build and test it with you, then switch it on and hand over
+
+Questions:
+
+Q: Is my clients’ data safe?
+A: We use the least access needed, keep data in your own accounts, and do not copy client records into AI tools. Your scope explains exactly what data the workflow touches.
+
+Q: Does it use AI?
+A: Only where it genuinely helps, such as drafting replies for you to approve. Many useful automations need no AI at all.
+
+### AI Quick-Start Pack: A$190
+
+A plain-English, written plan for using AI safely in your business, tailored to your tools, with no jargon.
+
+- Page: https://lovepeaceand.dev/services/ai-quick-start/
+- Price: A$190, fixed, no GST charged
+- Turnaround: 5 business days from receiving your questionnaire
+- How to start: Buy online, fixed price
+- Ownership: Yours once paid
+- Who it is for: Owners curious about AI who do not know where to start, or want simple rules for staff.
+
+What is included:
+
+- A written 90-day plan: 3 tasks worth trying with AI, 3 tools to consider (with costs), 3 things to avoid
+- A one-page staff AI-use policy template you can adapt
+- Privacy checklist for client information and AI tools
+- Ready-to-use prompts for your common writing tasks (service descriptions, socials, emails, quotes)
+- A recorded 15–20 minute walkthrough of the plan
+
+Not included:
+
+- Building automations (see Automation Starter)
+- Legal advice
+
+How it works:
+
+1. Buy online
+2. Answer a short written questionnaire about your business and tools
+3. Receive your plan, templates and walkthrough video
+
+Questions:
+
+Q: Is this legal advice?
+A: No. The privacy checklist is general information to help you ask the right questions. For legal advice, speak to a lawyer.
+
+Q: Will you push me to buy more?
+A: The plan includes things you can do yourself for free. If an automation would help, we say so and you decide.
+
+### Care plan: A$49 per month
+
+Hosting, updates, uptime monitoring and small edits, so your site keeps working while you run the business.
+
+- Page: https://lovepeaceand.dev/services/care-plan/
+- Price: A$49 per month, fixed, no GST charged
+- Turnaround: Edits usually within 2 business days
+- How to start: Buy online, fixed price
+- Ownership: Cancel any time, 30 days’ notice
+- Who it is for: Clients of our Starter Site or Rebuild, or existing sites we have fixed up.
+
+What is included:
+
+- Hosting for sites we build, with SSL
+- Security and software updates (WordPress sites: core, theme and plugin updates after a backup)
+- Uptime monitoring with an alert to us if the site goes down
+- Monthly backups where your platform allows
+- Up to 15 minutes of small edits a month (prices, hours, timetable text), requested by email
+- Short monthly report
+
+Not included:
+
+- New pages or redesigns (quoted separately)
+- Domain renewal fees
+- Third-party subscriptions
+
+How it works:
+
+1. Start the subscription online
+2. Cancel any time with 30 days’ notice; no lock-in contract
+
+Questions:
+
+Q: Can I cancel?
+A: Yes, any time with 30 days’ notice. We hand over your files and help you move hosting if you want to.
+
+Q: What if I need more than 15 minutes?
+A: We quote larger changes in writing before doing them, so there are no surprise bills.
+
+## The process
+
+1. Free health check. Send your link. Get a plain-English report within 2 business days.
+2. Fixed price. Small jobs: buy online. Bigger jobs: a free written quote, then a 50% deposit.
+3. Your details. A short questionnaire, plus access shared safely. Never email us passwords.
+4. We build on a preview. AI handles the routine work. We check every change by hand.
+5. You review. Two rounds of changes on site builds. Nothing goes live without your OK.
+6. Launch and handover. A walkthrough video and a one-page guide. The result is yours.
+
+## Guarantee
+
+Not happy? We fix it or refund it.
+
+If you are not happy with what we delivered, tell us in writing within 14 days of handover and we will fix it at no extra cost. If we cannot make it right, we will refund what you paid for that service. This guarantee is in addition to, and does not limit, your rights under the Australian Consumer Law.
+
+## Common questions
+
+Q: Who owns the website?
+A: You do. Once it is paid for, the design, words and files are yours, and your domain is registered in your name. If you ever leave, we hand everything over.
+
+Q: What if I don’t like it?
+A: You see a private preview before anything goes live, and site builds include two rounds of changes. If you are still not happy, our 14-day fix-or-refund promise applies, on top of your rights under Australian Consumer Law.
+
+Q: Do you look after hosting?
+A: You choose. The Care plan (A$49 a month) covers hosting, updates and small edits. Or host it yourself, and we hand over everything you need.
+
+Q: Are there any ongoing costs?
+A: Only the ones you choose: your domain (usually about A$20–30 a year) and the Care plan if you want it. Any tool subscriptions are listed in your quote before you pay.
+
+Q: How do I pay? Is it secure?
+A: By card through Stripe, a secure checkout used by millions of businesses. We never see or store your card details, and you get a receipt straight away.
+
+Q: How do I reach you?
+A: Use the contact form or email us. We reply within 1 business day, Monday to Friday.
+
+Q: Do you use AI?
+A: Yes, for routine work like first drafts and image compression. We check every change by hand before it reaches your site, and we never put your clients’ personal details into AI tools.
+
+## Contact
+
+- Email: hello@lovepeaceand.dev
+- Contact form: https://lovepeaceand.dev/contact/
+- Free health check: https://lovepeaceand.dev/health-check/
+- Google Business Profile: https://maps.google.com/?cid=3880623129180047167
+- Hours: Mon–Fri 6:30 AM–11:00 PM. Sat/Sun closed · NSW public holidays closed.
+- We reply within 1 business day.
+
+## Pages
+
+- [Web Design Newcastle & Lake Macquarie](https://lovepeaceand.dev/): Fast, fixed-price websites for Newcastle, Lake Macquarie and Hunter businesses. From A$290, built in Newcastle and checked by hand. You own everything.
+- [About our Newcastle web studio](https://lovepeaceand.dev/about/): A Newcastle web studio building fast, fixed-price websites and small automations for local businesses, and keeping them running. Smart tools, human checks.
+- [Where we work: Newcastle & the Hunter](https://lovepeaceand.dev/areas/): Based in Newcastle, working with businesses in Lake Macquarie, Maitland, Port Stephens and the Hunter. Online and in writing for everyone else.
+- [Café & Restaurant Websites, Newcastle](https://lovepeaceand.dev/cafes-and-restaurants/): What a Newcastle café or restaurant website needs: a menu that reads well on a phone, hours that are right today and one clear button to book.
+- [Health Clinic Websites, Newcastle](https://lovepeaceand.dev/clinics/): What a Newcastle clinic or allied health website needs: easy booking, clear fees, real practitioner bios and wording that respects Ahpra advertising rules.
+- [Contact our Newcastle web studio](https://lovepeaceand.dev/contact/): Questions about a service, a quote or your site? Send Love Peace and Dev a message. We reply within 1 business day, Monday to Friday.
+- [Fitness & Pilates Studio Websites, Newcastle](https://lovepeaceand.dev/fitness-studios/): What a Newcastle fitness, Pilates, yoga or PT studio website needs: fast timetables, clear intro offers and easy booking. Plus a report on 11 local sites.
+- [Free website guides for local businesses](https://lovepeaceand.dev/guides/): Short, practical website checks you can do yourself. Each one fixes a real problem we see on local business websites.
+- [Booking button check: 10-minute website test](https://lovepeaceand.dev/guides/booking-button-check/): A free 10-minute, phone-only test of your website's booking button: can people find it, tap it and book? Six steps, each with a plain-English fix.
+- [Hair, Beauty & Lash Salon Websites, Newcastle](https://lovepeaceand.dev/hair-and-beauty/): Websites for Newcastle hair, beauty, lash, brow and nail businesses. A simple site you own, linked to Fresha or Timely, so new clients can find you and book.
+- [Free website health check, Newcastle](https://lovepeaceand.dev/health-check/): Send your link. Within 2 business days you'll get a short, plain-English report, plus what we'd fix first and the fixed price. Free, with no obligation.
+- [How it works: six steps to launch](https://lovepeaceand.dev/how-it-works/): Six steps from first look to launch. You always know the price, the timeline and what happens next. Plus how we use AI, and answers to common questions.
+- [Websites for Newcastle local businesses](https://lovepeaceand.dev/industries/): Website guides for Newcastle and Hunter local businesses: studios, salons, cafés, trades, clinics and shops. Fast to load, easy to book or call.
+- [Studio Labs](https://lovepeaceand.dev/lab/): Studio Labs: apps, tools and experiments from Love Peace and Dev. Where we try ideas before they reach client work. Our own projects, not client work.
+- [Privacy policy](https://lovepeaceand.dev/privacy/): What Love Peace and Dev collects, why, who we share it with and how to get it deleted. No analytics cookies or advertising trackers.
+- [Shop & Retail Websites, Newcastle](https://lovepeaceand.dev/retail/): What a Newcastle shop or local retail website needs: hours and parking up top, what you stock, how to buy and a quick way to ask. Plus fixed prices.
+- [Website services and fixed prices](https://lovepeaceand.dev/services/): Six fixed-price services for Newcastle and Hunter local businesses: five from A$190 to A$1,390, and a A$49/month care plan. Every price is on the page.
+- [Terms of service](https://lovepeaceand.dev/terms/): Plain-English terms for every Love Peace and Dev job: prices and payment, scope, ownership, our guarantee and your Australian Consumer Law rights.
+- [Tradie Websites, Newcastle & Hunter](https://lovepeaceand.dev/trades/): What a Hunter tradie or home services website needs: a tap-to-call button, a short quote form, the suburbs you cover and your licence details.
+- [Our work: websites, apps and experiments](https://lovepeaceand.dev/work/): Things Love Peace and Dev has built: websites, iPhone apps, a game, an AI receptionist and open-source experiments. Pick them up and throw them around.
+- [Website Fix-up](https://lovepeaceand.dev/services/website-fix-up/): Speed, mobile and call-to-action fixes. Your design stays.
+- [Starter Site](https://lovepeaceand.dev/services/starter-site/): Up to 5 pages, bookings or enquiries built in, ready 10 business days after we get your content.
+- [Site Rebuild](https://lovepeaceand.dev/services/site-rebuild/): 5 to 10 pages rebuilt for speed, enquiries and local search.
+- [Automation Starter](https://lovepeaceand.dev/services/automation-starter/): One workflow that saves you admin every week.
+- [AI Quick-Start Pack](https://lovepeaceand.dev/services/ai-quick-start/): A written 90-day AI plan for your business.
+- [Care plan](https://lovepeaceand.dev/services/care-plan/): Hosting, updates, monitoring and small edits.
