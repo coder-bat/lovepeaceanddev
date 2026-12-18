@@ -439,6 +439,46 @@ export const products = [
   },
 ];
 
+// More things we built. Facts come from each project's public site (read 18 Dec 2026).
+export const builds = [
+  {
+    art: 'academy', group: 'apps',
+    kind: 'Learning app',
+    name: 'Academy4k',
+    tag: 'Learn any skill. On your terms.',
+    d: 'Video courses on your phone. Build a library, download lessons for offline, and pick up exactly where you left off.',
+    href: 'https://academy4k.com/',
+    host: 'academy4k.com',
+  },
+  {
+    art: 'tradie', group: 'sites',
+    kind: 'AI receptionist',
+    name: 'Get Tradie Calls',
+    tag: 'The phone answers itself.',
+    d: 'An AI receptionist for Aussie tradies. It answers the call, books the job into the calendar and texts the customer back.',
+    href: 'https://gettradiecalls.com/',
+    host: 'gettradiecalls.com',
+  },
+  {
+    art: 'event', group: 'sites',
+    kind: 'Event website',
+    name: 'Event Happiness',
+    tag: 'Wisdom, music and a vegan dinner.',
+    d: 'The site for a yearly evening at the University of Melbourne: a talk on happiness, meditation and a 3-course vegan dinner, with free registration.',
+    href: 'https://eventhappiness.com/',
+    host: 'eventhappiness.com',
+  },
+  {
+    art: 'breathe', group: 'sites',
+    kind: 'Studio website',
+    name: 'Meditation365',
+    tag: 'A daily path to inner peace.',
+    d: 'The site for a meditation studio in Fitzroy, Melbourne, with guided meditation, group sessions and mindfulness training.',
+    href: 'https://meditation365.com.au/',
+    host: 'meditation365.com.au',
+  },
+];
+
 export const labs = [
   {
     kind: 'Lab experiment',

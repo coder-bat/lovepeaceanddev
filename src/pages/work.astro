@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Slate from '../components/Slate.astro';
 import Cta from '../components/Cta.astro';
-import { products, labs } from '../data/site';
+import { products, builds, labs } from '../data/site';
 
 const initials = (n: string) => n.split(/[\s-]+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const items = [
   ...products.map((p) => ({ ...p, group: 'apps', big: true, stack: '', src: '', demo: '' })),
+  ...builds.map((p) => ({ ...p, big: true, stack: '', src: '', demo: '' })),
   ...labs.map((l, i) => ({
     art: 'glyph', kind: l.kind, name: l.name, tag: '', d: l.d, href: '', host: '', stack: l.stack, src: l.src, demo: (l as { demo?: string }).demo ?? '',
     group: l.kind === 'Internal tool' ? 'tools' : 'experiments', big: false, hue: (i * 47 + 180) % 360,
@@ -16,12 +17,13 @@ const items = [
 const filters = [
   { id: 'all', label: 'Everything' },
   { id: 'apps', label: 'Apps and games' },
+  { id: 'sites', label: 'Websites and launches' },
   { id: 'experiments', label: 'Experiments' },
   { id: 'tools', label: 'Tools' },
 ];
 ---
-<Base title="Our work: apps, games and experiments | Love Peace and Dev" description="Things Love Peace and Dev has made: PBTime, ARISE and SuperFlash Racing, plus open-source experiments and tools. Pick them up and throw them around." sun={0.24} crumb="Our work" schema={{ type: 'CollectionPage', list: { name: 'Things we have made', items: items.map((i) => ({ name: i.name, url: i.href || i.src, description: i.d })) } }}>
-  <PageHead crumbs={[{ label: 'Our work' }]} slate="The desk" lead="Our own apps, games, experiments and tools, all on one messy desk. Pick one up. Throw it. Nothing here is fragile.">
+<Base title="Our work: websites, apps and experiments | Love Peace and Dev" description="Things Love Peace and Dev has built: websites, iPhone apps, a game, an AI receptionist and open-source experiments. Pick them up and throw them around." sun={0.24} crumb="Our work" schema={{ type: 'CollectionPage', list: { name: 'Things we have made', items: items.map((i) => ({ name: i.name, url: i.href || i.src, description: i.d })) } }}>
+  <PageHead crumbs={[{ label: 'Our work' }]} slate="The desk" lead="Websites, apps, a game, experiments and tools, all on one messy desk. Pick one up. Throw it. Nothing here is fragile.">
     <Fragment slot="title">Stuff we've <span class="it grad">made</span></Fragment>
   </PageHead>
 
@@ -59,6 +61,18 @@ const filters = [
                 {it.art === 'superflash' && (
                   <div class="road"><i class="road__city"></i><i class="road__lane"></i><i class="road__glow"></i></div>
                 )}
+                {it.art === 'academy' && (
+                  <div class="acad"><span class="acad__play"></span><span class="acad__meta">Chapter four</span><span class="acad__bar"><i></i></span></div>
+                )}
+                {it.art === 'tradie' && (
+                  <div class="call"><span class="call__live">Live call</span><span class="call__wave">{Array.from({ length: 14 }).map((_, k) => <i style={`--k:${k}`}></i>)}</span><span class="call__ok">Job booked · 2:00 pm</span></div>
+                )}
+                {it.art === 'event' && (
+                  <div class="evt"><span style="--k:0">Wisdom</span><span style="--k:1">Music</span><span style="--k:2">Dinner</span></div>
+                )}
+                {it.art === 'breathe' && (
+                  <div class="breathe"><i></i><i></i><i></i><span>365</span></div>
+                )}
                 {it.art === 'glyph' && <span class="glyph">{initials(it.name)}</span>}
               </div>
               <div class="wk__body">
@@ -68,7 +82,7 @@ const filters = [
                 <p class="wk__d">{it.d}</p>
                 {it.stack && <p class="mono mute wk__stack">{it.stack}</p>}
                 <p class="wk__links">
-                  {it.href && <a class="mono ulink" href={it.href} rel="noopener" data-cursor="Visit">Visit<span class="sr"> the {it.name} website,</span> {it.host} ↗</a>}
+                  {it.href && <a class="mono ulink" href={it.href} rel="noopener" data-cursor="Visit">Visit site<span class="sr">: {it.name}, {it.host}</span> ↗</a>}
                   {it.src && <a class="mono ulink" href={it.src} rel="noopener" data-cursor="GitHub">Source<span class="sr"> code for {it.name}</span> ↗</a>}
                   {it.demo && <a class="mono ulink" href={it.demo} rel="noopener">Live demo<span class="sr"> of {it.name}</span> ↗</a>}
                 </p>
@@ -80,15 +94,14 @@ const filters = [
     </div>
   </section>
 
-  <section class="scene scene--alt" data-scene="Client work">
+  <section class="scene scene--alt" data-scene="Your turn">
     <div class="wrap split">
       <div>
-        <Slate label="Client work" />
-        <h2 class="display d-l" data-split>Shown with a <span class="it grad">yes</span></h2>
+        <Slate label="Your turn" />
+        <h2 class="display d-l" data-split>Next on the <span class="it grad">desk</span></h2>
       </div>
       <div class="stack prose">
-        <p data-reveal>Everything on the desk above is our own. Client sites belong to our clients, so they only appear here once the client says yes.</p>
-        <p data-reveal style="--d:.1">Want to see how we think first? The <a class="ulink" href="/guides/booking-button-check/">10-minute booking button check</a> is the same check we run on a real site, and the <a class="ulink" href="/health-check/">free health check</a> shows you what we would fix on yours.</p>
+        <p data-reveal>Want to see how we think before you ask for anything? The <a class="ulink" href="/guides/booking-button-check/">10-minute booking button check</a> is the same check we run on a real site, and the <a class="ulink" href="/health-check/">free health check</a> shows you what we would fix on yours.</p>
         <Cta prices />
       </div>
     </div>
