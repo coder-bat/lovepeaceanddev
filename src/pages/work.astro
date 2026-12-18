@@ -75,6 +75,10 @@ const filters = [
                 )}
                 {it.art === 'juice' && <div class="juice"><i class="juice__cup"><b></b></i><i class="juice__straw"></i></div>}
                 {it.art === 'coffee' && <div class="coffee"><i class="coffee__steam"></i><i class="coffee__steam"></i><i class="coffee__steam"></i><i class="coffee__cup"></i></div>}
+                {it.art === 'reachup' && (
+                  <div class="ru"><span class="ru__draft"><i></i><i></i><i></i></span><span class="ru__btns"><b>Approve</b><b>Edit</b><b>Skip</b></span></div>
+                )}
+                {it.art === 'player' && <div class="fft">{Array.from({ length: 32 }).map((_, k) => <i style={`--k:${k}`}></i>)}</div>}
                 {it.art === 'glyph' && <span class="glyph">{initials(it.name)}</span>}
               </div>
               <div class="wk__body">
@@ -83,6 +87,7 @@ const filters = [
                 {it.tag && <p class="wk__tag it">{it.tag}</p>}
                 <p class="wk__d">{it.d}</p>
                 {it.stack && <p class="mono mute wk__stack">{it.stack}</p>}
+                {(it as { note?: string }).note && <p class="mono mute wk__stack">{(it as { note?: string }).note}</p>}
                 <p class="wk__links">
                   {it.href && <a class="mono ulink" href={it.href} rel="noopener" data-cursor="Visit">Visit site<span class="sr">: {it.name}, {it.host}</span> ↗</a>}
                   {it.src && <a class="mono ulink" href={it.src} rel="noopener" data-cursor="GitHub">Source<span class="sr"> code for {it.name}</span> ↗</a>}
