@@ -73,6 +73,8 @@ const filters = [
                 {it.art === 'breathe' && (
                   <div class="breathe"><i></i><i></i><i></i><span>365</span></div>
                 )}
+                {it.art === 'juice' && <div class="juice"><i class="juice__cup"><b></b></i><i class="juice__straw"></i></div>}
+                {it.art === 'coffee' && <div class="coffee"><i class="coffee__steam"></i><i class="coffee__steam"></i><i class="coffee__steam"></i><i class="coffee__cup"></i></div>}
                 {it.art === 'glyph' && <span class="glyph">{initials(it.name)}</span>}
               </div>
               <div class="wk__body">
