@@ -5,7 +5,7 @@ import Slate from '../components/Slate.astro';
 import LabGrid from '../components/LabGrid.astro';
 import { labs } from '../data/site';
 ---
-<Base title="Studio Labs | Love Peace and Dev" description="Studio Labs: apps, tools and experiments from Love Peace and Dev. Where we try ideas before they reach client work. Our own projects, not client work." sun={0.3}>
+<Base title="Studio Labs | Love Peace and Dev" description="Studio Labs: apps, tools and experiments from Love Peace and Dev. Where we try ideas before they reach client work. Our own projects, not client work." sun={0.3} crumb="Studio Labs" schema={{ type: 'CollectionPage', code: { name: 'Studio Labs experiments and tools', items: labs } }}>
   <PageHead crumbs={[{ label: 'Studio Labs' }]} slate="Experiments playground" lead="Where we try ideas before they reach client work. These are our own projects, not client work.">
     <Fragment slot="title">Studio <span class="it grad">Labs</span></Fragment>
   </PageHead>

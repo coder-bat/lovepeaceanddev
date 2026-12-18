@@ -6,7 +6,7 @@ import Btn from '../components/Btn.astro';
 import LabGrid from '../components/LabGrid.astro';
 import { site, stack } from '../data/site';
 ---
-<Base title="About the studio | Love Peace and Dev" description="A Newcastle web studio building fast, fixed-price websites and small automations for local businesses, and keeping them running. Smart tools, human checks." sun={0.26}>
+<Base title="About our Newcastle web studio | Love Peace and Dev" description="A Newcastle web studio building fast, fixed-price websites and small automations for local businesses, and keeping them running. Smart tools, human checks." sun={0.26} crumb="About" schema={{ type: 'AboutPage' }}>
   <PageHead crumbs={[{ label: 'About' }]} slate="The studio" lead="We're a Newcastle web studio. We build fast, fixed-price websites and small automations for local businesses, and we keep them running.">
     <Fragment slot="title">About Love Peace <span class="it grad">and Dev</span></Fragment>
   </PageHead>
@@ -47,7 +47,7 @@ import { site, stack } from '../data/site';
       </div>
       <div class="stack">
         <dl class="facts">
-          <div><dt>{site.base}</dt><dd>Serving Newcastle, Lake Macquarie, Maitland, Port Stephens and the Hunter. Online for everyone else.</dd></div>
+          <div><dt>{site.base}</dt><dd>Serving Newcastle, Lake Macquarie, Maitland, Port Stephens and the Hunter. Online for everyone else. <a class="ulink" href="/areas/">Where we work</a></dd></div>
           <div><dt>Love Peace and Dev (ABN {site.abn})</dt><dd><a class="ulink" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
           <div><dt>{site.reply}</dt><dd>{site.hours}. {site.hoursNote}</dd></div>
         </dl>

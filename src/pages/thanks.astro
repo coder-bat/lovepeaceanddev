@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Btn from '../components/Btn.astro';
+---
+<Base title="Thanks, message received | Love Peace and Dev" description="Your message has arrived. We reply within 1 business day, Monday to Friday. Free health check reports arrive within 2 business days." noindex sun={0.2}>
+  <PageHead crumbs={[{ label: 'Thanks' }]} slate="Message received" lead="Your message has arrived. We reply within 1 business day, Monday to Friday. If you asked for a free health check, your report will be in your inbox within 2 business days.">
+    <Fragment slot="title">Thanks. We've <span class="it grad">got it.</span></Fragment>
+    <div class="btns">
+      <Btn href="/" label="Back to home" variant="hot" />
+      <Btn href="/services/" label="See prices" variant="ghost" />
+      <Btn href="/guides/" label="Read the guides" variant="ghost" />
+    </div>
+  </PageHead>
+</Base>

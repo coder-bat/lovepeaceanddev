@@ -1,1 +1,99 @@
-/* Work showcase styles. */
+/* ───────── the desk: work showcase ───────── */
+.deskbar { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+.deskbar__play { display: none; gap: 8px; }
+.deskbar__count { margin-top: 14px; }
+.deskbar .chip { cursor: pointer; background: none; font: inherit; }
+.deskbar .chip[aria-pressed='true'] { background: var(--peace); border-color: var(--peace); color: var(--ink); }
+html.can-loose .deskbar__play { display: flex; }
+
+.desk { position: relative; width: min(100% - var(--gut) * 2, 1680px); margin: clamp(24px, 4vw, 48px) auto 0; }
+.desk__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: clamp(16px, 2vw, 28px); align-items: start; }
+.wk { list-style: none; }
+.wk--big { grid-column: span 1; }
+.wk.is-out { display: none; }
+.wk__in {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+  transition: transform 0.5s var(--ease-out), box-shadow 0.4s;
+}
+.wk__art { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink-3); isolation: isolate; }
+.wk__body { padding: 20px 22px 22px; }
+.wk__kind { color: var(--peace); display: block; margin-bottom: 10px; }
+.wk__name { font-size: clamp(1.7rem, 2.2vw, 2.3rem); line-height: 0.95; }
+.wk--big .wk__name { font-size: clamp(2.1rem, 3vw, 3rem); }
+.wk__tag { font-size: 1.25rem; line-height: 1.2; margin-top: 8px; color: var(--gold); }
+.wk__d { margin-top: 10px; color: rgba(230, 238, 242, 0.88); font-size: 0.95rem; line-height: 1.5; }
+.wk__stack { margin-top: 12px; }
+.wk__links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
+.wk__links a { padding-block: 6px; overflow-wrap: anywhere; }
+
+/* cover art: letters */
+.art-glyph { background:
+  radial-gradient(120% 120% at 0% 0%, hsl(var(--h) 90% 62% / 0.55), transparent 60%),
+  radial-gradient(120% 120% at 100% 100%, hsl(calc(var(--h) + 70) 90% 60% / 0.45), transparent 60%), var(--ink-3); }
+.art-glyph::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 14px); }
+.glyph { position: absolute; left: 16px; bottom: -0.16em; font: 900 clamp(110px, 12vw, 150px) / 1 var(--f-display); letter-spacing: -0.04em; color: var(--bone); mix-blend-mode: overlay; }
+
+/* cover art: PBTime doses */
+.art-pbtime { background: linear-gradient(160deg, #0e2a3a, #071019 70%); display: grid; place-items: center; }
+.doses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 82%; }
+.doses li { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 12px; background: rgba(230, 238, 242, 0.07); font: 600 12px var(--f-mono); color: var(--bone); }
+.doses i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(230, 238, 242, 0.35); position: relative; }
+.doses i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--peace) center / 10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.3 2.3 4.7-5' fill='none' stroke='%2305080d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); transform: scale(1); }
+html.js-motion .doses i::after { animation: dose 6s var(--ease-out) infinite; animation-delay: calc(var(--k) * 0.9s); }
+@keyframes dose { 0%, 8% { transform: scale(0); } 16%, 78% { transform: scale(1); } 88%, 100% { transform: scale(0); } }
+
+/* cover art: ARISE level bar */
+.art-arise { background: radial-gradient(90% 120% at 50% 110%, rgba(255, 111, 224, 0.5), transparent 60%), linear-gradient(180deg, #120a24, #05080d); display: grid; place-items: center; }
+.xp { width: 80%; display: grid; gap: 10px; }
+.xp__lv { font: 900 54px / 0.9 var(--f-display); color: var(--bone); letter-spacing: 0.01em; }
+.xp__lv b { color: var(--love); font-variant-numeric: tabular-nums; }
+.xp__bar { height: 12px; border-radius: 99px; background: rgba(230, 238, 242, 0.12); overflow: hidden; }
+.xp__bar i { display: block; height: 100%; width: 72%; border-radius: inherit; background: var(--sunrise); transform-origin: left; }
+.xp__up { font: 600 11px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); opacity: 0; }
+html.js-motion .xp__bar i { width: 100%; animation: xp 4s cubic-bezier(0.3, 0, 0.2, 1) infinite; }
+html.js-motion .xp__up { animation: xpup 4s linear infinite; }
+@keyframes xp { 0% { transform: scaleX(0.08); } 80%, 100% { transform: scaleX(1); } }
+@keyframes xpup { 0%, 78% { opacity: 0; transform: translateY(6px); } 84%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* cover art: SuperFlash night road */
+.art-superflash { background: linear-gradient(180deg, #0a0620 0%, #1b0f3d 46%, #05080d 46%); }
+.road { position: absolute; inset: 0; perspective: 220px; perspective-origin: 50% 46%; }
+.road__city { position: absolute; left: 0; right: 0; top: 22%; height: 24%;
+  background: linear-gradient(#0d0a24, #0d0a24) 4% 100% / 9% 60% no-repeat, linear-gradient(#0d0a24, #0d0a24) 16% 100% / 7% 90% no-repeat,
+    linear-gradient(#0d0a24, #0d0a24) 27% 100% / 10% 45% no-repeat, linear-gradient(#0d0a24, #0d0a24) 68% 100% / 8% 75% no-repeat,
+    linear-gradient(#0d0a24, #0d0a24) 80% 100% / 11% 50% no-repeat, linear-gradient(#0d0a24, #0d0a24) 94% 100% / 7% 95% no-repeat;
+  filter: drop-shadow(0 0 10px rgba(255, 111, 224, 0.35)); }
+.road__lane { position: absolute; left: -50%; right: -50%; top: 46%; height: 180%; transform-origin: 50% 0; transform: rotateX(74deg);
+  background: linear-gradient(90deg, transparent 30%, var(--love) 30% 30.5%, #14162200 30.5%, #141622 30.5% 69.5%, var(--peace) 69.5% 70%, transparent 70%); }
+.road__lane::after { content: ''; position: absolute; left: 49.4%; width: 1.2%; top: 0; bottom: 0; background: repeating-linear-gradient(180deg, var(--gold) 0 30px, transparent 30px 64px); }
+html.js-motion .road__lane::after { animation: lane 0.45s linear infinite; }
+@keyframes lane { to { background-position: 0 64px; } }
+.road__glow { position: absolute; left: 50%; bottom: -30%; width: 70%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 219, 231, 0.45), transparent); }
+
+/* phones: cards slide over each other like a pile */
+@media (max-width: 640px) and (min-height: 700px) {
+  html.js-motion .desk__list { display: block; padding-bottom: 20px; }
+  html.js-motion .wk:not(.is-out) { position: sticky; top: 84px; margin-bottom: 26px; }
+  html.js-motion .wk:nth-child(odd) .wk__in { transform: rotate(-1.2deg); }
+  html.js-motion .wk:nth-child(even) .wk__in { transform: rotate(1.1deg); }
+}
+
+/* loose mode: cards scattered on the desk, set by work.ts */
+.desk.is-loose { touch-action: pan-y; }
+.desk.is-loose .desk__list { display: block; position: relative; height: 100%; }
+.desk.is-loose .wk { position: absolute; left: 0; top: 0; width: 280px; cursor: grab; user-select: none; -webkit-user-select: none; will-change: transform; display: block; }
+.desk.is-loose .wk--big { width: 318px; }
+.desk.is-loose .wk a { -webkit-user-drag: none; }
+.desk.is-loose.is-dealing .wk { transition: transform 0.9s var(--ease-out), opacity 0.4s, visibility 0s; transition-delay: calc(var(--i) * 35ms), 0s, 0s; }
+.desk.is-loose .wk.is-out { opacity: 0; visibility: hidden; pointer-events: none; transition: transform 0.9s var(--ease-out), opacity 0.4s, visibility 0s 0.4s; }
+.desk.is-loose .wk__in { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -28px rgba(0, 0, 0, 0.95), 0 6px 14px -8px rgba(0, 0, 0, 0.8); }
+.desk.is-loose .wk:hover .wk__in, .desk.is-loose .wk:focus-within .wk__in { transform: scale(1.03); box-shadow: inset 0 0 0 1px rgba(0, 219, 231, 0.6), 0 40px 70px -26px rgba(0, 0, 0, 1); }
+.desk.is-loose .wk.is-held { cursor: grabbing; }
+.desk.is-loose .wk.is-held .wk__in { transform: scale(1.06); box-shadow: inset 0 0 0 1px var(--peace), 0 60px 90px -30px rgba(0, 0, 0, 1); }
+
+/* six nav links: keep them on one line on narrow laptops */
+.nav > a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1140px) {
+  .logo > span { display: none; }
+}

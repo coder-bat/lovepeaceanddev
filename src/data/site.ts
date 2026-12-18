@@ -402,6 +402,41 @@ export const industries = [
     d: 'Timetables and intro offers that load fast.',
   },
   { href: '/hair-and-beauty/', t: 'Hair, beauty, lash & brow', d: 'A site you own, linked to Fresha or Timely.' },
+  { href: '/cafes-and-restaurants/', t: 'Cafés & restaurants', d: 'A menu that reads well on a phone.' },
+  { href: '/trades/', t: 'Trades & home services', d: 'Tap to call, and a quote form that works.' },
+  { href: '/clinics/', t: 'Clinics & allied health', d: 'Clear fees, real bios and easy booking.' },
+  { href: '/retail/', t: 'Retail & local shops', d: 'Hours, what you stock and how to buy.' },
+];
+
+// Our own products. Facts come from each product's public site.
+export const products = [
+  {
+    art: 'pbtime',
+    kind: 'iPhone app',
+    name: 'PBTime',
+    tag: "Never miss your pet's dose.",
+    d: 'Pet medication reminders for iPhone. Doses, health checks and vet notes for every pet, with a profile and history for each one.',
+    href: 'https://pbtime.app/',
+    host: 'pbtime.app',
+  },
+  {
+    art: 'arise',
+    kind: 'Fitness app',
+    name: 'ARISE',
+    tag: 'Daily workouts. Real-life XP.',
+    d: 'A fitness RPG. Your name, level, rank and stats live on a status card you can share when you rank up.',
+    href: 'https://arise.lovepeaceand.dev/',
+    host: 'arise.lovepeaceand.dev',
+  },
+  {
+    art: 'superflash',
+    kind: 'iPhone game',
+    name: 'SuperFlash Racing',
+    tag: 'Night street racing.',
+    d: 'A night street racing game for iPhone, set in an open city of three districts and drawn in a hand-inked art style.',
+    href: 'https://superflash.lovepeaceand.dev/',
+    host: 'superflash.lovepeaceand.dev',
+  },
 ];
 
 export const labs = [

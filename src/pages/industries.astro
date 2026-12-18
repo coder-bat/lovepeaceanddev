@@ -5,9 +5,9 @@ import Slate from '../components/Slate.astro';
 import Cta from '../components/Cta.astro';
 import Arrow from '../components/Arrow.astro';
 import { industries } from '../data/site';
-const also = ['Cafés & restaurants', 'Trades & home services', 'Clinics & allied health', 'Retail & local shops', 'Professional services', 'Community groups'];
+const also = ['Professional services', 'Community groups'];
 ---
-<Base title="Who we help | Love Peace and Dev" description="Websites for Newcastle and Hunter local businesses: studios, salons, cafés, trades, clinics, shops and more. Fast to load, easy to book, call or ask for a quote." sun={0.2}>
+<Base title="Websites for Newcastle local businesses | Love Peace and Dev" crumb="Who we help" description="Website guides for Newcastle and Hunter local businesses: studios, salons, cafés, trades, clinics and shops. Fast to load, easy to book or call." sun={0.2}>
   <PageHead crumbs={[{ label: 'Who we help' }]} slate="Who we help" lead="If customers find you on Google or a phone, your site should load fast and make it easy to book, call or ask for a quote. That's what we build.">
     <Fragment slot="title">Websites for <span class="it grad">local</span> businesses</Fragment>
   </PageHead>
@@ -25,15 +25,15 @@ const also = ['Cafés & restaurants', 'Trades & home services', 'Clinics & allie
           </a>
         ))}
       </div>
-      <p class="mono mute mt-s">More guides coming as we write them.</p>
     </div>
   </section>
   <section class="scene scene--alt" data-scene="Everyone else">
     <div class="wrap stack">
       <Slate label="Also" />
       <h2 class="display d-l" data-split>Every other <span class="it grad">local</span> business</h2>
-      <p class="lead" data-reveal>No guide for your industry yet? The same fixed-price services work for most local businesses.</p>
+      <p class="lead" data-reveal>No guide for your kind of business yet. The same fixed-price services work for most local businesses, including accountants, lawyers, consultants, clubs and community groups.</p>
       <ul class="chips" data-reveal>{also.map((a) => <li class="mono chip">{a}</li>)}</ul>
+      <p class="mute" data-reveal>We're based in Newcastle and work across Lake Macquarie, Maitland, Port Stephens and the Hunter. <a class="ulink" href="/areas/">See where we work.</a></p>
       <Cta prices />
     </div>
   </section>

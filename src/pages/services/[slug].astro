@@ -15,7 +15,7 @@ const fine = s.mode === 'buy'
   ? 'Secure checkout by Stripe. We never see your card details. No GST.'
   : 'Free written scope within 2 business days. Then a 50% deposit by Stripe to start (A$395 for Automation; A$695 for a Rebuild), rest on delivery.';
 ---
-<Base title={`${s.name}: ${s.price}${s.per ? '/month' : ''} | Love Peace and Dev`} description={`${s.lead} ${s.price}${s.per ? ' per month' : ''}, fixed price, no GST.`} sun={0.1 + Number(s.no) * 0.03}>
+<Base title={`${s.name}: ${s.price}${s.per ? '/month' : ''} | Love Peace and Dev`} description={`${s.lead} ${s.price}${s.per ? ' per month' : ''}, fixed price, no GST.`} sun={0.1 + Number(s.no) * 0.03} crumb={s.name} schema={{ service: s, faq: s.faq }}>
   <header class="phead" data-sky data-scene={s.name}>
     <div class="wrap">
       <nav aria-label="Breadcrumb">

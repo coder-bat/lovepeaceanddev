@@ -23,20 +23,30 @@ const onScroll = () => {
   requestAnimationFrame(() => {
     ticking = false;
     const y = scrollY, vh = innerHeight;
-    for (const f of globalScroll) f(y, vh);
+    // page functions measure first (nothing is dirty yet), the header and progress bar only write
+    if (!docH) measureDoc();
     for (const f of scrollFns) f(y, vh);
+    for (const f of globalScroll) f(y, vh);
   });
 };
 const globalScroll: ((y: number, vh: number) => void)[] = [];
+let docH = 0;
+const measureDoc = () => { docH = document.documentElement.scrollHeight; };
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
 
 /* ───────── sky ───────── */
+// Compiling the shader is the heaviest thing this page does, so it waits until the first paint is out and the
+// main thread is idle. Until then the canvas shows its CSS gradient.
 let sky: Sky | null = null;
 const skyCanvas = $<HTMLCanvasElement>('#sky');
-if (skyCanvas) {
-  try { sky = createSky(skyCanvas, !motion); } catch { sky = null; }
+function startSky() {
+  if (!skyCanvas || sky) return;
+  const fail = () => html.classList.add('no-sky'); // hides the time-of-day slider, which would do nothing
+  try { sky = createSky(skyCanvas, !motion, fail); } catch { sky = null; }
+  if (!sky) { fail(); return; }
+  initSkyPage();
 }
 
 /* ───────── the sky follows the real sun over Newcastle ───────── */
@@ -71,19 +81,21 @@ function skyState() {
 function applySky() {
   const s = skyState();
   skySun = s.sun;
-  const text = `Newcastle ${s.time} · ${s.phase}`;
-  const tcEl = $('.hud__tc');
-  if (tcEl) tcEl.textContent = text;
   const lab = $('[data-sky-label]');
-  if (lab) lab.textContent = text;
+  if (lab) lab.textContent = `Newcastle ${s.time} · ${s.phase}`;
   const range = $<HTMLInputElement>('#sky-time');
-  if (range && document.activeElement !== range) range.value = String(s.min);
+  if (range) {
+    if (document.activeElement !== range) range.value = String(s.min);
+    range.setAttribute('aria-valuetext', `${s.time}, ${s.phase}`);
+  }
   onScroll();
 }
-setInterval(() => { if (skyPick === null) applySky(); }, 60000);
+setInterval(() => { if (skyPick === null && !document.hidden) applySky(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && skyPick === null) applySky(); });
 
 /* ───────── confetti in the three brand colours ───────── */
 const fx = $<HTMLCanvasElement>('#fx');
+let bursts = 0;
 function burst(x: number, y: number) {
   if (!fx || !motion) return;
   const ctx = fx.getContext('2d');
@@ -96,11 +108,13 @@ function burst(x: number, y: number) {
     return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5, c: cols[i % 4], w: 5 + Math.random() * 5, h: 12 + Math.random() * 12 };
   });
   const t0 = performance.now();
+  const run = ++bursts;
   const tick = (now: number) => {
+    if (run !== bursts) return; // a newer burst owns the canvas
     const life = (now - t0) / 1100;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    if (life >= 1) return;
+    if (life >= 1) { if (run === bursts) fx.width = fx.height = 1; return; }
     ctx.globalAlpha = 1 - life * life;
     for (const p of ps) {
       p.vy += 0.45; p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.r += p.vr;
@@ -129,23 +143,38 @@ globalScroll.push((y) => {
     lastY = y;
   }
 });
-const setMenu = (open: boolean) => {
+// The open menu covers the page, so everything behind it goes inert: Tab stays within the header and the menu.
+const setMenu = (open: boolean, refocus = false) => {
+  const was = menu.classList.contains('is-open');
+  if (was === open) return;
   menu.classList.toggle('is-open', open);
   burger.setAttribute('aria-expanded', String(open));
   burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   menu.toggleAttribute('inert', !open);
+  for (const el of $$('main, .foot, .skip')) el.toggleAttribute('inert', open);
   document.body.style.overflow = open ? 'hidden' : '';
+  if (open) top.classList.remove('is-hidden');
+  else if (refocus) burger.focus();
 };
 burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false, true);
+  // Tab from the last menu link wraps to the logo, Shift+Tab from the logo wraps to the last link
+  if (e.key === 'Tab' && menu.classList.contains('is-open')) {
+    const f = [...$$<HTMLElement>('a[href], button', top), ...$$<HTMLElement>('a[href]', menu)].filter((el) => el.offsetParent !== null);
+    const first = f[0], last = f[f.length - 1], at = document.activeElement;
+    if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+  }
+});
+// the burger only exists on narrow screens: close the menu if the window grows past it
+matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
-/* ───────── HUD ───────── */
-const sceneEl = $('.hud__scene');
+/* ───────── scroll progress bar ───────── */
 const bar = $('.hud__bar');
+if ('ResizeObserver' in window) new ResizeObserver(() => { measureDoc(); onScroll(); }).observe(document.body);
 globalScroll.push((y, vh) => {
-  const max = Math.max(1, document.documentElement.scrollHeight - vh);
-  const p = clamp(y / max);
-  bar?.style.setProperty('--p', p.toFixed(4));
+  if (bar) bar.style.transform = `scaleX(${clamp(y / Math.max(1, docH - vh)).toFixed(4)})`;
 });
 
 /* ───────── cursor ───────── */
@@ -208,8 +237,19 @@ function splitWords(el: HTMLElement, cls: string, wrapInner: boolean) {
   walk(el);
 }
 const GLYPHS = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789/·';
+// Text that animates through wrong values (scrambled labels, counting numbers) is hidden from assistive tech
+// and a visually hidden copy of the real text sits next to it.
+function steady(el: HTMLElement) {
+  if (el.getAttribute('aria-hidden') === 'true') return;
+  const copy = document.createElement('span');
+  copy.className = 'sr';
+  copy.textContent = el.textContent;
+  el.setAttribute('aria-hidden', 'true');
+  el.after(copy);
+}
 function scramble(el: HTMLElement) {
   const txt = (el.dataset.t ||= el.textContent || '');
+  steady(el);
   let f = 0;
   const total = 18;
   const tick = () => {
@@ -223,6 +263,7 @@ function scramble(el: HTMLElement) {
 }
 function countUp(el: HTMLElement) {
   const to = Number(el.dataset.count);
+  steady(el);
   const t0 = performance.now();
   const dur = 1300;
   const tick = (now: number) => {
@@ -234,10 +275,48 @@ function countUp(el: HTMLElement) {
 }
 
 /* ───────── page init ───────── */
+// Runs once per page as soon as the sky exists (which may be a moment after initPage on the first load).
+let skyPageFor: Element | null = null;
+function initSkyPage() {
+  const main = $('main')!;
+  if (!sky || skyPageFor === main) { applySky(); return; }
+  skyPageFor = main;
+  const vis = new Set<Element>();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? vis.add(e.target) : vis.delete(e.target);
+    sky!.setActive(vis.size > 0);
+  });
+  $$('[data-sky]', main).forEach((el) => io.observe(el));
+  disposers.push(() => io.disconnect());
+  sky.setDim(document.body.dataset.page === 'home' ? 1 : 0.9);
+  const fixed = main.hasAttribute('data-sun-fixed');
+  const pageSun = Number(main.dataset.sun || 0.13);
+  scrollFns.push((y, vh) => sky!.setSun((fixed ? pageSun : skySun) + clamp(y / vh) * 0.035));
+  const dial = $('[data-skydial]', main);
+  if (dial) {
+    dial.hidden = false;
+    const range = $<HTMLInputElement>('#sky-time', dial)!;
+    range.addEventListener('input', () => { skyPick = Number(range.value); applySky(); });
+    $('[data-sky-now]', dial)!.addEventListener('click', () => { skyPick = null; applySky(); });
+  }
+  applySky();
+}
+
+// CSS animations that loop forever only run while they are on screen
+function pauseOffscreen(main: HTMLElement) {
+  const els = $$('.marq, .seal', main);
+  if (!els.length) return;
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) e.target.classList.toggle('is-away', !e.isIntersecting);
+  }, { rootMargin: '80px' });
+  els.forEach((el) => io.observe(el));
+  disposers.push(() => io.disconnect());
+}
+
 function initPage() {
   const main = $('main')!;
-  const isHome = document.body.dataset.page === 'home';
-  const pageSun = Number(main.dataset.sun || 0.13);
+  measureDoc();
+  if (motion) pauseOffscreen(main);
 
   // reveals
   if (motion) {
@@ -258,27 +337,7 @@ function initPage() {
     disposers.push(() => io.disconnect());
   }
 
-  // sky windows
-  if (sky) {
-    const vis = new Set<Element>();
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) e.isIntersecting ? vis.add(e.target) : vis.delete(e.target);
-      sky!.setActive(vis.size > 0);
-    });
-    $$('[data-sky]', main).forEach((el) => io.observe(el));
-    disposers.push(() => io.disconnect());
-    sky.setDim(isHome ? 1 : 0.9);
-    const fixed = main.hasAttribute('data-sun-fixed');
-    scrollFns.push((y, vh) => sky!.setSun((fixed ? pageSun : skySun) + clamp(y / vh) * 0.035));
-    const dial = $('[data-skydial]', main);
-    if (dial) {
-      dial.hidden = false;
-      const range = $<HTMLInputElement>('#sky-time', dial)!;
-      range.addEventListener('input', () => { skyPick = Number(range.value); applySky(); });
-      $('[data-sky-now]', dial)!.addEventListener('click', () => { skyPick = null; applySky(); });
-    }
-  }
-  applySky();
+  initSkyPage();
 
   // a pile of things you can throw
   $$('[data-pit]', main).forEach((pit) => {
@@ -366,22 +425,17 @@ function initPage() {
     disposers.push(() => { io.disconnect(); cancelAnimationFrame(raf); removeEventListener('resize', onResize); });
   });
 
-  // HUD scene label
-  if (sceneEl) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) sceneEl.textContent = (e.target as HTMLElement).dataset.scene || '';
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    $$('[data-scene]', main).forEach((el) => io.observe(el));
-    disposers.push(() => io.disconnect());
-  }
-
   // hero word rotator
   const rot = $('.rot', main);
   if (rot && motion) {
     const words = $$('span', rot);
-    let i = 0;
+    let i = 0, onScreen = true;
     words[0].classList.add('is-on');
+    const rio = new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; });
+    rio.observe(rot);
+    disposers.push(() => rio.disconnect());
     const id = setInterval(() => {
+      if (!onScreen || document.hidden) return;
       const prev = words[i];
       i = (i + 1) % words.length;
       prev.classList.remove('is-on');
@@ -411,18 +465,20 @@ function initPage() {
       b.addEventListener('click', () => reel.scrollBy({ left: Number(b.dataset.dir) * stepW(), behavior: motion ? 'smooth' : 'auto' })),
     );
     reel.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') reel.scrollBy({ left: stepW(), behavior: 'smooth' });
-      if (e.key === 'ArrowLeft') reel.scrollBy({ left: -stepW(), behavior: 'smooth' });
+      if (e.target !== reel || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault();
+      reel.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * stepW(), behavior: motion ? 'smooth' : 'auto' });
     });
     // drag with a mouse
     let down = false, sx = 0, sl = 0, moved = false;
     reel.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = reel.scrollLeft; });
-    addEventListener('pointermove', (e) => {
+    const move = (e: PointerEvent) => {
       if (!down) return;
       const dx = e.clientX - sx;
       if (Math.abs(dx) > 6 && !moved) { moved = true; reel.classList.add('is-drag'); }
       if (moved) reel.scrollLeft = sl - dx;
-    });
+    };
+    addEventListener('pointermove', move);
     const up = () => {
       if (!down) return;
       down = false;
@@ -430,7 +486,8 @@ function initPage() {
     };
     addEventListener('pointerup', up);
     reel.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    disposers.push(() => removeEventListener('pointerup', up));
+    addEventListener('pointercancel', up);
+    disposers.push(() => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); });
   });
 
   if (motion && fine) {
@@ -465,40 +522,26 @@ function initPage() {
   $$('.say[data-lit]', main).forEach((el) => {
     if (!motion) return;
     splitWords(el, 'lw', false);
-    el.classList.add('is-lit');
     const words = $$('.lw', el);
-    scrollFns.push((_, vh) => {
-      const r = el.getBoundingClientRect();
-      const p = clamp((vh * 0.88 - r.top) / (r.height + vh * 0.4));
-      const n = Math.round(p * words.length * 1.05);
-      words.forEach((w, i) => w.classList.toggle('on', i < n));
-    });
-  });
-
-  // kinetic word wall
-  $$('.wall', main).forEach((wall) => {
-    if (!motion) return;
-    const rows = $$('.wall__row', wall);
-    scrollFns.push((_, vh) => {
-      const r = wall.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      const d = (vh - r.top) * 0.22;
-      rows.forEach((row, i) => { row.style.transform = `translate3d(${i % 2 ? -360 + d : -d}px,0,0)`; });
-    });
-  });
-
-  // finale countdown
-  const count = $('.count', main);
-  if (count && motion) {
-    const bs = $$('b', count);
+    // Words light up as the statement scrolls in and then stay lit. Every word is lit by the time the last line is
+    // a fifth of the way up the screen (or the page cannot scroll further), so nobody has to read the dim state.
+    let lit = 0, near = false;
+    // the dim state only exists while the statement is arriving, never while it is far off screen
     const io = new IntersectionObserver((es) => {
-      if (!es[0].isIntersecting) return;
-      bs.forEach((b, i) => setTimeout(() => b.classList.add('on'), 250 + i * 420));
-      io.disconnect();
-    }, { threshold: 0.6 });
-    io.observe(count);
+      near = es[0].isIntersecting;
+      if (near) { el.classList.add('is-lit'); onScroll(); }
+    }, { rootMargin: '200px 0px' });
+    io.observe(el);
     disposers.push(() => io.disconnect());
-  }
+    scrollFns.push((y, vh) => {
+      if (lit >= words.length || (!near && y + vh < docH - 2)) return;
+      const r = el.getBoundingClientRect();
+      const atEnd = y + vh >= docH - 2;
+      const p = atEnd || r.bottom < 0 ? 1 : clamp((vh * 0.92 - r.top) / (r.height + vh * 0.12));
+      const n = Math.round(p * words.length * 1.05);
+      for (; lit < Math.min(n, words.length); lit++) words[lit].classList.add('on');
+    });
+  });
 
   // forms
   $$<HTMLFormElement>('form[data-form]', main).forEach((form) => {
@@ -531,7 +574,8 @@ function initPage() {
   onScroll();
 }
 
-/* ───────── router with a hard cut ───────── */
+/* ───────── loader and page wipe ───────── */
+html.classList.add('app'); // tells the CSS that this script is running (see the reveal failsafe)
 const cut = $('.cut')!;
 async function cutOut() {
   cut.classList.add('is-off');
@@ -543,22 +587,92 @@ async function cutOut() {
   void cut.offsetWidth;
   cut.classList.remove('is-reset');
 }
-// first visit of the session: show the logo loader until fonts are in, then wipe it away
+// First visit of the session: the logo loader shows for a moment, then wipes away. It waits for the two fonts the
+// first screen is set in, but not for long: the fallback fonts are sized to match, so a late font does not move anything.
 if (html.classList.contains('boot')) {
-  const fontsIn = (document as any).fonts?.ready ?? Promise.resolve();
-  Promise.all([Promise.race([fontsIn, wait(2500)]), wait(850)]).then(() => {
+  html.classList.add('booted');
+  const fonts = (document as any).fonts;
+  const fontsIn = fonts?.load
+    ? Promise.all([fonts.load('800 1em "Big Shoulders"'), fonts.load('1em Geist')]).catch(() => {})
+    : Promise.resolve();
+  Promise.all([Promise.race([fontsIn, wait(1200)]), wait(850)]).then(() => {
     try { sessionStorage.setItem('lpd-boot', '1'); } catch {}
     cutOut();
   });
 }
-const live = $('#route-live')!;
-let busy = false;
-const fileFor = (path: string) => (PREVIEW ? '.' + path + 'index.html' : path);
 
-async function go(url: URL, push = true) {
-  if (busy) return;
+/* ───────── router ───────── */
+const live = $('#route-live')!;
+const fileFor = (path: string) => (PREVIEW ? '.' + path + 'index.html' : path);
+const keyOf = (u: { pathname: string; search: string }) => u.pathname + u.search;
+
+// Scroll positions are remembered per history entry so Back returns to where you were.
+if (!PREVIEW) { try { history.scrollRestoration = 'manual'; } catch {} }
+const saveScroll = () => {
+  if (PREVIEW) return;
+  try { history.replaceState({ ...(history.state || {}), y: Math.round(scrollY) }, ''); } catch {}
+};
+let saveT = 0;
+if (!PREVIEW) {
+  addEventListener('scroll', () => { clearTimeout(saveT); saveT = window.setTimeout(saveScroll, 160); }, { passive: true });
+  addEventListener('pagehide', saveScroll);
+  // a reload or a return from another site: put the page back where it was
+  const y0 = (history.state && history.state.y) || 0;
+  if (y0 && !location.hash) requestAnimationFrame(() => scrollTo({ top: y0, behavior: 'instant' as ScrollBehavior }));
+}
+
+// Everything in <head> that describes the page follows the page: description, canonical, robots, social tags, JSON-LD.
+const HEAD = 'meta[name]:not([name=viewport]):not([name=theme-color]), meta[property], link[rel=canonical], link[rel=alternate], link[rel=prev], link[rel=next], script[type="application/ld+json"]';
+function syncHead(doc: Document) {
+  document.title = doc.title;
+  if (PREVIEW) return;
+  const incoming = [...doc.head.querySelectorAll(HEAD)];
+  const anchor = $('title', document.head);
+  $$(HEAD, document.head).forEach((el) => el.remove());
+  let after: Element | null = anchor;
+  for (const el of incoming) {
+    const node = document.importNode(el, true);
+    if (after) after.after(node); else document.head.append(node);
+    after = node;
+  }
+}
+// A page may bring its own stylesheet or script. Stylesheets are added (and waited for); a script this page has
+// never loaded means a normal navigation instead, so nothing is half-initialised.
+const srcs = (doc: Document, sel: string, attr: string) => [...doc.querySelectorAll(sel)].map((el) => el.getAttribute(attr) || '').filter(Boolean);
+function needsHardLoad(doc: Document) {
+  const have = new Set(srcs(document, 'script[src]', 'src'));
+  return srcs(doc, 'script[src]', 'src').some((x) => !have.has(x));
+}
+function addStyles(doc: Document) {
+  const have = new Set(srcs(document, 'link[rel=stylesheet]', 'href'));
+  return Promise.all(srcs(doc, 'link[rel=stylesheet]', 'href').filter((h) => !have.has(h)).map((href) => new Promise<void>((done) => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = href;
+    l.onload = l.onerror = () => done();
+    document.head.append(l);
+    setTimeout(done, 3000);
+  })));
+}
+function toHash(hash: string, smooth = false) {
+  let id = hash.slice(1);
+  try { id = decodeURIComponent(id); } catch {}
+  const el = id ? document.getElementById(id) : null;
+  if (!el) return false;
+  el.scrollIntoView({ behavior: smooth && motion ? 'smooth' : ('instant' as ScrollBehavior) });
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+  return true;
+}
+
+let busy = false;
+let queued: { url: URL; push: boolean; y?: number } | null = null;
+async function go(url: URL, push = true, restoreY?: number) {
+  // a second navigation while one is running (a quick Back, a double click) waits and then runs: the address
+  // bar and the page can never end up disagreeing
+  if (busy) { queued = { url, push, y: restoreY }; return; }
   busy = true;
   setMenu(false);
+  if (push) saveScroll();
   cut.classList.add('is-on');
   try {
     const [text] = await Promise.all([
@@ -568,16 +682,17 @@ async function go(url: URL, push = true) {
     const doc = new DOMParser().parseFromString(text, 'text/html');
     const next = doc.querySelector('main');
     if (!next) throw new Error('no main');
+    if (!PREVIEW && needsHardLoad(doc)) throw new Error('new script');
+    if (!PREVIEW) await addStyles(doc);
     disposers.forEach((d) => d());
     disposers = [];
     scrollFns = [];
+    html.classList.remove('booted'); // later visits to the home page get its normal entrance again
     $('main')!.replaceWith(document.adoptNode(next));
-    document.title = doc.title;
+    syncHead(doc);
     document.body.dataset.page = doc.body.dataset.page || '';
-    const d1 = $('meta[name=description]'), d2 = doc.querySelector('meta[name=description]');
-    if (d1 && d2) d1.setAttribute('content', d2.getAttribute('content') || '');
     route = { path: url.pathname, search: url.search };
-    if (push && !PREVIEW) history.pushState(null, '', url.href);
+    if (push && !PREVIEW) history.pushState({ y: 0 }, '', url.href);
     $$('.nav a, .menu a').forEach((a) => {
       const href = a.getAttribute('href')!;
       const on = href !== '/' && url.pathname.startsWith(href);
@@ -585,39 +700,67 @@ async function go(url: URL, push = true) {
     });
     scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     top.classList.remove('is-hidden');
+    lastY = 0;
     initPage();
-    if (url.hash) document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
-    live.textContent = document.title;
     const m = $('main')!;
     m.setAttribute('tabindex', '-1');
-    m.focus({ preventScroll: true });
+    if (restoreY) scrollTo({ top: restoreY, behavior: 'instant' as ScrollBehavior });
+    if (restoreY || !url.hash || !toHash(url.hash)) m.focus({ preventScroll: true });
+    // the same text twice in a row is not announced again, so clear it first
+    live.textContent = '';
+    setTimeout(() => { live.textContent = document.title; }, 60);
     await wait(60);
   } catch {
-    if (!PREVIEW) { location.href = url.href; return; }
+    if (!PREVIEW) { if (push) location.href = url.href; else location.reload(); return; }
   }
   await cutOut();
   busy = false;
+  if (queued) {
+    const q = queued;
+    queued = null;
+    if (keyOf(q.url) !== route.path + route.search) go(q.url, q.push, q.y);
+    else if (q.y != null) scrollTo({ top: q.y, behavior: 'instant' as ScrollBehavior });
+  }
 }
 
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
-  if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+  if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
   const raw = a.getAttribute('href')!;
   if (!raw.startsWith('/') || raw.startsWith('//')) return;
   const url = new URL(raw, location.origin);
   if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
-  if (url.pathname === route.path && url.hash) {
+  const same = url.pathname === route.path && url.search === route.search;
+  if (same && url.hash) {
     e.preventDefault();
-    document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: motion ? 'smooth' : 'auto' });
+    setMenu(false);
+    saveScroll();
+    if (!PREVIEW && url.hash !== location.hash) history.pushState({ y: 0 }, '', url.href);
+    toHash(url.hash, true);
     return;
   }
   e.preventDefault();
-  if (url.pathname === route.path && url.search === route.search) { scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' }); setMenu(false); return; }
+  if (same) { scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' }); setMenu(false); return; }
   go(url);
 });
-if (!PREVIEW) addEventListener('popstate', () => { if (location.pathname !== route.path) go(new URL(location.href), false); });
+if (!PREVIEW)
+  addEventListener('popstate', (e) => {
+    const y = (e.state && e.state.y) || 0;
+    if (keyOf(location) !== route.path + route.search || busy) { go(new URL(location.href), false, y); return; }
+    // same page: a hash step, or back to the top of it
+    if (!location.hash || !toHash(location.hash)) scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+  });
 
-$('.rewind')?.addEventListener('click', () => scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' }));
+$('.rewind')?.addEventListener('click', () => {
+  scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' });
+  // the button is now far below the screen: hand focus to the top of the page as well
+  $<HTMLElement>('.logo')?.focus({ preventScroll: true });
+});
 
 initPage();
+// The sky starts once the first paint is out and the browser has a quiet moment.
+{
+  const idle = (window as any).requestIdleCallback as ((cb: () => void, o?: { timeout: number }) => void) | undefined;
+  requestAnimationFrame(() => setTimeout(() => (idle ? idle(startSky, { timeout: 600 }) : startSky()), 0));
+}

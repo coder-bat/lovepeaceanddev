@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Btn from '../components/Btn.astro';
+import Cta from '../components/Cta.astro';
+import { svc } from '../data/site';
+const needs = [
+  ['Hours, address and parking first', 'Put today’s hours, the street address and where to park at the top of the home page. Update the hours for public holidays and the weeks before Christmas.'],
+  ['Show what you stock', 'You don’t need every product online. List your main categories and the brands you carry, with a few photos of each, so people know the trip is worth it.'],
+  ['Say how people can buy', 'In store, by phone, click and collect, local delivery or post. If you have an online store on Shopify, Square or similar, link to it from every page.'],
+  ['A fast way to ask "do you have it?"', 'A tap-to-call number and a short enquiry form. Many shoppers only want to know one thing before they drive over.'],
+  ['Gift cards', 'If you sell them, say so, show the amounts and explain how to buy one.'],
+  ['Returns, lay-by and delivery in plain words', 'A short page that covers returns and exchanges, lay-by if you offer it, and delivery areas and costs. It saves you answering the same message again and again.'],
+  ['Photos of your own shop', 'The shopfront, the shelves and the people behind the counter. The shopfront photo helps people spot you from the street.'],
+  ['Keep your Google Business Profile in sync', 'Hours, phone number and website link should match your site. Add holiday hours there as well, so the two never disagree.'],
+];
+const offers = [
+  ['starter-site', 'Hours, what you stock, how to buy and an enquiry form on up to 5 pages.'],
+  ['website-fix-up', 'For a site or Shopify store that’s slow or hard to use on a phone.'],
+  ['site-rebuild', 'Category pages and a simple gift card page, with your content moved across.'],
+  ['care-plan', 'We keep it running and update your hours and prices for you.'],
+];
+---
+<Base crumb="Retail & local shops" title="Shop & Retail Websites, Newcastle | Love Peace and Dev" description="What a Newcastle shop or local retail website needs: hours and parking up top, what you stock, how to buy and a quick way to ask. Plus fixed prices." sun={0.22}>
+  <PageHead crumbs={[{ label: 'Retail & local shops' }]} slate="Field guide · Retail & local shops" size="d-l" lead="Someone nearby is on a phone, checking whether you are open and whether you stock what they are after. Your site should answer both before they get in the car.">
+    <Fragment slot="title">Websites for Newcastle <span class="it grad">shops</span> and local retail</Fragment>
+    <div class="btns"><Btn href="/health-check/" label="Check my shop site free" variant="hot" cursor="Free" /></div>
+  </PageHead>
+  <section class="scene scene--alt" data-scene="Honest answer">
+    <div class="wrap split">
+      <div>
+        <Slate label="Honest answer" />
+        <h2 class="display d-l" data-split>Do you need a site if you have <span class="it grad">Shopify</span> or Instagram?</h2>
+      </div>
+      <div class="stack">
+        <p class="lead" data-reveal>Not always. A Shopify store that shows your hours, your address and what you stock in person is already a website. A simple site, or a tidy-up of the store, helps when:</p>
+        <ol class="inc">
+          <li>You sell mostly in person and your only web presence is Instagram or Facebook</li>
+          <li>You want to appear when people search for a kind of shop plus a suburb, such as "gift shop Hamilton"</li>
+          <li>Your online store is slow or awkward to use on a phone</li>
+          <li>You want something you own if a platform changes its fees or rules</li>
+          <li>The website button on your Google Business Profile points to an old or broken link</li>
+        </ol>
+        <div class="fixbox" data-reveal><span class="mono">What we don't build</span><p>Full online shops are outside our packages. The Starter Site has no shop, and the Site Rebuild stops at a simple product or gift card page. If you already sell on Shopify, we can fix up that store or link your site to it.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="scene" data-scene="Checklist">
+    <div class="wrap">
+      <Slate label="Checklist" />
+      <h2 class="display d-l" data-split>8 things your shop site <span class="it grad">needs</span></h2>
+      <ol class="numlist mt">{needs.map(([t, d]) => <li data-reveal><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="How we can help">
+    <div class="wrap stack">
+      <Slate label="How we can help" />
+      <h2 class="display d-l" data-split>Fixed prices for <span class="it grad">shops</span></h2>
+      <div class="cols2">
+        {offers.map(([slug, d], i) => { const s = svc(slug); return (
+          <a class="card" href={`/services/${s.slug}/`} data-reveal style={`--d:${(i % 2) * 0.08}`} data-cursor="Open">
+            <h3 class="display">{s.name}</h3><p>{d}</p>
+            <p class="price">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></p>
+          </a>
+        ); })}
+      </div>
+      <Cta primary="Get a free shop health check" />
+    </div>
+  </section>
+</Base>

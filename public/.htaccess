@@ -1,0 +1,92 @@
+# Love Peace and Dev: Apache settings for the static site.
+#
+# BEFORE UPLOADING: this file changes how the server behaves. Test it on staging first.
+# If the server already has a .htaccess in the web root (cPanel often adds PHP handler
+# lines there), merge this file with it. Do not overwrite those lines, or the form
+# handler at /api/health-check.php may stop working.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+  AddCharset utf-8 .html .css .js .txt .xml .json .svg .webmanifest
+</IfModule>
+
+# ---- One address: https://lovepeaceand.dev ----
+# POST requests are never redirected, so the forms that post to /api/health-check.php are untouched.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http -> https (the X-Forwarded-Proto check stops a redirect loop behind a proxy)
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{REQUEST_METHOD} !=POST
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://lovepeaceand.dev%{REQUEST_URI} [R=301,L]
+
+  # www -> no www
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{REQUEST_METHOD} !=POST
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^www\.lovepeaceand\.dev$ [NC]
+  RewriteRule ^ https://lovepeaceand.dev%{REQUEST_URI} [R=301,L]
+
+  # /about -> /about/ (pages are folders; send people straight to the https address)
+  RewriteCond %{REQUEST_METHOD} !=POST
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^ https://lovepeaceand.dev%{REQUEST_URI}/ [R=301,L]
+
+  # /about/index.html -> /about/
+  RewriteCond %{REQUEST_METHOD} !=POST
+  RewriteCond %{THE_REQUEST} \s/([^?\s]*/)?index\.html[?\s]
+  RewriteRule ^ https://lovepeaceand.dev/%1 [R=301,L]
+</IfModule>
+
+# ---- Compression ----
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/ld+json application/manifest+json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/ld+json application/manifest+json image/svg+xml
+</IfModule>
+
+# ---- Caching ----
+<IfModule mod_setenvif.c>
+  # Files in /_astro/ have a hash in their name, so they can be cached for a year.
+  SetEnvIf Request_URI "^/_astro/" lpd_hashed
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=lpd_hashed
+
+  # Pages, sitemap, robots.txt and llms.txt: always check for a new copy.
+  <FilesMatch "\.(html|txt|xml|webmanifest)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Icons and the social image (no hash in the name): one week.
+  <FilesMatch "\.(png|ico|svg|jpe?g|webp|avif)$">
+    Header set Cache-Control "public, max-age=604800" env=!lpd_hashed
+  </FilesMatch>
+
+  # ---- Security headers ----
+  # No Content-Security-Policy on purpose: the site uses small inline scripts.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always unset X-Powered-By
+</IfModule>
+
+# ---- Keep hidden files private (but allow /.well-known/ for SSL renewal) ----
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule (^|/)\. - [F]
+</IfModule>

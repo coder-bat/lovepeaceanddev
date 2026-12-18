@@ -1,5 +1,6 @@
 // The living backdrop: the sky over the ocean off Nobbys at any time of day, drawn in one fragment shader.
-// One full-screen triangle, low internal resolution, paused whenever no "sky window" is on screen.
+// One full-screen triangle, low internal resolution, about 30 frames a second, paused whenever no "sky window" is on
+// screen or the tab is hidden. Resolution steps down by itself on devices that cannot keep up, and a lost GL context is rebuilt.
 
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 
@@ -94,39 +95,63 @@ void main(){
 
 export type Sky = { setSun(v: number): void; setDim(v: number): void; setActive(on: boolean): void };
 
-export function createSky(canvas: HTMLCanvasElement, reduced: boolean): Sky | null {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+export function createSky(canvas: HTMLCanvasElement, reduced: boolean, onFail?: () => void): Sky | null {
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!gl) return null;
-  const sh = (type: number, src: string) => {
-    const s = gl.createShader(type)!;
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  let uRes: WebGLUniformLocation | null, uTime: WebGLUniformLocation | null, uMouse: WebGLUniformLocation | null,
+    uSun: WebGLUniformLocation | null, uDim: WebGLUniformLocation | null;
+  // (Re)build everything that lives inside the GL context. Compiling the shader is the slow part, so where the
+  // browser can do it off the main thread (KHR_parallel_shader_compile) we poll for it instead of blocking on it.
+  let ready = false;
+  const build = (done: (ok: boolean) => void) => {
+    ready = false;
+    const sh = (type: number, src: string) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    const finish = () => {
+      if (gl.isContextLost()) return;
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { done(false); return; }
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = (n: string) => gl.getUniformLocation(prog, n);
+      uRes = U('uRes'); uTime = U('uTime'); uMouse = U('uMouse'); uSun = U('uSun'); uDim = U('uDim');
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      ready = true;
+      done(true);
+    };
+    const par = gl.getExtension('KHR_parallel_shader_compile');
+    if (!par) { finish(); return; }
+    const poll = () => {
+      if (gl.isContextLost()) return;
+      if (gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) finish(); else setTimeout(poll, 30);
+    };
+    poll();
   };
-  const vs = sh(gl.VERTEX_SHADER, VERT);
-  const fs = sh(gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return null;
-  const prog = gl.createProgram()!;
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-  gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, 'p');
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = (n: string) => gl.getUniformLocation(prog, n);
-  const uRes = U('uRes'), uTime = U('uTime'), uMouse = U('uMouse'), uSun = U('uSun'), uDim = U('uDim');
 
   let sun = 0.03, sunT = 0.03, dim = 1, dimT = 1;
   let mx = 0.5, my = 0.5, mxT = 0.5, myT = 0.5;
-  let active = true, visible = !document.hidden, raf = 0, last = 0;
+  let active = true, visible = !document.hidden, lost = false, raf = 0, last = 0;
   const t0 = performance.now();
 
+  // pixel budget: smaller on phones and low-end machines, and it steps down again if frames run late
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const weak = (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4;
+  let budget = weak ? 0.6e6 : 1.1e6;
+  let slow = 0, lastTick = 0;
+
   const resize = () => {
-    const scale = Math.min(1, Math.sqrt(1.1e6 / (innerWidth * innerHeight)));
+    const scale = Math.min(1, Math.sqrt(budget / (innerWidth * innerHeight)));
     const w = Math.max(2, Math.round(innerWidth * scale));
     const h = Math.max(2, Math.round(innerHeight * scale));
     if (canvas.width !== w || canvas.height !== h) {
@@ -136,6 +161,7 @@ export function createSky(canvas: HTMLCanvasElement, reduced: boolean): Sky | nu
     }
   };
   const draw = (now: number) => {
+    if (lost || !ready) return;
     sun += (sunT - sun) * 0.06;
     dim += (dimT - dim) * 0.08;
     mx += (mxT - mx) * 0.05;
@@ -147,9 +173,16 @@ export function createSky(canvas: HTMLCanvasElement, reduced: boolean): Sky | nu
     gl.uniform1f(uDim, dim);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
+  const still = () => { sun = sunT; dim = dimT; draw(0); };
   const loop = (now: number) => {
     raf = 0;
-    if (!active || !visible) return;
+    if (!active || !visible || lost) { lastTick = 0; return; }
+    // frames arriving late several times in a row: render fewer pixels (down to about a quarter)
+    if (lastTick) {
+      slow = now - lastTick > 50 ? slow + 1 : Math.max(0, slow - 0.25);
+      if (slow > 12 && budget > 0.28e6) { budget *= 0.7; slow = 0; resize(); }
+    }
+    lastTick = now;
     if (now - last > 30) {
       last = now;
       draw(now);
@@ -157,19 +190,31 @@ export function createSky(canvas: HTMLCanvasElement, reduced: boolean): Sky | nu
     if (!reduced) raf = requestAnimationFrame(loop);
   };
   const kick = () => {
-    if (!raf && active && visible) raf = requestAnimationFrame(loop);
+    if (!raf && active && visible && !lost && ready) raf = requestAnimationFrame(loop);
   };
-  resize();
-  draw(performance.now());
-  canvas.style.background = 'none';
-  addEventListener('resize', () => { resize(); if (reduced) draw(0); else kick(); });
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; kick(); });
+  // the CSS gradient stays on the canvas until the first real frame is drawn
+  const show = (ok: boolean) => {
+    if (!ok) { onFail?.(); return; }
+    lost = false;
+    resize();
+    if (reduced) still(); else draw(performance.now());
+    canvas.style.background = 'none';
+    kick();
+  };
+  build(show);
+  let rz = 0;
+  addEventListener('resize', () => {
+    cancelAnimationFrame(rz);
+    rz = requestAnimationFrame(() => { resize(); if (reduced) still(); else kick(); });
+  });
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; lastTick = 0; kick(); });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; canvas.style.background = ''; });
+  canvas.addEventListener('webglcontextrestored', () => build(show));
   if (!reduced)
     addEventListener('pointermove', (e) => { mxT = e.clientX / innerWidth; myT = 1 - e.clientY / innerHeight; }, { passive: true });
-  kick();
   return {
-    setSun(v) { sunT = v; if (reduced) { sun = v; draw(0); } },
-    setDim(v) { dimT = v; if (reduced) { dim = v; draw(0); } },
-    setActive(on) { active = on; kick(); },
+    setSun(v) { if (v === sunT) return; sunT = v; if (reduced) still(); },
+    setDim(v) { if (v === dimT) return; dimT = v; if (reduced) still(); },
+    setActive(on) { active = on; lastTick = 0; kick(); },
   };
 }

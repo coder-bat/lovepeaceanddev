@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Btn from '../components/Btn.astro';
+import Cta from '../components/Cta.astro';
+import { svc } from '../data/site';
+const needs = [
+  ['A "Book" button on every page', 'At the top of every page, linked to HotDoc, Cliniko or the booking system you already use. If you book by phone, make the number tap-to-call and show the hours the phone is answered.'],
+  ['Practitioners with real bios', 'A photo, name, profession, qualifications and the days each person works. Keep bios short and current, and use titles the way each person is registered.'],
+  ['Fees, rebates and referrals in plain words', 'List your standard fees. Say whether you bulk bill, whether health fund rebates can be claimed on the spot and whether a referral is needed. It answers the most common question before anyone has to ring.'],
+  ['What happens at a first appointment', 'How long it takes, what to bring, what to wear and when to arrive. If you use new patient forms, link them so people can fill them in at home.'],
+  ['Getting here and getting in', 'The address, parking, public transport and whether there is step-free entry, a lift or an accessible toilet. People often need to know this before they book.'],
+  ['Wording that respects the advertising rules', 'Registered health professions in Australia advertise under Ahpra’s guidelines. In plain words: no testimonials about clinical care, no promises about results and no claims you can’t back up. That includes reviews copied onto your own site. A good site is written with those rules in mind from the first draft.'],
+  ['A contact form that stays out of health details', 'Ask for a name, a phone number and a general reason for getting in touch. Take clinical information inside your practice software, where it belongs. Add a line telling people to call 000 in an emergency.'],
+  ['Accessibility', 'Readable text contrast, text that can be made larger, buttons big enough to tap and descriptions on images. These help everyone, including people with low vision or sore hands.'],
+];
+const offers = [
+  ['starter-site', 'Services, practitioners, fees and a booking link on up to 5 pages. You own it.'],
+  ['website-fix-up', 'For a site that’s slow on a phone or makes the "Book" button hard to find.'],
+  ['site-rebuild', 'Service and team pages, an FAQ and accessibility checks, with your content moved across.'],
+  ['care-plan', 'We keep it running and update fees, hours and practitioner days for you.'],
+];
+---
+<Base crumb="Clinics & allied health" title="Health Clinic Websites, Newcastle | Love Peace and Dev" description="What a Newcastle clinic or allied health website needs: easy booking, clear fees, real practitioner bios and wording that respects Ahpra advertising rules." sun={0.26}>
+  <PageHead crumbs={[{ label: 'Clinics & allied health' }]} slate="Field guide · Clinics & allied health" size="d-l" lead="A new patient is on a phone, looking for an appointment this week. Your site should show who they will see, what it costs, how to get there and how to book.">
+    <Fragment slot="title">Websites for Newcastle <span class="it grad">clinics</span> and allied health</Fragment>
+    <div class="btns"><Btn href="/health-check/" label="Check my clinic site free" variant="hot" cursor="Free" /></div>
+  </PageHead>
+  <section class="scene scene--alt" data-scene="Honest answer">
+    <div class="wrap split">
+      <div>
+        <Slate label="Honest answer" />
+        <h2 class="display d-l" data-split>Do you need a site if you have a <span class="it grad">booking</span> page?</h2>
+      </div>
+      <div class="stack">
+        <p class="lead" data-reveal>Not always. If most patients come by referral, your booking page and a Google profile may be enough. A website helps when:</p>
+        <ol class="inc">
+          <li>You want to explain your services, fees and first appointment in your own words</li>
+          <li>You want to appear when people search for a service plus a suburb, such as "physio Charlestown"</li>
+          <li>New patients want to read about the practitioner before they book</li>
+          <li>You want something you own if a booking platform changes its fees or rules</li>
+          <li>The website button on your Google Business Profile points to an old or broken link</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="scene" data-scene="Checklist">
+    <div class="wrap">
+      <Slate label="Checklist" />
+      <h2 class="display d-l" data-split>8 things your clinic site <span class="it grad">needs</span></h2>
+      <ol class="numlist mt">{needs.map(([t, d]) => <li data-reveal><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+      <div class="fixbox mt" data-reveal><span class="mono">About the advertising rules</span><p>This page is general information, not legal advice. Ahpra and your National Board publish the advertising guidelines for your profession, and you are responsible for what your site says. We draft the words, and you check and approve every one before it goes live.</p></div>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="How we can help">
+    <div class="wrap stack">
+      <Slate label="How we can help" />
+      <h2 class="display d-l" data-split>Fixed prices for <span class="it grad">clinics</span></h2>
+      <div class="cols2">
+        {offers.map(([slug, d], i) => { const s = svc(slug); return (
+          <a class="card" href={`/services/${s.slug}/`} data-reveal style={`--d:${(i % 2) * 0.08}`} data-cursor="Open">
+            <h3 class="display">{s.name}</h3><p>{d}</p>
+            <p class="price">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></p>
+          </a>
+        ); })}
+      </div>
+      <Cta primary="Get a free clinic health check" />
+    </div>
+  </section>
+</Base>

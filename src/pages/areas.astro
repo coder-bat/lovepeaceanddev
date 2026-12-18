@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../data/site';
+const areas = ['Newcastle', 'Lake Macquarie', 'Maitland', 'Port Stephens', 'The wider Hunter'];
+const how = [
+  ['Everything is in writing', 'You fill in a short written questionnaire, and we talk by email or the contact form. Every decision is written down, so nothing gets lost and you can answer when the shop is quiet.'],
+  ['Replies within 1 business day', `${site.hours}. ${site.hoursNote}`],
+  ['You see a private preview first', 'We build on a preview link you can open on your own phone. Nothing goes live until you have seen it and said yes.'],
+  ['Access is shared safely', 'If we need a login, you share it through a password manager. Never email us passwords.'],
+  ['Handover comes with a walkthrough video', 'A short recorded walkthrough shows what we built or changed. Watch it when it suits you, and keep it for later.'],
+];
+---
+<Base crumb="Where we work" title="Where we work: Newcastle & the Hunter | Love Peace and Dev" description="Based in Newcastle, working with businesses in Lake Macquarie, Maitland, Port Stephens and the Hunter. Online and in writing for everyone else." sun={0.12}>
+  <PageHead crumbs={[{ label: 'Where we work' }]} slate="Where we work" lead="Based in Newcastle. We work with local businesses across Lake Macquarie, Maitland, Port Stephens and the Hunter, and online with everyone else.">
+    <Fragment slot="title">Where we <span class="it grad">work</span></Fragment>
+  </PageHead>
+  <section class="scene scene--tight" data-scene="Local">
+    <div class="wrap split">
+      <div>
+        <Slate label="Local" />
+        <h2 class="display d-l" data-split>Newcastle and the <span class="it grad">Hunter</span></h2>
+      </div>
+      <div class="stack">
+        <p class="lead" data-reveal>The studio is in Newcastle, NSW. These are the places we build for first.</p>
+        <ul class="chips" data-reveal>{areas.map((a) => <li class="mono chip">{a}</li>)}</ul>
+        <p data-reveal>Local customers search for a service plus a suburb. So we write your suburb and your services into the site in plain words, add your local business details for Google, and check that your Google Business Profile links to the right place.</p>
+        <p data-reveal>The prices and the process are the same wherever you are. Every price is on the <a class="ulink" href="/services/">prices page</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="How it runs">
+    <div class="wrap">
+      <Slate label="How it runs" />
+      <h2 class="display d-l" data-split>The work happens <span class="it grad">online</span></h2>
+      <p class="lead mt-s" data-reveal>You don't need to come to us, and we don't need to come to you. Here is how a job runs, whichever suburb you are in.</p>
+      <ol class="numlist mt">{how.map(([t, d]) => <li data-reveal><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="scene" data-scene="Everyone else">
+    <div class="wrap split">
+      <div>
+        <Slate label="Outside the Hunter" />
+        <h2 class="display d-l" data-split>Online for <span class="it grad">everyone</span> else</h2>
+      </div>
+      <div class="stack">
+        <p class="lead" data-reveal>Your business doesn't have to be in the Hunter. Because the work is done online and in writing, businesses elsewhere are welcome.</p>
+        <dl class="facts" data-reveal>
+          <div><dt>{site.base}</dt><dd>{site.area} Online for everyone else.</dd></div>
+          <div><dt>{site.reply}</dt><dd>{site.hours}. {site.hoursNote}</dd></div>
+          <div><dt>Prices in Australian dollars</dt><dd>{site.gstNote}</dd></div>
+        </dl>
+        <p class="mute" data-reveal>See <a class="ulink" href="/industries/">who we help</a> for what your kind of business needs from a website, or read <a class="ulink" href="/how-it-works/">how it works</a> step by step.</p>
+        <Cta prices />
+      </div>
+    </div>
+  </section>
+</Base>

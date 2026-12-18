@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Btn from '../components/Btn.astro';
+import Cta from '../components/Cta.astro';
+import { svc } from '../data/site';
+const needs = [
+  ['Put the menu on the page as text', 'A PDF menu is slow to open and hard to read on a phone. Type the menu onto the page, with prices, so it loads quickly and Google can read the dishes. Keep the PDF as a download if you like it.'],
+  ['Hours that are right today', 'Show opening hours near the top, including when the kitchen closes. Update them for public holidays and Christmas, and make sure they match your Google Business Profile.'],
+  ['One clear "Book a table" or "Order" button', 'Put it at the top of every page, linked to OpenTable, Square or whatever you already use. If you take bookings by phone, make the number tap-to-call. If you are walk-in only, say so.'],
+  ['Address, parking and a map link', 'The street address, the nearest parking and a link that opens in Maps. If the entrance is down a lane or up a flight of stairs, say that too.'],
+  ['Dietary information people can trust', 'Mark vegetarian, vegan and gluten-free dishes on the menu. Only label what your kitchen can stand behind, and ask people with allergies to tell staff when they order.'],
+  ['Your own photos', 'A few honest photos of your food, your room and your front door do more than stock images. The front door photo helps people find you from the footpath.'],
+  ['Functions, catering and gift vouchers', 'If you offer them, give each a short section with group sizes, what is included and an enquiry form. It saves a long chain of messages.'],
+  ['A link to order direct', 'If you take takeaway or delivery orders through your own ordering page, link it first. List the delivery apps you are on after it.'],
+];
+const offers = [
+  ['starter-site', 'Menu, hours, map and a booking button on up to 5 pages. You own it.'],
+  ['website-fix-up', 'For a site that’s slow on a phone or hides the menu and the booking button.'],
+  ['site-rebuild', 'Menu, functions and catering pages, with your old Google links kept working.'],
+  ['care-plan', 'Hosting, plus small edits such as menu prices and holiday hours.'],
+];
+---
+<Base crumb="Cafés & restaurants" title="Café & Restaurant Websites, Newcastle | Love Peace and Dev" description="What a Newcastle café or restaurant website needs: a menu that reads well on a phone, hours that are right today and one clear button to book." sun={0.18}>
+  <PageHead crumbs={[{ label: 'Cafés & restaurants' }]} slate="Field guide · Cafés & restaurants" size="d-l" lead="Someone is standing on the footpath with a phone, deciding where to eat. Your site has seconds to show the menu, today's hours and how to book a table.">
+    <Fragment slot="title">Websites for Newcastle cafés and <span class="it grad">restaurants</span></Fragment>
+    <div class="btns"><Btn href="/health-check/" label="Check my café site free" variant="hot" cursor="Free" /></div>
+  </PageHead>
+  <section class="scene scene--alt" data-scene="Honest answer">
+    <div class="wrap split">
+      <div>
+        <Slate label="Honest answer" />
+        <h2 class="display d-l" data-split>Do you need a site if you have <span class="it grad">Instagram</span> and a Google profile?</h2>
+      </div>
+      <div class="stack">
+        <p class="lead" data-reveal>Not always. If regulars and walk-ins keep you full, a well-kept Google profile and Instagram may be enough. A website helps when:</p>
+        <ol class="inc">
+          <li>You want one current menu that you control, with prices, in a place people can find it</li>
+          <li>You want to appear when people search for a meal plus a suburb, such as "brunch Merewether"</li>
+          <li>You take functions, catering or group bookings and want those enquiries in writing</li>
+          <li>You want something you own if a booking or delivery platform changes its fees or rules</li>
+          <li>The website button on your Google Business Profile points to an old or broken link</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="scene" data-scene="Checklist">
+    <div class="wrap">
+      <Slate label="Checklist" />
+      <h2 class="display d-l" data-split>8 things your café or restaurant site <span class="it grad">needs</span></h2>
+      <ol class="numlist mt">{needs.map(([t, d]) => <li data-reveal><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="How we can help">
+    <div class="wrap stack">
+      <Slate label="How we can help" />
+      <h2 class="display d-l" data-split>Fixed prices for cafés and <span class="it grad">restaurants</span></h2>
+      <div class="cols2">
+        {offers.map(([slug, d], i) => { const s = svc(slug); return (
+          <a class="card" href={`/services/${s.slug}/`} data-reveal style={`--d:${(i % 2) * 0.08}`} data-cursor="Open">
+            <h3 class="display">{s.name}</h3><p>{d}</p>
+            <p class="price">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></p>
+          </a>
+        ); })}
+      </div>
+      <Cta primary="Get a free café health check" />
+    </div>
+  </section>
+</Base>

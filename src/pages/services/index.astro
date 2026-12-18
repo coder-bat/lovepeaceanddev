@@ -7,7 +7,7 @@ import Cta from '../../components/Cta.astro';
 import Arrow from '../../components/Arrow.astro';
 import { site, services } from '../../data/site';
 ---
-<Base title="Services and prices | Love Peace and Dev" description="Six fixed-price services for Newcastle and Hunter local businesses, from A$190 to A$1,390, plus a A$49/month care plan. Every price and what's included is on the page." sun={0.16}>
+<Base title="Website services and fixed prices | Love Peace and Dev" description="Six fixed-price services for Newcastle and Hunter local businesses: five from A$190 to A$1,390, and a A$49/month care plan. Every price is on the page." sun={0.16} crumb="Services" schema={{ type: 'CollectionPage', list: { name: 'Services and prices', items: services.map((s) => ({ name: s.name, url: `/services/${s.slug}/`, description: s.blurb })) } }}>
   <PageHead crumbs={[{ label: 'Services' }]} slate="Prices upfront" lead="Every price is on the page, and so is what's included. Tap one for the full details.">
     <Fragment slot="title">Six services. <span class="it grad">Fixed</span> prices.</Fragment>
   </PageHead>

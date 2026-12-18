@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Slate from '../components/Slate.astro';
+import Btn from '../components/Btn.astro';
+import Cta from '../components/Cta.astro';
+import { svc } from '../data/site';
+const needs = [
+  ['A tap-to-call button on every page', 'Someone with a burst pipe wants to ring, now. Put your number at the top of every page as a button that dials when tapped, next to a "Get a quote" button for people who would rather write.'],
+  ['A short quote form that asks the right questions', 'Name, phone, suburb, the type of job and room to attach a photo. That is enough to decide if the job suits you before you call back. The form can send to your inbox, or into ServiceM8, Tradify or whatever job software you use.'],
+  ['The suburbs you cover', 'A plain list of the areas you travel to, on one page. If you stop at Maitland or don’t cross the bridge to Stockton, say so. It saves you calls you can’t take.'],
+  ['One page per main service', '"Hot water", "Blocked drains", "Switchboard upgrades", "Deck repairs" and so on. Each page says what the job involves, what affects the price and how to book it. These pages are also what people find on Google when they search for a job plus a suburb.'],
+  ['Your licence number, ABN and insurance', 'Put your licence number in the footer of every page and on your About page, and say you are insured. Customers can look a licence up with the NSW Government, so make the number easy to find.'],
+  ['Photos of your own jobs', 'Before and after photos of real work, taken on your phone, with the customer’s OK. A short caption with the suburb and the job is plenty.'],
+  ['Hours and after-hours callouts', 'Say when you answer the phone and whether you take emergency jobs. If you charge a set callout fee, show it.'],
+  ['Keep your Google Business Profile in sync', 'Your phone number, hours, service areas and website link should match your site. Your reviews live there, so link to the profile from your site.'],
+];
+const offers = [
+  ['starter-site', 'Services, suburbs, licence details and a quote form on up to 5 pages. You own it.'],
+  ['website-fix-up', 'For a site that’s slow on a phone or hides the "Call" and "Get a quote" buttons.'],
+  ['automation-starter', 'An instant reply to each quote request, with the details sent where you want them.'],
+  ['care-plan', 'We keep the site running and update your prices and hours for you.'],
+];
+---
+<Base crumb="Trades & home services" title="Tradie Websites, Newcastle & Hunter | Love Peace and Dev" description="What a Hunter tradie or home services website needs: a tap-to-call button, a short quote form, the suburbs you cover and your licence details." sun={0.14}>
+  <PageHead crumbs={[{ label: 'Trades & home services' }]} slate="Field guide · Trades & home services" size="d-l" lead="Someone has a leaking tap and a phone in their hand. Your site has seconds to show what you do, where you work and how to get you on the phone.">
+    <Fragment slot="title">Websites for Hunter <span class="it grad">tradies</span> and home services</Fragment>
+    <div class="btns"><Btn href="/health-check/" label="Check my trade site free" variant="hot" cursor="Free" /></div>
+  </PageHead>
+  <section class="scene scene--alt" data-scene="Honest answer">
+    <div class="wrap split">
+      <div>
+        <Slate label="Honest answer" />
+        <h2 class="display d-l" data-split>Do you need a site if you have <span class="it grad">HiPages</span> or a Google profile?</h2>
+      </div>
+      <div class="stack">
+        <p class="lead" data-reveal>Not always. If word of mouth keeps you booked, a well-kept Google profile may be enough. A website helps when:</p>
+        <ol class="inc">
+          <li>You want to appear when people search for a job plus a suburb, such as "electrician Cardiff"</li>
+          <li>You want enquiries sent straight to you, in writing, with the job details and a photo</li>
+          <li>Customers want to check your licence and see past jobs before they call</li>
+          <li>You want something you own if a lead platform changes its fees or rules</li>
+          <li>The website button on your Google Business Profile points to an old or broken link</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="scene" data-scene="Checklist">
+    <div class="wrap">
+      <Slate label="Checklist" />
+      <h2 class="display d-l" data-split>8 things your trade site <span class="it grad">needs</span></h2>
+      <ol class="numlist mt">{needs.map(([t, d]) => <li data-reveal><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="scene scene--alt" data-scene="How we can help">
+    <div class="wrap stack">
+      <Slate label="How we can help" />
+      <h2 class="display d-l" data-split>Fixed prices for <span class="it grad">tradies</span></h2>
+      <div class="cols2">
+        {offers.map(([slug, d], i) => { const s = svc(slug); return (
+          <a class="card" href={`/services/${s.slug}/`} data-reveal style={`--d:${(i % 2) * 0.08}`} data-cursor="Open">
+            <h3 class="display">{s.name}</h3><p>{d}</p>
+            <p class="price">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></p>
+          </a>
+        ); })}
+      </div>
+      <Cta primary="Get a free trade site health check" />
+    </div>
+  </section>
+</Base>

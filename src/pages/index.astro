@@ -21,14 +21,15 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
 ---
 <Base
   title="Web Design Newcastle & Lake Macquarie | Love Peace and Dev"
-  description="Fast, fixed-price websites for Newcastle, Lake Macquarie and Hunter local businesses. From A$290, built in Newcastle, checked by hand before launch. You own everything."
+  description="Fast, fixed-price websites for Newcastle, Lake Macquarie and Hunter businesses. From A$290, built in Newcastle and checked by hand. You own everything."
   page="home"
   sun={0.02}
+  schema={{ faq: faqs.slice(0, 5) }}
 >
   <section class="hero" data-sky data-scene="Hello">
     <div class="wrap">
       <p class="mono hero__kicker"><span>Newcastle</span><span>Lake Macquarie</span><span>Hunter</span></p>
-      <h1 class="display" style="font-size:clamp(3.4rem,min(11.4vw,19svh),12rem)">
+      <h1 class="display" style="font-size:clamp(min(3.4rem,14vw),min(11.4vw,19svh),12rem)">
         <span class="row"><span style="--i:0">Fast websites</span></span>
         <span class="row"><span style="--i:1">for Newcastle</span></span>
         <span class="row"><span style="--i:2">
@@ -51,9 +52,9 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
         </div>
       </div>
       <div class="skydial" data-skydial hidden>
-        <label class="mono" for="sky-time"><span data-sky-label>Newcastle sky</span></label>
-        <input id="sky-time" type="range" min="0" max="1439" step="1" aria-label="Drag the sun: time of day in Newcastle" />
-        <button class="mono" type="button" data-sky-now>Now</button>
+        <label class="mono" for="sky-time"><span class="sr">Time of day in the sky behind this page</span><span data-sky-label aria-hidden="true">Newcastle sky</span></label>
+        <input id="sky-time" type="range" min="0" max="1439" step="5" />
+        <button class="mono" type="button" data-sky-now aria-label="Now: show the sky as it is in Newcastle right now">Now</button>
       </div>
     </div>
   </section>
@@ -107,14 +108,14 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
           <span class="poster__glare" aria-hidden="true"></span>
           <span class="poster__no" aria-hidden="true">{s.no}</span>
           <span class="mono poster__top"><span>No. {s.no}</span><span>{s.reel}</span></span>
-          <span class="poster__body">
+          <div class="poster__body">
             <h3 class="display">{s.name}</h3>
             <span class="poster__tag">{s.tagline}</span>
             <span class="poster__row">
               <span class="price">{s.price}<small>{s.per ? `${s.per} · No GST` : 'No GST'}</small></span>
               <span class="mono poster__go">What's included</span>
             </span>
-          </span>
+          </div>
         </a>
       ))}
     </div>
@@ -147,7 +148,7 @@ const sunPos = ['68% 44%', '30% 40%', '50% 50%', '74% 36%', '26% 52%', '56% 42%'
     </div>
     <div class="wrap">
       <div class="rows">
-        {[...industries, { href: '/industries/', t: 'Every other local business', d: 'Cafés, trades, clinics, shops and more.' }].map((r, i) => (
+        {[...industries.slice(0, 4), { href: '/industries/', t: 'All six guides, and everyone else', d: 'Clinics, shops, professional services and more.' }].map((r, i) => (
           <a class="rowlink" href={r.href} data-reveal style={`--d:${i * 0.08}`}>
             <span class="mono mute">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="display">{r.t}</h3>

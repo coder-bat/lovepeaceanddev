@@ -3,8 +3,12 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Btn from '../../components/Btn.astro';
 import Arrow from '../../components/Arrow.astro';
+// Structured data: keep this list the same as the guides shown below.
+const guides = [
+  { name: 'The 10-minute booking button check', url: '/guides/booking-button-check/', description: 'A phone-only test of the one button that makes you money: can people find it, tap it and book?' },
+];
 ---
-<Base title="Free website guides for local businesses | Love Peace and Dev" description="Short, practical website checks you can do yourself. Each one fixes a real problem we see on local business websites." sun={0.28}>
+<Base title="Free website guides for local businesses | Love Peace and Dev" description="Short, practical website checks you can do yourself. Each one fixes a real problem we see on local business websites." sun={0.28} crumb="Guides" schema={{ type: 'CollectionPage', list: { name: 'Free website guides', items: guides } }}>
   <PageHead crumbs={[{ label: 'Guides' }]} slate="Do it yourself" lead="Short, practical checks you can do yourself. Each one fixes a real problem we see on local business websites.">
     <Fragment slot="title"><span class="it grad">Guides</span></Fragment>
   </PageHead>

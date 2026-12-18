@@ -2,8 +2,21 @@
 import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
 import Slate from '../../components/Slate.astro';
+// Structured data: step names and text are copied from the headings and first lines below. Keep them the same.
+const guide = {
+  headline: 'The 10-minute booking button check',
+  minutes: 10,
+  steps: [
+    { name: 'Start where customers start', text: "Don't type your web address. Search Google for your business name, the way a new customer would. Find your Google Business Profile and tap Website." },
+    { name: 'The 3-second look', text: 'When the page loads, count to three. Without scrolling, can you see a button that says Book, Call or Get a quote?' },
+    { name: 'Tap it', text: 'Tap the button. Does it go to the right place: your booking page, your phone dialler or your enquiry form?' },
+    { name: 'Check the other pages', text: 'Open the menu and visit your services, prices and contact pages. Buttons often work on the home page but break, or vanish, everywhere else.' },
+    { name: 'Check your listings', text: "Your website link lives in more places than your website: your Google profile, directories, your Instagram and Facebook bios, and your booking app's profile." },
+    { name: 'Run a free speed test', text: 'Open PageSpeed Insights (a free Google tool), paste your address and choose Mobile.' },
+  ],
+};
 ---
-<Base title="Booking button check: 10-minute website test | Love Peace and Dev" description="A free 10-minute, phone-only test of your website's booking button: can people find it, tap it and book? Six steps, each with a plain-English fix." sun={0.16}>
+<Base title="Booking button check: 10-minute website test | Love Peace and Dev" description="A free 10-minute, phone-only test of your website's booking button: can people find it, tap it and book? Six steps, each with a plain-English fix." sun={0.16} crumb="Booking button check" schema={{ guide }}>
   <header class="phead" data-sky data-scene="Checklist">
     <div class="wrap">
       <nav aria-label="Breadcrumb"><ol class="mono crumbs"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><span aria-current="page">Booking button check</span></li></ol></nav>

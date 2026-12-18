@@ -3,66 +3,42 @@ import '../styles/global.css';
 import '../styles/work.css';
 import Btn from '../components/Btn.astro';
 import Logo from '../components/Logo.astro';
+import Seo from '../components/seo/Seo.astro';
+import type { PageSchema } from '../components/seo/schema';
 import { site, services } from '../data/site';
 import displayFont from '../assets/fonts/big-shoulders-latin-wght-normal.woff2?url';
 import bodyFont from '../assets/fonts/geist-latin-wght-normal.woff2?url';
 
-interface Props { title: string; description: string; page?: string; sun?: number; noindex?: boolean; fixedSun?: boolean }
-const { title, description, page = 'inner', sun = 0.13, noindex = false, fixedSun = false } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  page?: string;
+  sun?: number;
+  noindex?: boolean;
+  fixedSun?: boolean;
+  /** Breadcrumb label for this page in structured data. Defaults to the title before " | ". */
+  crumb?: string;
+  /** Page-specific structured data. See src/components/seo/schema.ts. */
+  schema?: PageSchema;
+}
+const { title, description, page = 'inner', sun = 0.13, noindex = false, fixedSun = false, crumb, schema } = Astro.props;
 const path = Astro.url.pathname;
-const canonical = new URL(path, site.url).href;
 const nav = [
   { href: '/services/', label: 'Prices' },
+  { href: '/work/', label: 'Work' },
   { href: '/industries/', label: 'Who we help' },
   { href: '/how-it-works/', label: 'How it works' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${site.url}/#business`,
-  name: site.name,
-  url: `${site.url}/`,
-  email: site.email,
-  image: `${site.url}/og.png`,
-  logo: `${site.url}/icon-512.png`,
-  description:
-    'Fixed-price websites, fixes and small automations for local businesses in Newcastle, Lake Macquarie and the Hunter: cafés, trades, clinics, salons, studios and more.',
-  address: { '@type': 'PostalAddress', addressLocality: 'Newcastle', addressRegion: 'NSW', addressCountry: 'AU' },
-  areaServed: ['Newcastle', 'Lake Macquarie', 'Maitland', 'Port Stephens', 'Hunter Region'],
-  priceRange: 'A$190–A$1,390',
-  openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '06:30', closes: '23:00' },
-  ],
-  makesOffer: services.map((s) => ({
-    '@type': 'Offer',
-    name: s.name,
-    price: s.priceNum,
-    priceCurrency: 'AUD',
-    url: `${site.url}/services/${s.slug}/`,
-  })),
-};
 ---
 <!doctype html>
 <html lang="en-AU">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#05080d" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${site.url}/og.png`} />
-    <meta property="og:locale" content="en_AU" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Seo title={title} description={description} noindex={noindex} crumb={crumb} schema={schema} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <script is:inline>
@@ -70,11 +46,9 @@ const ld = {
         var h = document.documentElement;
         h.classList.add('js');
         if (matchMedia('(prefers-reduced-motion: no-preference)').matches) h.classList.add('js-motion');
-        h.classList.add('seen');
         try { if (h.classList.contains('js-motion') && !sessionStorage.getItem('lpd-boot')) h.classList.add('boot'); } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body data-page={page}>
     <a class="skip" href="#main">Skip to content</a>
@@ -130,7 +104,9 @@ const ld = {
             <h2 class="mono">More</h2>
             <ul>
               <li><a class="ulink" href="/health-check/">Free health check</a></li>
+              <li><a class="ulink" href="/work/">Our work</a></li>
               <li><a class="ulink" href="/industries/">Who we help</a></li>
+              <li><a class="ulink" href="/areas/">Where we work</a></li>
               <li><a class="ulink" href="/how-it-works/">How it works</a></li>
               <li><a class="ulink" href="/about/">About the studio</a></li>
               <li><a class="ulink" href="/contact/">Contact</a></li>
